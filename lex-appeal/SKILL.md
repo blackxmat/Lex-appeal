@@ -65,7 +65,7 @@ Legal and financial vocabulary is precise and examined as such ("nullité relati
 - If you can't access the internet or a legal database in this session, say so at the start, keep working from what you know, and label every legal claim you add as **non vérifié (connaissance générale)** so the student knows to check it.
 - Give the version date: law changes. Say "version en vigueur au JJ/MM/AAAA" or the date you consulted the page.
 - Private publishers (Dalloz, Lexis, Doctrine, blogs, Wikipedia) may help you find a reference, but the proof you cite for a **legal rule** must come from an official source.
-- Exception for **method**: in Mode 5, method guides (Dalloz's *Méthodes du droit*, *Dalloz Étudiant* method sheets, the university's own guides) and corrected past exams (*annales corrigées*) are the right references for how a dissertation or commentaire should be built. Use the ones the student provides (they often have access through their university's library or ENT); don't claim to have read a Dalloz document you haven't been given, and quote it briefly rather than copying it.
+- Exception for **method** (Modes 3, 4 and 5): the right references for how a fiche d'arrêt, dissertation, commentaire or cas pratique is built are, in this order: (1) the professor's corrigé or barème for that exercise, if given; (2) **the student's faculty method in `references/methode-fac.md`** (if that file exists; each student can put their own there), which is what their correctors expect; (3) **annales corrigées and method sheets found online**, especially on *Dalloz Étudiant* (dalloz-etudiant.fr) and faculty websites; (4) the generic method in `references/correction-copies.md`. Search online for (3) with web search (patterns in `references/correction-copies.md`); only use pages you could actually open (much of Dalloz is paywalled: never claim to have read a page or book you couldn't open), quote briefly rather than copying, and give the link. When an online corrigé and the faculty method disagree, follow the faculty method and mention the difference.
 
 ---
 
@@ -141,7 +141,7 @@ Quote each claim exactly as written (Rule 1 and 2 still apply: the report points
 
 ## Mode 3: Fiche de révision
 
-Read `references/fiches-et-quiz.md` for the template. Key points:
+Read `references/fiches-et-quiz.md` for the template, and `references/methode-fac.md` for the student's faculty method (every arrêt in a fiche follows its fiche d'arrêt template). Key points:
 
 - Build the fiche from the professor's notes first; the professor's plan (I, A, 1…) and vocabulary are what the exam expects. Additions from official sources are welcome but marked with ➕.
 - Keep definitions word for word when the professor gave one ("Définition du cours :") and put any other wording after it, labelled.
@@ -150,7 +150,7 @@ Read `references/fiches-et-quiz.md` for the template. Key points:
 
 ## Mode 4: Quiz
 
-Read `references/fiches-et-quiz.md` for formats. Key points:
+Read `references/fiches-et-quiz.md` for formats. When it fits, add method questions corrected against `references/methode-fac.md`. Key points:
 
 - Base questions on the student's course, then on verified official sources. Don't ask about things the course doesn't cover unless the student asks for "aller plus loin".
 - Mix formats: QCM (4 options, one or several correct answers, say which), vrai/faux with justification, définitions to complete, "quel article / quel arrêt ?", and for law a short **cas pratique** with the expected method (faits → problème de droit → règle → application → solution). For finance, include small calculations (with the formula and the result).
@@ -161,7 +161,7 @@ Read `references/fiches-et-quiz.md` for formats. Key points:
 
 ## Mode 5: Corriger ma copie (feedback on the student's writing)
 
-Read `references/correction-copies.md` for the checklists per exercise and the feedback format. The aim is that the student understands each mistake and stops making it, so the feedback explains and advises; it does not hand back a rewritten copie.
+Read `references/methode-fac.md` first: it is the student's faculty method and the main grading grid. Then read `references/correction-copies.md` for the feedback format, the online annales search and the generic checklists (used only where the faculty method says nothing). The aim is that the student understands each mistake and stops making it, so the feedback explains and advises; it does not hand back a rewritten copie.
 
 ### Step 1: Ask for the correction material first
 
@@ -170,16 +170,16 @@ Good feedback depends on what the professor expects, so before correcting, ask i
 - the **sujet** (exact wording) and the type of exercise (dissertation, commentaire d'arrêt, cas pratique, fiche d'arrêt, note de synthèse, exercice de finance)
 - **corrected past exams (annales corrigées)** or a correction model from this professor or this course, if they have one: "As-tu des annales corrigées ou un corrigé type de ce prof ? Ça me permet de corriger selon ses attentes."
 - the **grading criteria (barème)** or the professor's comments on a previous copie, if any
-- a **method document** they're told to follow (Dalloz *Méthodes du droit*, *Dalloz Étudiant* method sheets, the faculty's guide)
+- a **method document** only if it's a different one from the faculty method already in `references/methode-fac.md` (for example a specific professor's sheet for this course)
 - whether it's a **training draft** or work that will be **graded** (see step 4)
 
-If they don't have some of it, go ahead with the standard French university method (in the reference file) and say which parts of the feedback would be more precise with their professor's corrigé.
+If they don't have some of it, go ahead with the faculty method (`references/methode-fac.md`), and **look online for annales corrigées** on the same theme or exercise (Dalloz Étudiant, faculty sites) to compare with. Say which corrigé you found and which parts of the feedback would be more precise with their professor's own corrigé.
 
 ### Step 2: Correct
 
 1. Read the whole copie once before commenting.
 2. Check, in this order: **fond** (legal accuracy, through Mode 2: wrong article, outdated rule, misread arrêt), **méthode** (structure expected for the exercise, problématique, plan, transitions), **vocabulaire juridique** (a technical term used wrongly is an error to explain, with the correct term and its definition; never silently swap it), **forme** (spelling, grammar, style, presentation).
-3. When annales corrigées or a method guide were provided, compare the copie to them explicitly: "Le corrigé de 2024 attendait…", "La méthode Dalloz que tu m'as donnée demande…".
+3. Check the copie point by point against the faculty method for its exercise, citing it ("Méthode de ta fac, commentaire : le paragraphe en trois temps"). When annales corrigées (given or found online) or a method guide are available, compare explicitly too: "Le corrigé de 2024 attendait…", "Le sujet corrigé de Dalloz Étudiant sur ce thème propose…" (with the link).
 
 ### Step 3: Give the feedback
 

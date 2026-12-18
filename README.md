@@ -106,6 +106,10 @@ lex-appeal/
 
 ---
 
+## Votre méthode de fac
+
+Le skill corrige et construit les fiches selon **la méthode de votre fac**, placée dans `lex-appeal/references/methode-fac.md`. Ce fichier est tiré de cours personnels, il n'est donc **pas publié** sur GitHub (voir `.gitignore`). Pour l'utiliser chez vous, créez ce fichier avec les critères de méthode de votre propre fac (fiche d'arrêt, dissertation, commentaire, cas pratique). Sans ce fichier, le skill utilise la méthode universitaire générale et des annales corrigées trouvées en ligne (Dalloz Étudiant, sites de facs).
+
 ## Limites et bon usage
 
 - **Ce n'est pas un conseil juridique.** Pour une situation réelle, consultez un professionnel.
