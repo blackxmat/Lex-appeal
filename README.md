@@ -23,9 +23,10 @@ Dans tous les modes, **les termes techniques sont conservés tels quels** : s'il
 ```bash
 git clone https://github.com/<votre-compte>/lex-appeal.git
 cp -r lex-appeal/lex-appeal ~/.claude/skills/
+mkdir -p ~/.claude/commands && cp lex-appeal/commands/*.md ~/.claude/commands/
 ```
 
-Redémarrez Claude Code. Le skill se déclenche tout seul quand vous parlez de vos cours, de Légifrance, de fiches ou de quiz.
+Redémarrez Claude Code. Tapez `/lex-aide` pour voir les commandes (`/lex-enrichir`, `/lex-verifier`, `/lex-fiche`, `/lex-quiz`, `/lex-corriger`). Le skill se déclenche aussi tout seul quand vous parlez de vos cours, de Légifrance, de fiches ou de quiz.
 
 ### Claude.ai (web / application)
 
@@ -41,6 +42,8 @@ Le skill utilise en priorité le connecteur **Legal Data Hunter** (serveur MCP, 
 L'offre gratuite a une limite quotidienne. Quand elle est atteinte, ou si le connecteur n'est pas installé, le skill passe à la recherche web sur les sites officiels (Conseil constitutionnel, Sénat, service-public…), car Légifrance bloque souvent l'accès automatique. Ce qu'il ne peut pas confirmer est marqué **non vérifié**, avec un lien de recherche Légifrance.
 
 ---
+
+📘 **Mode d'emploi complet : [GUIDE.md](GUIDE.md)**
 
 ## Exemples de demandes
 
@@ -84,6 +87,8 @@ Réponse `OK` = texte du professeur intact. Sinon, le script affiche les lignes 
 ```
 lex-appeal/
 ├── README.md
+├── GUIDE.md                     guide d'utilisation (à partager)
+├── commands/                    commandes /lex-… pour Claude Code
 ├── LICENSE                      (MIT)
 ├── exemples/                    cours original + version enrichie
 └── lex-appeal/                  ← le skill (dossier à installer)

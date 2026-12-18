@@ -1,0 +1,15 @@
+---
+description: Lex Appeal · Afficher l'aide et la liste des commandes
+---
+
+Présente brièvement le skill **lex-appeal** et ses commandes, en français, sans rien faire d'autre :
+
+| Commande | À quoi elle sert |
+|---|---|
+| `/lex-enrichir <fichier>` | Ajouter articles, jurisprudence et définitions à mes notes sans toucher au texte du prof |
+| `/lex-verifier <fichier ou phrases>` | Vérifier que c'est juste et à jour, avec sources officielles |
+| `/lex-fiche <fichier ou thème>` | Faire une fiche de révision |
+| `/lex-quiz <thème> [nombre] [une par une]` | M'interroger avec un corrigé sourcé |
+| `/lex-corriger <ma copie>` | Corriger ma copie avec des conseils sur chaque erreur |
+
+Rappelle les 3 règles (rien n'est modifié dans le texte du prof, les termes techniques restent, seulement des sources vérifiées) et que Legal Data Hunter est utilisé en premier s'il est connecté. Donne un exemple d'utilisation pour chaque commande.
