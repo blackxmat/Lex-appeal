@@ -70,6 +70,10 @@ Figures (taux, barèmes, plafonds, SMIC, PIB) change every year: always give the
 
 ## 6. Search patterns
 
+**With Legal Data Hunter** (preferred when connected): use `resolve_reference` when you already have a citation, `search` for a notion, then `get_document` to read the text you'll quote. It covers Légifrance codes and case law with status and dates. The free plan has a small daily quota: don't spend it on facts you're sure of.
+
+**With web search:**
+
 With a web search tool, restrict to the official domain and use exact quotes:
 
 - Article of a code: `site:legifrance.gouv.fr "Article 1240" "Code civil"`
