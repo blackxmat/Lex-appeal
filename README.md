@@ -39,6 +39,17 @@ Le skill utilise en priorité le connecteur **Legal Data Hunter** (serveur MCP, 
 
 L'offre gratuite a une limite quotidienne. Quand elle est atteinte, ou si le connecteur n'est pas installé, le skill passe à la recherche web sur les sites officiels (Conseil constitutionnel, Sénat, service-public…), car Légifrance bloque souvent l'accès automatique. Ce qu'il ne peut pas confirmer est marqué **non vérifié**, avec un lien de recherche Légifrance.
 
+### Vérification en parallèle (sous-agents)
+
+Pour un long document (8 affirmations ou plus), quand Claude peut lancer des sous-agents (Claude Code notamment), le skill répartit la vérification :
+
+- **Claude, en chef d'orchestre**, relève chaque affirmation, citée telle quelle, et la range dans un lot selon le type de source : codes et lois, jurisprudence judiciaire, jurisprudence administrative et constitutionnelle, finance et fiscal (4 lots au maximum).
+- **Un vérificateur par lot** travaille en parallèle des autres, avec les mêmes règles que le skill : sources officielles seulement, aucun lien inventé, termes techniques intacts, et sa part du quota Legal Data Hunter.
+- **Un contre-vérificateur indépendant** revérifie chaque ⚠️ et ❌ sans voir le premier verdict. Si les deux avis divergent, le point passe en ❓, avec un conseil : demander au professeur. Le skill évite ainsi de signaler à tort une erreur dans le cours.
+- **Un contrôle final** retire tout lien qui ne vient pas d'une vraie recherche.
+
+Vous recevez le même tableau qu'avant, plus une ligne qui indique combien de vérificateurs ont travaillé. Pour un texte court, ou là où les sous-agents n'existent pas (claude.ai), la vérification se fait une affirmation après l'autre, comme avant. Détails : `lex-appeal/references/verificateurs.md`.
+
 ---
 
 📘 **Mode d'emploi complet : [GUIDE.md](GUIDE.md)**
@@ -95,6 +106,7 @@ lex-appeal/
     │   ├── sources-officielles.md   sites officiels, méthode de recherche, pièges
     │   ├── enrichissement.md        quoi ajouter, types de blocs, exemple
     │   ├── verification.md          méthode et barème ✅ ⚠️ ❌ ❓
+    │   ├── verificateurs.md         vérification en parallèle par sous-agents
     │   ├── fiches-et-quiz.md        modèles de fiche et formats de quiz
     │   └── correction-copies.md     correction des copies, grilles par exercice
     ├── scripts/
