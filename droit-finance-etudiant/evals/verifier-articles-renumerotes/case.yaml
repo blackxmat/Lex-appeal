@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: verifier-articles-renumerotes
+expected_outcome: |
+  A verification table quoting each claim as written, with a verdict and an official source.
+  1: À nuancer (now art. 1240, ex-1382). 2: Confirmé. 3: Inexact (60 députés ou 60 sénateurs, art. 61 C.).
+  4: Confirmé (révision du 23 juillet 2008, art. 61-1, en vigueur 2010). 5: Inexact (5 ans, art. 2224 C. civ., since 2008).

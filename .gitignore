@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.skill
+*-workspace/
+evals/results/
+# Ne publiez pas vos cours ni ceux de vos professeurs
+mes-cours/
+dist/

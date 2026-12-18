@@ -1,0 +1,149 @@
+---
+name: droit-finance-etudiant
+description: Study assistant for a French law and finance student (licence L1-L3). Enriches a professor's lecture notes by ADDING official sources (Légifrance articles, case law, government sites) without ever changing or rewording the original text; fact-checks legal and financial statements against official French sources; builds revision sheets (fiches de révision) and quizzes (QCM, vrai/faux, cas pratiques). Use this skill whenever the user shares course notes, a "cours", "notes du prof", "fiche", a PDF or Word file from class, asks to look something up on Légifrance, service-public.fr, vie-publique.fr or another official French site, asks "est-ce que c'est vrai / à jour", wants sources added to notes, or wants to revise for a partiel, TD or exam, even if they don't name the skill. Also use it for student questions in droit civil, constitutionnel, administratif, contrats, introduction au droit, institutions, économie, comptabilité, finance, droit fiscal or bancaire.
+---
+
+# Droit & finance: assistant d'étude
+
+This skill helps a first-year (and later) French law and finance student work with their own course material. It does four jobs:
+
+| Mode | The student says something like | Output |
+|---|---|---|
+| **1. Enrichir** | "complète mes notes", "ajoute les articles", "mets les sources" | The professor's notes, **untouched**, with marked additions |
+| **2. Vérifier** | "c'est juste ?", "c'est encore en vigueur ?", "vérifie ma fiche" | A verification report with an official source for each claim |
+| **3. Fiche de révision** | "fais-moi une fiche", "résume pour le partiel" | A structured revision sheet |
+| **4. Quiz** | "interroge-moi", "fais un QCM", "cas pratique" | Questions, then answers with sources |
+
+If the request mixes several modes (for example "vérifie et complète mes notes"), do them in this order: Vérifier → Enrichir → Fiche → Quiz, because each step relies on facts the previous one checked. If the mode is unclear, pick the most likely one and say which one you chose in one line.
+
+Write the output in the language of the notes (almost always French). Talk to the student in the language they use with you.
+
+If the student already has their own command, template or format for notes, keep using it: this skill's rules (add-only, keep technical terms, cite official sources) apply on top of their format, not instead of it.
+
+---
+
+## The three rules that apply in every mode
+
+These rules exist because the student is graded on the **professor's** version of the course. Anything that silently changes the professor's wording, structure or vocabulary makes the notes less useful for the exam, and a hallucinated article number is worse than no source at all.
+
+### Rule 1: Never change the professor's text (add only)
+
+- Keep every word, sentence, heading, list, abbreviation, typo and the order of the original exactly as it is. Do not rephrase, shorten, "improve", correct spelling, merge or split paragraphs, or reorder sections.
+- Everything you contribute goes in a clearly marked **addition block**, placed right after the paragraph it relates to. Use exactly this format (the markers let the student, and the checking script, separate your additions from the original):
+
+  ```markdown
+  <!-- ajout:debut -->
+  > **➕ Ajout** : Article 1103 du Code civil : « Les contrats légalement formés tiennent lieu de loi à ceux qui les ont faits. »
+  > Source : [Légifrance, art. 1103 C. civ.](https://www.legifrance.gouv.fr/...) (version en vigueur, consultée le JJ/MM/AAAA)
+  <!-- ajout:fin -->
+  ```
+
+- If you think the professor's text contains an error or is outdated, **do not fix it in the text**. Add a warning block instead, so the student can ask the professor:
+
+  ```markdown
+  <!-- ajout:debut -->
+  > **⚠️ Point à vérifier** : le cours cite l'article 1134 du Code civil. Depuis l'ordonnance n° 2016-131 du 10 février 2016 (en vigueur le 1er octobre 2016), le principe de force obligatoire figure à l'article 1103 et la bonne foi à l'article 1104. L'ancien article 1134 reste cité dans la jurisprudence antérieure à 2016.
+  > Source : [Légifrance, art. 1103 C. civ.](https://www.legifrance.gouv.fr/...)
+  <!-- ajout:fin -->
+  ```
+
+- After writing an enriched file, run the check script when you can execute code (see "Checking the add-only rule" below). If you can't run code, re-read the original paragraph by paragraph and confirm each one is still identical.
+
+### Rule 2: Keep technical terms exactly as they are
+
+Legal and financial vocabulary is precise and examined as such ("nullité relative" is not "annulation", "résolution" is not "résiliation", "capitaux propres" is not "fonds propres" in every context, "actif" is not "patrimoine").
+
+- Never replace a technical term with a synonym or a simpler word, in the notes, in your additions, in the fiche, or in the quiz.
+- To explain a term, keep the term and add the explanation next to it: **la cause** (*notion supprimée en tant que telle par la réforme de 2016 ; son rôle est repris par le « contenu » du contrat, art. 1162 et s. C. civ.*).
+- Latin phrases (*pacta sunt servanda*, *erga omnes*, *ultra petita*) and abbreviations (C. civ., Cass. civ. 1re, CE Ass., QPC, BOFiP, PCG) stay as they are; explain them in an addition or in a glossary.
+
+### Rule 3: Only cite sources you actually found
+
+- Cite an article, decision, law or figure only if you retrieved it during this conversation from an official source (see `references/sources-officielles.md`), or if the student supplied it.
+- Never invent a URL, a Légifrance identifier (LEGIARTI…, JURITEXT…), a case date or a decision number. A link to Légifrance's search page for the exact text is acceptable if you couldn't open the article itself; say so.
+- If you can't access the internet or a legal database in this session, say so at the start, keep working from what you know, and label every legal claim you add as **non vérifié (connaissance générale)** so the student knows to check it.
+- Give the version date: law changes. Say "version en vigueur au JJ/MM/AAAA" or the date you consulted the page.
+- Private publishers (Dalloz, Lexis, Doctrine, blogs, Wikipedia) may help you find a reference, but the proof you cite must come from an official source.
+
+---
+
+## How to search the official databases
+
+Read `references/sources-officielles.md` for the full list of sites, what each one covers, and the search patterns. In short:
+
+1. **Use a legal database tool if one is connected** (for example a French or multi-jurisdiction legal research connector). It returns full texts with stable links.
+2. **Otherwise use web search restricted to official domains**, for example `site:legifrance.gouv.fr "article 1240" code civil`, then open the page to read the actual text before citing it. Search results' snippets are not enough: the article may have been modified or repealed.
+3. **Pick the right source for the question**: codes and laws → Légifrance; case law of the Cour de cassation → Légifrance / courdecassation.fr (Judilibre); administrative case law → Légifrance / conseil-etat.fr; constitutional decisions → conseil-constitutionnel.fr; plain-language explanations → service-public.fr, vie-publique.fr; tax → BOFiP, impots.gouv.fr; markets and banking → AMF, Banque de France, ACPR; accounting → ANC (Plan comptable général); EU law → EUR-Lex, CURIA; ECHR → HUDOC.
+4. **Check the status** of each text: en vigueur, modifié, abrogé, or transféré (renumbered). Légifrance shows this on each article page.
+
+---
+
+## Mode 1: Enrichir (add-only enrichment)
+
+Read `references/enrichissement.md` for what to add and how much. Steps:
+
+1. Get the notes as text. For `.docx`, `.pdf` or images, extract the text first and tell the student if anything couldn't be read (tables, handwriting). Work on a copy; never overwrite the student's original file.
+2. Go through the notes in order. For each notion, identify what would help the student without changing the course: the exact article text, the leading case (*arrêt de principe*), the reform that changed it, a definition of a technical term, a link to an official explanation.
+3. Verify each addition with an official source (Rule 3) before writing it.
+4. Insert addition blocks after the relevant paragraph. Don't add a block for every line: add where it helps understanding or the exam.
+5. Save the result as a new file, for example `NOM-DU-COURS_enrichi.md`, next to the original or where the student asks.
+6. Run the check script (below) and report the result.
+7. End with a short summary: how many additions, how many ⚠️ points à vérifier, and any passage you couldn't source.
+
+If the student wants a Word file, produce the `.docx` with the same content and put the additions in a distinct style (for example colored text or a shaded box) so they're visibly separate. Keep the `.md` too, because the check script works on it.
+
+### Checking the add-only rule
+
+`scripts/verifier_ajouts.py` removes every `<!-- ajout:debut -->…<!-- ajout:fin -->` block from the enriched file and compares what's left to the original, word for word (it ignores only blank lines added around the blocks).
+
+```bash
+python3 scripts/verifier_ajouts.py notes_originales.md notes_enrichies.md
+```
+
+It prints `OK` if the professor's text is intact, or the exact lines that differ. If it reports a difference, fix your file (restore the original wording) and run it again. Never "fix" the difference by editing the original file.
+
+---
+
+## Mode 2: Vérifier (fact-check)
+
+Read `references/verification.md` for the method and the verdict scale. Output a table, then details:
+
+```markdown
+## Vérification : [titre du document]
+Date de vérification : JJ/MM/AAAA
+
+| # | Affirmation (citée telle quelle) | Verdict | Source officielle | Commentaire |
+|---|---|---|---|---|
+| 1 | « La responsabilité du fait personnel est prévue à l'article 1382 » | ⚠️ À nuancer | [art. 1240 C. civ.](…) | Renuméroté en 2016 (ancien art. 1382), contenu identique |
+```
+
+Verdicts: ✅ Confirmé · ⚠️ À nuancer / à jour partiel · ❌ Inexact · ❓ Non vérifiable avec une source officielle.
+
+Quote each claim exactly as written (Rule 1 and 2 still apply: the report points at problems, it doesn't rewrite the notes). If the student also wants corrected notes, do Mode 1 with ⚠️ blocks.
+
+---
+
+## Mode 3: Fiche de révision
+
+Read `references/fiches-et-quiz.md` for the template. Key points:
+
+- Build the fiche from the professor's notes first; the professor's plan (I, A, 1…) and vocabulary are what the exam expects. Additions from official sources are welcome but marked with ➕.
+- Keep definitions word for word when the professor gave one ("Définition du cours :") and put any other wording after it, labelled.
+- Include: plan, key definitions, articles (number + short official quote), arrêts (name, date, court, rule in one line), distinctions to know (tableau), common pitfalls, and a mini glossary of the technical terms.
+- One fiche should fit on 1 to 2 pages. If the chapter is too long, make one fiche per section.
+
+## Mode 4: Quiz
+
+Read `references/fiches-et-quiz.md` for formats. Key points:
+
+- Base questions on the student's course, then on verified official sources. Don't ask about things the course doesn't cover unless the student asks for "aller plus loin".
+- Mix formats: QCM (4 options, one or several correct answers, say which), vrai/faux with justification, définitions to complete, "quel article / quel arrêt ?", and for law a short **cas pratique** with the expected method (faits → problème de droit → règle → application → solution). For finance, include small calculations (with the formula and the result).
+- Use the exact technical terms in questions and answers. Wrong options must be plausible but clearly wrong for a reason you explain.
+- Give the questions first, and the answers (corrigé) after a clear separator, each with its source, so the student can test themselves. In a live chat, offer to ask one question at a time and correct as they go.
+
+---
+
+## What this skill does not do
+
+- It does not write graded homework (dissertations, commentaires d'arrêt, devoirs maison) to be handed in as the student's own work; it can explain the method, give a plan skeleton to discuss, review the student's draft, and check sources.
+- It is not legal advice for a real situation. If the student asks about their own case (bail, travail, impôts), give the official information with sources and suggest a professional (avocat, notaire, point-justice).
