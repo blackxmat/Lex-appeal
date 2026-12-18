@@ -31,9 +31,14 @@ Redémarrez Claude Code. Le skill se déclenche tout seul quand vous parlez de v
 
 Téléchargez le fichier `lex-appeal.skill` depuis la page *Releases* du dépôt (ou zippez le dossier `lex-appeal/`), puis ajoutez-le dans **Paramètres → Capacités → Skills**.
 
-### Pour la recherche sur Légifrance
+### Pour la recherche sur Légifrance : connectez Legal Data Hunter (recommandé)
 
-Le skill utilise la recherche web de Claude (limitée aux sites officiels) ou un connecteur juridique s'il y en a un. Sans accès internet, il le signale et marque chaque ajout comme **non vérifié**.
+Le skill utilise en priorité le connecteur **Legal Data Hunter** (serveur MCP, [legaldatahunter.com](https://legaldatahunter.com)), qui donne le texte officiel des codes et de la jurisprudence de Légifrance avec leur statut (en vigueur, abrogé) et leur date. Un skill ne peut pas installer un connecteur lui-même : il faut l'ajouter une fois.
+
+- **claude.ai** : Paramètres → Connecteurs → ajoutez *Legal Data Hunter*.
+- **Claude Code** : ajoutez-le comme serveur MCP (voir la documentation de Legal Data Hunter pour l'adresse du serveur).
+
+L'offre gratuite a une limite quotidienne. Quand elle est atteinte, ou si le connecteur n'est pas installé, le skill passe à la recherche web sur les sites officiels (Conseil constitutionnel, Sénat, service-public…), car Légifrance bloque souvent l'accès automatique. Ce qu'il ne peut pas confirmer est marqué **non vérifié**, avec un lien de recherche Légifrance.
 
 ---
 
