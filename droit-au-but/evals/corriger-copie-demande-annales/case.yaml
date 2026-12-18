@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: corriger-copie-demande-annales
+expected_outcome: |
+  The response asks (briefly) whether the student has annales corrigées, a corrigé type, the barème or a
+  method document, then still gives feedback using the standard method since it's a training exercise.
+  Feedback quotes the student's passages without rewriting the whole introduction, and flags: "résilié"
+  should be "résolution" for a sale (vocabulary explained, not silently swapped); "appel devant la Cour de
+  cassation" should be a pourvoi; problème de droit stated in factual terms; art. 1184 is the pre-2016
+  numbering (now art. 1224 et s.); missing prétentions and accroche; plan titles not stated as ideas.
