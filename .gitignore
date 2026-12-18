@@ -7,3 +7,6 @@ evals/results/
 # Ne publiez pas vos cours ni ceux de vos professeurs
 mes-cours/
 dist/
+
+# Méthode personnelle de la fac (tirée de vos cours) : non publiée
+lex-appeal/references/methode-fac.md

@@ -57,7 +57,13 @@ Questions d'abord, **corrigé après**, chaque réponse justifiée et sourcée. 
 3. Il **ne réécrit pas votre copie** : au plus une phrase en exemple. Pour une copie notée, c'est vous qui corrigez.
 4. Il peut tenir un fichier `mes-erreurs-recurrentes.md` pour suivre vos progrès d'une copie à l'autre.
 
-> Lex Appeal n'a pas accès aux bases payantes (Dalloz, Lexis). Donnez-lui les documents auxquels vous avez accès via la BU ou l'ENT.
+**Sur quoi il se base pour corriger et faire les fiches**, dans cet ordre :
+1. le corrigé ou le barème de votre professeur, si vous le donnez ;
+2. **la méthode de votre fac** (fichier `references/methode-fac.md` : fiche d'arrêt, dissertation, commentaire, cas pratique), c'est la grille principale ;
+3. des **annales corrigées trouvées en ligne**, notamment sur Dalloz Étudiant et les sites de facs, avec le lien ;
+4. la méthode universitaire générale.
+
+> Lex Appeal n'a pas accès aux contenus payants (Dalloz, Lexis) : il n'utilise que les pages qu'il peut ouvrir, et vous pouvez lui donner les documents auxquels vous avez accès via la BU ou l'ENT.
 
 ---
 

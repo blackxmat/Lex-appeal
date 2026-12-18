@@ -8,6 +8,8 @@
 5. Feedback format
 6. Recurring mistakes file
 
+**The student's faculty method in `methode-fac.md` takes priority over everything in this file.** Use this file for the feedback format, the online search for annales, and as a fallback where the faculty method says nothing.
+
 The checklists below are the usual French university method (the one taught in L1 and set out in method guides such as Dalloz's *Méthodes du droit*). When the student provides their professor's corrigé, barème or method document, **those take priority** over these defaults: professors differ (some want a *plan en deux parties* strictly, some accept three; some want the *fiche d'arrêt* written out in a commentaire, some don't).
 
 ---
@@ -23,6 +25,16 @@ Ask once, in a short list, only for what's missing:
 5. Entraînement ou copie à rendre pour une note ?
 
 How to use annales corrigées: identify what the corrigé expected (problématique, plan, the key arrêts and articles, the *apport* of the decision), then compare point by point. Say clearly "le corrigé attendait X, ta copie fait Y".
+
+## 1b. Finding annales corrigées online
+
+When the student has no corrigé, look for one on the same exercise or theme before correcting, and say what you found:
+
+- Dalloz Étudiant (free method sheets, sujets and corrigés): `site:dalloz-etudiant.fr commentaire d'arrêt corrigé <thème>`, `site:dalloz-etudiant.fr dissertation corrigée <thème>`, `site:dalloz-etudiant.fr fiche méthode <exercice>`
+- Faculty and tutorat sites: `"annales" "corrigé" "L1" droit <matière> <thème>`, `"sujet d'examen" "corrigé" "introduction au droit"`
+- For an arrêt: search its number or name with "commentaire" and "corrigé".
+
+Rules: only use a page you actually opened (Dalloz content behind a paywall is out of reach; never claim to have read it); quote briefly, summarise, and give the link; compare the student's copie with what the corrigé expected (problématique, plan, key arrêts and articles, portée); when the corrigé's method differs from the faculty method, follow the faculty method and tell the student.
 
 ## 2. Method checklists
 
