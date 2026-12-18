@@ -1,0 +1,98 @@
+# Vérification par sous-agents (vérificateurs en parallèle)
+
+Use this when Mode 2 runs (alone, inside Mode 1 step 3, or inside Mode 5 for the *fond*) **and** both conditions hold:
+
+- you have a tool that starts subagents (Agent / Task tool), and
+- the document has **8 or more** checkable claims.
+
+Otherwise, check the claims yourself one by one, as described in `verification.md`. The result must look the same to the student either way: one table, one verdict per claim.
+
+## Roles
+
+| Role | Who | Job |
+|---|---|---|
+| **Chef d'orchestre** | You (the main session) | Extract the claims, split them into lots, launch the vérificateurs, launch the contre-vérificateur, check the links, write the report |
+| **Vérificateur** | 1 subagent per lot, max 4, in parallel | Check its claims against official sources and return one row per claim |
+| **Contre-vérificateur** | 1 subagent, after the vérificateurs | Re-check only the ⚠️ and ❌ claims, without seeing the first verdict |
+
+## Step 1: Extract and number the claims
+
+Follow `verification.md` §1. Give each claim a number (C1, C2…) and quote it **exactly** as written, with the heading or paragraph it comes from (the context changes the meaning: "art. 6" in a chapter on the Constitution is not "art. 6" in a chapter on the Code civil).
+
+## Step 2: Make the lots
+
+Group claims by the kind of source that will answer them, so each vérificateur searches one family of sites:
+
+1. **Codes et lois** (Code civil, Code de commerce, Constitution, lois, ordonnances)
+2. **Jurisprudence judiciaire** (Cour de cassation, cours d'appel)
+3. **Jurisprudence administrative et constitutionnelle** (Conseil d'État, Conseil constitutionnel, CJUE, CEDH)
+4. **Finance, fiscal, comptabilité** (BOFiP, impôts.gouv, AMF, Banque de France, ANC/PCG, calculations)
+
+Rules:
+- At most **4 lots**, and at most about **10 claims per lot**. If a lot is bigger, split it; if there are more than 40 claims, run the lots in several waves.
+- Merge small lots (fewer than 3 claims) with the closest one.
+- If Legal Data Hunter (or another legal database tool with a daily quota) is connected, give each lot a **lookup budget** proportional to its size, and keep a reserve for the contre-vérificateur.
+
+## Step 3: Launch the vérificateurs (in parallel)
+
+Start all lots in the same turn. Each subagent starts with no memory of the conversation, so its prompt must contain everything. Use this template:
+
+```text
+Tu es un vérificateur de faits juridiques et financiers pour un étudiant en licence de droit (France).
+
+Affirmations à vérifier (citées telles quelles, ne les reformule pas) :
+C3 — [section : …] « … »
+C7 — [section : …] « … »
+…
+
+Méthode :
+- Pour chaque affirmation, trouve la source OFFICIELLE et ouvre-la. Compare le texte, pas ta mémoire.
+- Ordre des routes : (1) Legal Data Hunter (outils search / resolve_reference / get_document), budget : N recherches au total, arrête-toi dès que l'outil signale la limite ; (2) recherche web limitée aux sites officiels [liste du lot, tirée de sources-officielles.md] ; (3) sinon verdict ❓.
+- Légifrance refuse souvent les chargements automatiques (403) : ne réessaie pas, passe à la route suivante.
+- Vérifie le statut du texte : en vigueur, modifié, abrogé, transféré (renuméroté).
+- Pour un calcul, refais-le et montre le détail.
+
+Interdits :
+- Ne jamais inventer un lien, un identifiant (LEGIARTI, JURITEXT), une date ou un numéro de décision. N'indique un lien que s'il vient d'un résultat d'outil que tu as obtenu.
+- Ne jamais remplacer un terme technique par un synonyme. Si le texte officiel emploie un autre terme, cite les deux.
+- Jamais ✅ de mémoire : sans source ouverte, le verdict est ❓.
+- Une source privée (Dalloz, Lexis, Doctrine, blog, Wikipédia) peut aider à trouver la référence, jamais la prouver.
+
+Verdicts : ✅ Confirmé · ⚠️ À nuancer · ❌ Inexact · ❓ Non vérifiable (définitions dans l'échelle ci-dessous).
+[coller ici l'échelle des verdicts de verification.md §3]
+
+Réponds UNIQUEMENT avec ce tableau, une ligne par affirmation, dans l'ordre :
+| # | Verdict | Extrait du texte officiel (≤ 40 mots) | Lien | Version / date de consultation | Route utilisée | Commentaire (≤ 30 mots) |
+Puis une ligne : « Routes bloquées : … » et « Recherches Legal Data Hunter utilisées : n ».
+```
+
+Fill in the site list for the lot from `sources-officielles.md` and paste the verdict scale; don't make the subagent read the skill files.
+
+## Step 4: Contre-vérification of ⚠️ and ❌
+
+The professor's notes are what the student is graded on, so a false alarm is costly. Collect every claim a vérificateur marked ⚠️ or ❌ and send them to **one** contre-vérificateur, with the same template, but:
+
+- give only the claims (quoted) and their context, **not** the first verdict, comment or link;
+- give it the reserved lookup budget.
+
+Then compare:
+
+| 1st verdict | Contre-vérif | Final verdict |
+|---|---|---|
+| ⚠️ or ❌ | same | Keep it |
+| ⚠️ | ❌, or ❌ → ⚠️ | ⚠️, and mention both readings in the comment |
+| ⚠️ or ❌ | ✅ | ❓ « avis divergents », with both sources, and recommend asking the professor |
+| any | ❓ | Keep the 1st verdict, note that the re-check found no source |
+
+Skip this step if there are no ⚠️ or ❌, or if the quota is exhausted (say so in the report).
+
+## Step 5: Check and merge
+
+Before writing the report:
+
+1. **Links**: keep a link only if it appears in the subagent's tool results or is a Légifrance search link (`https://www.legifrance.gouv.fr/search/all?query=…`). If a row has a link you can't trace, or a LEGIARTI / JURITEXT identifier that looks made up, downgrade the verdict to ❓ and replace the link with a Légifrance search link.
+2. **Quotes**: check that column "Affirmation" is still the exact original quote (copy it from your Step 1 list, not from the subagent's answer).
+3. **Missing rows**: if a subagent skipped a claim or failed, check it yourself or mark it ❓ « non traité ».
+4. Write the report in the format of `verification.md` §4. Add one line at the end: « Vérification faite par N vérificateurs en parallèle, contre-vérification de M points ; routes utilisées : … ; routes bloquées : … ».
+
+Don't tell the student about lots or subagents beyond that line: they want the table.
