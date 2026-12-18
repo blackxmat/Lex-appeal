@@ -26,7 +26,7 @@ cp -r lex-appeal/lex-appeal ~/.claude/skills/
 mkdir -p ~/.claude/commands && cp lex-appeal/commands/*.md ~/.claude/commands/
 ```
 
-Redémarrez Claude Code. Tapez `/lex-aide` pour voir les commandes (`/lex-enrichir`, `/lex-verifier`, `/lex-fiche`, `/lex-quiz`, `/lex-corriger`). Le skill se déclenche aussi tout seul quand vous parlez de vos cours, de Légifrance, de fiches ou de quiz.
+Redémarrez Claude Code. Tapez `/lex-aide` pour voir les commandes (`/lex-enrichir`, `/lex-verifier`, `/lex-fiche`, `/lex-quiz`, `/lex-corriger`, `/lex-retour`). Le skill se déclenche aussi tout seul quand vous parlez de vos cours, de Légifrance, de fiches ou de quiz.
 
 ### Claude.ai (web / application)
 

@@ -1,0 +1,12 @@
+---
+description: Lex Appeal · Comprendre une copie corrigée (remarques du prof et note)
+argument-hint: <ma copie> <remarques ou rapport du prof> <note>
+---
+
+Utilise le skill **lex-appeal**, Mode 5, cas « copie déjà corrigée par le professeur », sur : $ARGUMENTS
+
+- La correction et la note du professeur font foi : explique-les, ne les conteste pas.
+- Décode chaque remarque telle qu'elle est écrite, rattache-la à la méthode de ma fac, et dis comment corriger.
+- Explique d'où vient la note et les 3 changements qui m'auraient rapporté le plus de points.
+- Propose d'ajouter les remarques à `mes-erreurs-recurrentes.md` et la note à `mes-notes.md`.
+- S'il manque la copie, les remarques ou la note, demande-les en un seul message.

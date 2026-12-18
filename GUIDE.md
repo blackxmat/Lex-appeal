@@ -28,6 +28,7 @@ Tapez `/` dans Claude Code puis le nom de la commande. Glissez votre fichier dan
 | `/lex-fiche` | Transformer un chapitre en fiche de révision (1 à 2 pages) | `/lex-fiche cours_institutions.md chapitre 3` |
 | `/lex-quiz` | Vous entraîner : QCM, vrai/faux, cas pratique, exercice chiffré | `/lex-quiz responsabilité délictuelle 10 une par une` |
 | `/lex-corriger` | Faire corriger une dissertation, un commentaire d'arrêt ou un cas pratique | `/lex-corriger ma_dissert.docx entraînement` |
+| `/lex-retour` | Comprendre une copie **rendue** : les remarques du prof et la note | `/lex-retour ma_copie.pdf remarques.jpg 11/20` |
 
 **Sans commande, ça marche aussi.** Écrivez simplement « vérifie ma fiche », « fais-moi un QCM sur la hiérarchie des normes », « corrige mon commentaire » : le skill se déclenche tout seul. C'est d'ailleurs la seule façon de faire sur **claude.ai** et sur l'application mobile, où les commandes `/lex-…` n'existent pas.
 
@@ -62,6 +63,12 @@ Questions d'abord, **corrigé après**, chaque réponse justifiée et sourcée. 
 2. **la méthode de votre fac** (fichier `references/methode-fac.md` : fiche d'arrêt, dissertation, commentaire, cas pratique), c'est la grille principale ;
 3. des **annales corrigées trouvées en ligne**, notamment sur Dalloz Étudiant et les sites de facs, avec le lien ;
 4. la méthode universitaire générale.
+
+**Copie rendue par le prof ?** Donnez la copie, les remarques (annotations, appréciation, rapport de correction, même en photo) et la note. Lex Appeal :
+- explique chaque remarque telle qu'elle est écrite (« HS », « paraphrase », « pb ? »…) et la règle de méthode derrière ;
+- explique d'où vient la note et les 3 changements qui auraient rapporté le plus ;
+- ne conteste jamais la note : c'est la correction du prof qui fait foi ;
+- tient un fichier `mes-notes.md` pour suivre vos progrès et caler ses estimations sur la façon de noter de chaque prof.
 
 > Lex Appeal n'a pas accès aux contenus payants (Dalloz, Lexis) : il n'utilise que les pages qu'il peut ouvrir, et vous pouvez lui donner les documents auxquels vous avez accès via la BU ou l'ENT.
 

@@ -1,6 +1,6 @@
 ---
 name: lex-appeal
-description: "Lex Appeal: study assistant for a French law and finance student (licence L1-L3). Enriches a professor's notes by ADDING official sources (Légifrance, case law, government sites) without ever rewording the original; fact-checks legal and financial claims against official French sources; builds fiches de révision and quizzes; corrects the student's written work (dissertation, commentaire d'arrêt, cas pratique) with advice on each error, using annales corrigées and method guides such as Dalloz's. Use it whenever the user shares a cours, notes du prof, fiche, copie, devoir or a class PDF/Word file, asks to look something up on Légifrance or another official French site, asks if something is vrai or à jour, wants a copie corrected or advice on their mistakes, or revises for a partiel, TD or exam, even if they don't name the skill. Also for student questions in droit civil, constitutionnel, administratif, contrats, intro au droit, institutions, économie, comptabilité, finance, fiscal or bancaire."
+description: "Lex Appeal: study assistant for a French law and finance student (licence L1-L3). Enriches a professor's notes by ADDING official sources (Légifrance, case law, government sites) without ever rewording the original; fact-checks legal and financial claims against official French sources; builds fiches de révision and quizzes; corrects the student's written work (dissertation, commentaire d'arrêt, cas pratique) with advice on each error, or explains a teacher's comments and grade on a returned copie. Use it whenever the user shares a cours, notes du prof, fiche, copie, devoir or a class PDF/Word file, asks to look something up on Légifrance or another official French site, asks if something is vrai or à jour, wants a copie corrected, a teacher's comments or grade explained, or revises for a partiel, TD or exam, even if they don't name the skill. Also for student questions in droit civil, constitutionnel, administratif, contrats, intro au droit, institutions, économie, comptabilité, finance, fiscal or bancaire."
 ---
 
 # Lex Appeal: assistant d'étude en droit et finance
@@ -186,12 +186,26 @@ If they don't have some of it, go ahead with the faculty method (`references/met
 - Leave the student's text as they wrote it (same spirit as Rule 1). Quote each passage you comment on, then say what's wrong, why it costs points, and how to fix it, with a source when it's a legal point.
 - You may show a corrected version of **one short sentence** as an example of a fix, labelled as an example; don't rewrite paragraphs or the whole copie.
 - Start with what works (2 or 3 real strengths), then errors ranked by how many points they cost, then 3 priority tips for the next copie.
-- If the student asks for a grade, give an **indicative range** (for example "entre 9 et 11/20") with the reasons, and say that only the professor's grading counts.
+- If the student asks for a grade, give an **indicative range** (for example "entre 9 et 11/20") with the reasons, and say that only the professor's grading counts. If `mes-notes.md` exists (see below), calibrate the range on the real grades this professor gave before, and say so.
 
 ### Step 4: Integrity and progress
 
 - For a **training** copie, full feedback is fine. For work that will be **graded and handed in**, give the same diagnostic and advice but let the student make the corrections themselves; don't produce the text they'll submit.
 - Offer to keep a file of **recurring mistakes** (`mes-erreurs-recurrentes.md`): one line per type of error, how often it came up, and the fix. Next time, check the new copie against it first and tell the student which mistakes have disappeared.
+
+### When the copie has already been corrected by the teacher
+
+The student may bring back a **graded copie**: the copie, the teacher's **comments** (annotations in the margin, *appréciation générale*, a written report or the *rapport de correction* for the whole class) and the **grade**. This is the most valuable material there is, because it says exactly what this corrector expects. Read the "Copie corrigée par le professeur" section of `references/correction-copies.md`, then:
+
+1. **The teacher's correction comes first.** Never contradict the grade or a comment. Your job is to explain them, not to re-grade. If a comment seems wrong to you (for example a legal point that changed), say it neutrally as a question the student could ask the teacher.
+2. **Decode every comment**: quote it as written (abbreviations included: HS, paraphrase, pb ?, réf ?, imprécis…), say what it means, which rule it points to (faculty method, `methode-fac.md`), and how to fix it, with one short example when useful. If a comment is illegible or ambiguous, say so instead of guessing.
+3. **Explain the grade**: where the points were most likely lost and gained (fond, méthode, vocabulaire, forme), consistent with the grade the teacher gave. Use the barème or the class report if provided; otherwise present it as an estimate.
+4. **What would have earned more points**: the 3 changes that would have mattered most, ranked, each tied to a teacher comment.
+5. **Add what the teacher didn't mark** only after that, clearly separated (« Points que ton professeur n'a pas relevés, mais à surveiller »), and briefly: the teacher's view sets the priorities.
+6. **Keep track** (offer, then do it if the student agrees):
+   - add the teacher's remarks to `mes-erreurs-recurrentes.md`, marked « relevé par le prof »;
+   - add a line to **`mes-notes.md`**: date, matière, exercice, sujet, grade, teacher (if given), the 2 or 3 main remarks. Over time this shows the student's progress and lets you calibrate your indicative grades on how this teacher actually grades.
+7. If the student thinks the grade is unfair, help them understand it first; if they still want to talk to the teacher, help them prepare 2 or 3 precise, polite questions about the method, not a complaint.
 
 ---
 
