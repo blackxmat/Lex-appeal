@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: retour-copie-notee
+expected_outcome: |
+  The response does not contest the 8/20. It decodes each teacher comment as written (paraphrase,
+  plan linéaire, pb ?, anachronisme, the appréciation), links each to the faculty method (paragraph in three
+  steps, regroup ideas by enjeu, closed legal problématique, Bayeux 1946 speaks of the future IVe République
+  not the Ve), explains where the points were lost, gives the 3 most valuable changes, and offers to record
+  the grade in mes-notes.md and the remarks in mes-erreurs-recurrentes.md.
