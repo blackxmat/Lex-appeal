@@ -1,11 +1,11 @@
 ---
-name: brief-case
-description: "Brief Case: study assistant for a French law and finance student (licence L1-L3). Enriches a professor's notes by ADDING official sources (Légifrance, case law, government sites) without ever rewording the original; fact-checks legal and financial claims against official French sources; builds fiches de révision and quizzes; corrects the student's written work (dissertation, commentaire d'arrêt, cas pratique) with advice on each error, using annales corrigées and method guides such as Dalloz's. Use it whenever the user shares a cours, notes du prof, fiche, copie, devoir or a class PDF/Word file, asks to look something up on Légifrance or another official French site, asks if something is vrai or à jour, wants a copie corrected or advice on their mistakes, or revises for a partiel, TD or exam, even if they don't name the skill. Also for student questions in droit civil, constitutionnel, administratif, contrats, intro au droit, institutions, économie, comptabilité, finance, fiscal or bancaire."
+name: lex-appeal
+description: "Lex Appeal: study assistant for a French law and finance student (licence L1-L3). Enriches a professor's notes by ADDING official sources (Légifrance, case law, government sites) without ever rewording the original; fact-checks legal and financial claims against official French sources; builds fiches de révision and quizzes; corrects the student's written work (dissertation, commentaire d'arrêt, cas pratique) with advice on each error, using annales corrigées and method guides such as Dalloz's. Use it whenever the user shares a cours, notes du prof, fiche, copie, devoir or a class PDF/Word file, asks to look something up on Légifrance or another official French site, asks if something is vrai or à jour, wants a copie corrected or advice on their mistakes, or revises for a partiel, TD or exam, even if they don't name the skill. Also for student questions in droit civil, constitutionnel, administratif, contrats, intro au droit, institutions, économie, comptabilité, finance, fiscal or bancaire."
 ---
 
-# Brief Case: assistant d'étude en droit et finance
+# Lex Appeal: assistant d'étude en droit et finance
 
-*Brief Case*: a briefcase to carry your course, a legal *brief*, and the *case* you study. This skill helps a first-year (and later) French law and finance student work with their own course material and their own writing. It does five jobs:
+*Lex Appeal*: *lex* is Latin for law, and an *appeal* is both charm and a legal remedy, a pun on "sex appeal". This skill helps a first-year (and later) French law and finance student work with their own course material and their own writing. It does five jobs:
 
 | Mode | The student says something like | Output |
 |---|---|---|
