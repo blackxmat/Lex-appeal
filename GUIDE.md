@@ -1,0 +1,90 @@
+# ⚖️ Lex Appeal · Guide d'utilisation
+
+*Lex* (la loi, en latin) + *appeal* (le charme… et l'appel). Un assistant Claude pour réviser le droit et la finance à partir de **vos propres cours**.
+
+---
+
+## En une phrase
+
+Vous donnez vos notes, votre fiche ou votre copie ; Lex Appeal **ajoute** des sources officielles sans rien changer, **vérifie** ce qui est juste et à jour, fait des **fiches**, des **quiz**, et **corrige** vos copies avec des conseils.
+
+## Les 3 règles qu'il respecte toujours
+
+1. **Le texte du professeur n'est jamais modifié.** Tout ce que Claude ajoute est dans un bloc ➕ ou ⚠️, et un petit script vérifie que l'original est intact, mot pour mot.
+2. **Les termes techniques restent tels quels.** *Nullité*, *résolution*, *capitaux propres*… Si un terme est expliqué, l'explication est ajoutée à côté ; le terme n'est jamais remplacé.
+3. **Seulement des sources vérifiées.** Un article ou un arrêt n'est cité que s'il a été trouvé sur une source officielle (Légifrance via Legal Data Hunter, Conseil constitutionnel, service-public…). Sinon : **❓ non vérifié**, avec un lien pour vérifier vous-même.
+
+---
+
+## Les commandes (Claude Code)
+
+Tapez `/` dans Claude Code puis le nom de la commande. Glissez votre fichier dans la conversation ou indiquez son nom.
+
+| Commande | Quand l'utiliser | Exemple |
+|---|---|---|
+| `/lex-aide` | Pour revoir ce guide en bref | `/lex-aide` |
+| `/lex-enrichir` | Compléter vos notes avec articles, arrêts, définitions, sans toucher au texte du prof | `/lex-enrichir cours_contrats.md` |
+| `/lex-verifier` | Savoir si une fiche ou des phrases sont justes et **à jour** | `/lex-verifier fiche_intro_droit.md` |
+| `/lex-fiche` | Transformer un chapitre en fiche de révision (1 à 2 pages) | `/lex-fiche cours_institutions.md chapitre 3` |
+| `/lex-quiz` | Vous entraîner : QCM, vrai/faux, cas pratique, exercice chiffré | `/lex-quiz responsabilité délictuelle 10 une par une` |
+| `/lex-corriger` | Faire corriger une dissertation, un commentaire d'arrêt ou un cas pratique | `/lex-corriger ma_dissert.docx entraînement` |
+
+**Sans commande, ça marche aussi.** Écrivez simplement « vérifie ma fiche », « fais-moi un QCM sur la hiérarchie des normes », « corrige mon commentaire » : le skill se déclenche tout seul. C'est d'ailleurs la seule façon de faire sur **claude.ai** et sur l'application mobile, où les commandes `/lex-…` n'existent pas.
+
+---
+
+## Ce que vous obtenez, mode par mode
+
+### ➕ Enrichir
+Vos notes, identiques, avec des blocs ajoutés après les paragraphes concernés :
+- **➕ Article** : le texte exact de l'article (Légifrance) et son statut ;
+- **➕ Jurisprudence** : l'arrêt, sa date, son apport en une phrase ;
+- **➕ Définition** : un terme technique expliqué ;
+- **⚠️ Point à vérifier** : une référence ancienne ou une erreur possible dans le cours (par ex. l'ancien art. 1134, devenu 1103 en 2016). Rien n'est corrigé dans le texte : c'est à vous d'en parler au professeur.
+
+### ✅ Vérifier
+Un tableau : votre phrase citée telle quelle → **✅ Confirmé · ⚠️ À nuancer · ❌ Inexact · ❓ Non vérifiable** → source officielle → commentaire.
+
+### 📄 Fiche de révision
+Le plan du prof, ses définitions mot pour mot, les articles et arrêts clés, les distinctions à ne pas confondre, les pièges classiques et un glossaire.
+
+### ❓ Quiz
+Questions d'abord, **corrigé après**, chaque réponse justifiée et sourcée. En mode « une par une », Claude vous interroge, corrige et compte les points.
+
+### ✍️ Corriger ma copie
+1. Claude vous demande d'abord : le sujet, des **annales corrigées** ou un corrigé type, le **barème**, le **document de méthode** (Dalloz, guide de la fac), et s'il s'agit d'un entraînement ou d'une copie notée.
+2. Il vous donne : ce qui marche, les erreurs classées de la plus coûteuse à la moins coûteuse (fond, méthode, vocabulaire, forme), 3 priorités pour la prochaine fois.
+3. Il **ne réécrit pas votre copie** : au plus une phrase en exemple. Pour une copie notée, c'est vous qui corrigez.
+4. Il peut tenir un fichier `mes-erreurs-recurrentes.md` pour suivre vos progrès d'une copie à l'autre.
+
+> Lex Appeal n'a pas accès aux bases payantes (Dalloz, Lexis). Donnez-lui les documents auxquels vous avez accès via la BU ou l'ENT.
+
+---
+
+## Legal Data Hunter : la recherche dans Légifrance
+
+Légifrance bloque souvent l'accès automatique. Lex Appeal passe donc d'abord par **Legal Data Hunter**, un connecteur qui donne le texte officiel des codes et de la jurisprudence avec leur statut (en vigueur, abrogé) et leur date.
+
+- **Déjà connecté ?** Si vous l'avez ajouté à votre compte Claude, rien à faire.
+- **Sinon** : claude.ai → Paramètres → Connecteurs → *Legal Data Hunter*.
+- **Limite gratuite** : quelques recherches par jour. Quand elle est atteinte, Lex Appeal le dit, passe aux autres sites officiels (Conseil constitutionnel, Sénat, service-public…) et marque le reste **❓ non vérifié** avec un lien Légifrance.
+
+---
+
+## Installer
+
+| Où | Comment |
+|---|---|
+| **Claude Code** (Mac / PC) | Copier le dossier `lex-appeal/` dans `~/.claude/skills/` et les fichiers de `commands/` dans `~/.claude/commands/` |
+| **claude.ai** (web, appli, mobile) | Paramètres → Capacités → Skills → importer `lex-appeal.skill`. Activer **Exécution de code** et **Recherche web** |
+
+---
+
+## Bon usage
+
+- ✅ Pour **réviser**, **comprendre** et **vérifier** vos cours.
+- ✅ Pour vous **entraîner** et progresser sur la méthode.
+- ❌ Pas pour rendre un devoir écrit par Claude : c'est contraire à l'intégrité académique, et le skill ne le fera pas.
+- ❌ Pas un conseil juridique pour une situation réelle : voyez un professionnel.
+- ⚠️ Vérifiez toujours les références importantes avant un examen : Claude peut se tromper, c'est pour ça qu'il donne les liens.
+- 🔒 Ne publiez pas les cours de vos professeurs sans leur accord.
