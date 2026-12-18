@@ -1,6 +1,6 @@
-# 💼 Brief Case · Claude skill for French law & finance students
+# ⚖️ Lex Appeal · Claude skill for French law & finance students
 
-*Brief Case* : la mallette de l'étudiant en droit, avec un *brief* (mémo juridique) et des *cases* (affaires) dedans.
+*Lex Appeal* : *lex*, la loi en latin, et *appeal*, le charme… et l'appel. Un jeu de mots sur « sex appeal ».
 
 Un *skill* (compétence) pour Claude qui aide un étudiant en licence de droit / finance à travailler sur **ses propres cours** :
 
@@ -21,15 +21,15 @@ Dans tous les modes, **les termes techniques sont conservés tels quels** : s'il
 ### Claude Code (terminal ou application de bureau)
 
 ```bash
-git clone https://github.com/<votre-compte>/brief-case.git
-cp -r brief-case/brief-case ~/.claude/skills/
+git clone https://github.com/<votre-compte>/lex-appeal.git
+cp -r lex-appeal/lex-appeal ~/.claude/skills/
 ```
 
 Redémarrez Claude Code. Le skill se déclenche tout seul quand vous parlez de vos cours, de Légifrance, de fiches ou de quiz.
 
 ### Claude.ai (web / application)
 
-Téléchargez le fichier `brief-case.skill` depuis la page *Releases* du dépôt (ou zippez le dossier `brief-case/`), puis ajoutez-le dans **Paramètres → Capacités → Skills**.
+Téléchargez le fichier `lex-appeal.skill` depuis la page *Releases* du dépôt (ou zippez le dossier `lex-appeal/`), puis ajoutez-le dans **Paramètres → Capacités → Skills**.
 
 ### Pour la recherche sur Légifrance
 
@@ -67,7 +67,7 @@ Si Claude pense que le cours contient une erreur ou une référence ancienne (pa
 Vous pouvez vérifier vous-même que rien n'a été modifié :
 
 ```bash
-python3 brief-case/scripts/verifier_ajouts.py cours_original.md cours_enrichi.md
+python3 lex-appeal/scripts/verifier_ajouts.py cours_original.md cours_enrichi.md
 ```
 
 Réponse `OK` = texte du professeur intact. Sinon, le script affiche les lignes modifiées.
@@ -77,11 +77,11 @@ Réponse `OK` = texte du professeur intact. Sinon, le script affiche les lignes 
 ## Structure du dépôt
 
 ```
-brief-case/
+lex-appeal/
 ├── README.md
 ├── LICENSE                      (MIT)
 ├── exemples/                    cours original + version enrichie
-└── brief-case/                  ← le skill (dossier à installer)
+└── lex-appeal/                  ← le skill (dossier à installer)
     ├── SKILL.md                 instructions principales (5 modes, 3 règles)
     ├── references/
     │   ├── sources-officielles.md   sites officiels, méthode de recherche, pièges
