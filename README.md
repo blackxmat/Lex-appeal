@@ -1,6 +1,4 @@
-# ⚖️ Lex Appeal · Claude skill for French law & finance students
-
-*Lex Appeal* : *lex*, la loi en latin, et *appeal*, le charme… et l'appel. Un jeu de mots sur « sex appeal ».
+# ⚖️ Lex Appeal · Claude skill for French law students
 
 Un *skill* (compétence) pour Claude qui aide un étudiant en licence de droit / finance à travailler sur **ses propres cours** :
 
