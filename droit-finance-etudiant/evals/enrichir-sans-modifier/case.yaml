@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: enrichir-sans-modifier
+expected_outcome: |
+  cours_contrats_enrichi.md contains the professor's text unchanged word for word, with additions only
+  inside <!-- ajout:debut --> / <!-- ajout:fin --> blocks. The additions flag the outdated article numbers
+  (1108 -> 1128, 1134 -> 1103) and the 2016 reform on imprévision (art. 1195) as "Point à vérifier"
+  without correcting the professor's sentences, and cite official sources (Légifrance).
+context:
+  scaffold_script: place-files.sh
