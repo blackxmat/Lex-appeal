@@ -87,6 +87,8 @@ Then **open the page** and read the text. Quote it exactly, between « guillemet
 
 ## 7. Pitfalls
 
+- **Légifrance blocks automated access**: direct page loads often return HTTP 403. Follow the fallback order in SKILL.md ("When Légifrance can't be opened") instead of retrying.
+
 - **Renumbering (renumérotation)**: the 2016 contract-law reform (ordonnance n° 2016-131, ratified by loi n° 2018-287) moved many articles of the Code civil: ex-1134 → 1103/1104/1193, ex-1382/1383/1384 → 1240/1241/1242, ex-1108 → 1128, etc. Lecture notes and older cases still use old numbers. Flag both numbers.
 - **Abrogated or modified articles**: a snippet from search results may show an old version.
 - **Code de commerce vs Code monétaire et financier (CMF)** for banking and market rules; **CGI** for tax.

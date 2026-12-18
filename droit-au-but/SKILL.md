@@ -78,6 +78,16 @@ Read `references/sources-officielles.md` for the full list of sites, what each o
 3. **Pick the right source for the question**: codes and laws → Légifrance; case law of the Cour de cassation → Légifrance / courdecassation.fr (Judilibre); administrative case law → Légifrance / conseil-etat.fr; constitutional decisions → conseil-constitutionnel.fr; plain-language explanations → service-public.fr, vie-publique.fr; tax → BOFiP, impots.gouv.fr; markets and banking → AMF, Banque de France, ACPR; accounting → ANC (Plan comptable général); EU law → EUR-Lex, CURIA; ECHR → HUDOC.
 4. **Check the status** of each text: en vigueur, modifié, abrogé, or transféré (renumbered). Légifrance shows this on each article page.
 
+### When Légifrance can't be opened
+
+legifrance.gouv.fr often refuses automated page loads (HTTP 403), and search engines often return no legifrance.gouv.fr results. Don't keep retrying it. Go down this list and stop at the first route that gives you the text:
+
+1. **A connected legal database tool** that serves Légifrance texts (it gives the text, its status and the LEGIARTI link). These tools often have a daily quota: spend lookups on the claims that matter most (an article the course relies on, a figure that may be out of date), not on things you're already sure of and that aren't contested. If it says the limit is reached, stop using it for this session and tell the student once, with the reset time it gave.
+2. **Another official site that publishes the same text**: conseil-constitutionnel.fr (Constitution, bloc de constitutionnalité, its decisions), senat.fr and assemblee-nationale.fr (constitutional revisions, laws with their dossiers), conseil-etat.fr and courdecassation.fr (their own decisions), service-public.fr and vie-publique.fr (rules explained with article references), eur-lex.europa.eu (EU texts). Cite that page as the source; it's official. (courdecassation.fr decision pages often load empty when fetched: use them through search results, or Légifrance's JURITEXT page if a tool can open it.)
+3. **Nothing official reachable**: keep the point, label it **❓ non vérifié (connaissance générale)**, and add a Légifrance search link (`https://www.legifrance.gouv.fr/search/all?query=…`) so the student can check in one click.
+
+Say in one line at the end which routes worked and which were blocked, so the student knows how much was checked live.
+
 ---
 
 ## Mode 1: Enrichir (add-only enrichment)
