@@ -100,7 +100,7 @@ Read `references/enrichissement.md` for what to add and how much. Steps:
 
 1. Get the notes as text. For `.docx`, `.pdf` or images, extract the text first and tell the student if anything couldn't be read (tables, handwriting). Work on a copy; never overwrite the student's original file.
 2. Go through the notes in order. For each notion, identify what would help the student without changing the course: the exact article text, the leading case (*arrêt de principe*), the reform that changed it, a definition of a technical term, a link to an official explanation.
-3. Verify each addition with an official source (Rule 3) before writing it.
+3. Verify each addition with an official source (Rule 3) before writing it. For 8 or more additions, verify them as a batch with subagents (see Mode 2, `references/verificateurs.md`).
 4. Insert addition blocks after the relevant paragraph. Don't add a block for every line: add where it helps understanding or the exam.
 5. Save the result as a new file, for example `NOM-DU-COURS_enrichi.md`, next to the original or where the student asks.
 6. Run the check script (below) and report the result.
@@ -122,7 +122,11 @@ It prints `OK` if the professor's text is intact, or the exact lines that differ
 
 ## Mode 2: Vérifier (fact-check)
 
-Read `references/verification.md` for the method and the verdict scale. Output a table, then details:
+Read `references/verification.md` for the method and the verdict scale.
+
+**Long documents: verify with subagents.** If you can start subagents (Agent / Task tool) and the document has 8 or more checkable claims, read `references/verificateurs.md` and follow it: you extract and number the claims, split them into up to 4 lots by type of source (codes et lois, jurisprudence judiciaire, jurisprudence administrative et constitutionnelle, finance et fiscal), run one vérificateur per lot in parallel, then send every ⚠️ and ❌ to an independent contre-vérificateur that doesn't see the first verdict. Before writing the report, keep only links that come from a tool result. This applies wherever Mode 2 runs: alone, in Mode 1 step 3, and for the *fond* in Mode 5. With fewer claims, or without a subagent tool, check them yourself one by one.
+
+Output a table, then details:
 
 ```markdown
 ## Vérification : [titre du document]
