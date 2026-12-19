@@ -1,19 +1,26 @@
-# Mode Corriger ma copie : checklists and feedback format
+# Mode 5a : Corriger ma copie (feedback on the student's writing)
 
-## Table of contents
-1. Material to ask for
-2. Standard method checklists (dissertation, commentaire d'arrêt, fiche d'arrêt, cas pratique, finance)
-3. Legal vocabulary errors
-4. Form
-5. Feedback format
-6. Recurring mistakes file
-7. Copie corrigée par le professeur (comments and grade)
+For a copie **already graded by the teacher**, use `retour-copie.md` instead.
 
-**The student's faculty method in `methode-fac.md` takes priority over everything in this file.** Use this file for the feedback format, the online search for annales, and as a fallback where the faculty method says nothing.
+The aim is that the student understands each mistake and stops making it: explain and advise, don't hand back a rewritten copie.
 
-The checklists below are the usual French university method (the one taught in L1 and set out in method guides such as Dalloz's *Méthodes du droit*). When the student provides their professor's corrigé, barème or method document, **those take priority** over these defaults: professors differ (some want a *plan en deux parties* strictly, some accept three; some want the *fiche d'arrêt* written out in a commentaire, some don't).
+## What to read, in this order (only what exists)
 
----
+1. `mes-erreurs-recurrentes.md` (if it exists): check the new copie against each line first.
+2. `mes-copies/` or `mes-annales/` exist → read `attentes-prof.md` and use or build `mes-attentes-prof.md` (ask before writing). If `mes-attentes-prof.md` is already up to date, read it instead of the folders.
+3. `methode-fac.md`: §1 and the section for this exercise only. It takes priority over the generic checklists below.
+4. This file: §1-1b to ask and search, the §2 checklist for this exercise only, §3-5.
+
+The checklists below are the usual French university method (as in Dalloz's *Méthodes du droit*). The professor's corrigé, barème or method document, then `methode-fac.md`, take priority (some want *deux parties* strictly, some accept three; some want the *fiche d'arrêt* written out in a commentaire, some don't).
+
+## Steps
+
+1. **Ask once** for what's missing (§1), in one short message. If they don't have it, go ahead with the faculty method and look for annales corrigées online (§1b); say which corrigé you found.
+2. **Read the whole copie once** before commenting.
+3. **Check in this order**: **fond** (legal accuracy, through Mode 2: wrong article, outdated rule, misread arrêt) → **méthode** (point by point against the faculty method for this exercise, citing it: "Méthode de ta fac, commentaire : le paragraphe en trois temps"; compare with the corrigé when there is one: "Le corrigé de 2024 attendait…") → **vocabulaire juridique** (a misused term is an error to explain with the right term and its definition, never silently swapped) → **forme**.
+4. **Feedback** (§5 format): quote each passage, say what's wrong, why it costs points, how to fix it, with a source for legal points. At most **one short sentence** rewritten as a labelled example. 2-3 real strengths first, errors ranked by cost, 3 priorities for next time. Grade only if asked: an indicative range with reasons, calibrated on `mes-notes.md` if it exists; only the professor's grade counts.
+5. **Integrity**: for a **training** copie, full feedback. For work that will be **graded and handed in**, same diagnostic and advice, but the student makes the corrections; don't produce text they'll submit.
+6. **Progress**: offer to keep `mes-erreurs-recurrentes.md` (§6) and say which past mistakes are gone.
 
 ## 1. Material to ask for
 
@@ -115,80 +122,3 @@ If the student agrees, create or update `mes-erreurs-recurrentes.md`:
 ```
 
 Next correction: read this file first, check the new copie against each line, and tell the student which mistakes are gone and which remain.
-
----
-
-## 7. Copie corrigée par le professeur (comments and grade)
-
-Use this when the student brings back a copie the teacher has already graded. The teacher's comments and grade are the reference; you explain them.
-
-### What to collect
-The copie (text, file or photos), the comments (margin notes, *appréciation générale*, written report, class *rapport de correction*), the grade and, if any, the barème and the sujet. Photos of handwriting: transcribe what you can read and mark « [illisible] » rather than guessing.
-
-### Common margin comments and what they usually mean
-
-| Comment | Usually means | Rule to check (`methode-fac.md`) |
-|---|---|---|
-| HS / hors sujet | The passage doesn't answer this sujet or this document | Dissertation: cerner le sujet · Commentaire: test de la dissertation déguisée |
-| Paraphrase | Repeats the text without adding knowledge or portée | Commentaire: paragraphe en trois temps |
-| Récitation / « cours » | Course content not linked to the sujet or the document | Démontrer, pas réciter |
-| Pb ? / problématique ? | Missing, or just the sujet turned into a question | Problématique fermée et juridique |
-| Plan descriptif / catalogue | Titles are themes, parts don't demonstrate anything | Titres-idées, couple conceptuel |
-| Plan linéaire | Follows the order of the text | Regrouper les idées par enjeu |
-| Titre ? / verbe | Title missing, too long, or with a conjugated verb | Titres sans verbe conjugué |
-| Chapeau ? / transition ? | Missing announcement of A and B, or missing link | Plan: chapeau et transitions |
-| Réf ? / source ? / art. ? | A rule given without its article or arrêt | Argument → explication → illustration |
-| Imprécis / vague | Wrong or approximate legal term, or a statement too general | Vocabulaire juridique précis |
-| Confusion | Two notions mixed up (résolution / résiliation, cassation / appel…) | `correction-copies.md` §3 |
-| Juridiquement faux | Legal error | Check with Mode 2 and give the correct rule with its source |
-| Jugement de valeur | Opinion or moral judgement instead of legal argument | Strictement juridique |
-| Anachronisme | Text read with today's institutions | Commentaire: pièges |
-| Faits / procédure ? | Fiche d'arrêt elements missing or not qualified | Fiche d'arrêt template |
-| Déséquilibré | One part much shorter than the other | Intro ≈ I ≈ II |
-| Expression / style / orth. | French, register, spelling | Consignes générales |
-| ✓ / Bien / Oui | This passage earned points: keep doing it | Point it out as a strength |
-
-Meanings vary between teachers: if the context doesn't make a comment clear, give the most likely reading and say it should be confirmed with the teacher.
-
-### Output format
-
-```markdown
-# Retour de copie : [exercice] · [sujet] · Note : X/20
-
-## Ce que ton professeur a apprécié
-- « [comment] » (p. 2) : …
-
-## Ses remarques, une par une
-| # | Remarque du prof (telle quelle) | Où | Ce que ça veut dire | Règle (méthode de ta fac) | Comment corriger |
-|---|---|---|---|---|---|
-
-## Pourquoi cette note
-Estimation de la répartition (le barème du prof, s'il existe, fait foi) :
-| Critère | Ce qui a coûté des points | Ce qui en a rapporté |
-|---|---|---|
-| Fond | … | … |
-| Méthode | … | … |
-| Vocabulaire | … | … |
-| Forme | … | … |
-
-## Les 3 changements qui t'auraient rapporté le plus
-1. … (lié à la remarque n° …)
-
-## Points que ton professeur n'a pas relevés (à surveiller)
-- … (court)
-
-## Suivi
-- Ajouté à `mes-erreurs-recurrentes.md` : …
-- Ajouté à `mes-notes.md` : [date] · [matière] · [exercice] · X/20
-```
-
-### Grade history (`mes-notes.md`)
-
-```markdown
-| Date | Matière | Exercice | Sujet | Note | Prof | Remarques principales |
-|---|---|---|---|---|---|---|
-| 12/11 | Droit constitutionnel | Commentaire | Discours de Bayeux | 9/20 | Mme X | paraphrase, plan linéaire, bonne intro |
-```
-
-Use it to (1) show progress over time (« +3 points en méthode depuis novembre »), (2) spot what each teacher penalises most, and (3) calibrate your indicative grades on unmarked copies for the same teacher and exercise. Never present a calibrated estimate as the grade the teacher will give.
-

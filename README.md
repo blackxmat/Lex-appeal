@@ -127,16 +127,17 @@ lex-appeal/
 ├── LICENSE                      (MIT)
 ├── .github/ISSUE_TEMPLATE/      formulaire « Suggestion »
 └── lex-appeal/                  ← le skill (dossier à installer)
-    ├── SKILL.md                 instructions principales (6 modes, 4 règles)
+    ├── SKILL.md                 noyau court : 4 règles, index des modes (le détail est lu à la demande)
     ├── references/
     │   ├── sources-officielles.md   sites officiels, méthode de recherche, pièges
-    │   ├── enrichissement.md        quoi ajouter, types de blocs, exemple
-    │   ├── verification.md          méthode et barème ✅ ⚠️ ❌ ❓
+    │   ├── enrichissement.md        Mode 1 : étapes, quoi ajouter, types de blocs, exemple
+    │   ├── verification.md          Mode 2 : méthode et barème ✅ ⚠️ ❌ ❓
     │   ├── verificateurs.md         vérification en parallèle par sous-agents
     │   ├── attentes-prof.md         vraies appréciations des profs et bonnes pratiques des annales
     │   ├── notions.md               notions clés : termes, principes, concepts
     │   ├── fiches-et-quiz.md        modèles de fiche et formats de quiz
-    │   └── correction-copies.md     correction des copies, grilles par exercice
+    │   ├── correction-copies.md     Mode 5a : correction des copies, grilles par exercice
+    │   └── retour-copie.md          Mode 5b : copie déjà notée, remarques du prof décodées
     ├── scripts/
     │   └── verifier_ajouts.py       contrôle que le texte original est intact
     └── evals/                   cas de test (format `claude plugin eval`)

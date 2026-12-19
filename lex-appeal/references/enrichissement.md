@@ -1,6 +1,22 @@
-# Mode Enrichir : what to add, and how
+# Mode 1 : Enrichir (add-only enrichment)
 
 The goal is notes the student can revise from: the professor's course stays exactly as written, and each addition answers "where does this come from?" or "what does this word mean?".
+
+## Steps
+
+1. Get the notes as text. For `.docx`, `.pdf` or images, extract the text to a file first and say if anything couldn't be read (tables, handwriting). Work on a copy; never overwrite the original. If the student asks for one chapter of a long file, enrich only that chapter.
+2. Go through the notes in order. For each notion, decide what would help without changing the course (see "What to add").
+3. Verify each addition with an official source (Rule 3) before writing it. With 8 or more additions and a subagent tool, verify them as a batch (`verificateurs.md`); otherwise one by one.
+4. Insert addition blocks after the relevant paragraph, only where they help understanding or the exam.
+5. Save as a new file, e.g. `NOM-DU-COURS_enrichi.md`, next to the original or where the student asks. Don't paste the file in the reply.
+6. Run the check script and report the result:
+   ```bash
+   python3 scripts/verifier_ajouts.py notes_originales.md notes_enrichies.md
+   ```
+   It strips every `<!-- ajout:debut -->…<!-- ajout:fin -->` block and compares the rest word for word with the original (blank lines around blocks ignored). It prints `OK` or the lines that differ. If it reports a difference, restore the original wording in **your** file and rerun; never edit the original.
+7. Reply in at most 5 lines: file path, number of additions, number of ⚠️ points à vérifier, passages you couldn't source, check-script result, routes used/blocked.
+
+If the student wants Word, produce the `.docx` with the same content, additions in a distinct style (colored text or shaded box), and keep the `.md` for the check script.
 
 ## What to add (in order of usefulness)
 
