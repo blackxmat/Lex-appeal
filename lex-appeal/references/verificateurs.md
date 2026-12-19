@@ -13,11 +13,11 @@ Otherwise, check the claims yourself one by one, as described in `verification.m
 |---|---|---|
 | **Chef d'orchestre** | You (the main session) | Extract the claims, split them into lots, launch the vérificateurs, launch the contre-vérificateur, check the links, write the report |
 | **Vérificateur** | 1 subagent per lot, max 4, in parallel | Check its claims against official sources and return one row per claim |
-| **Contre-vérificateur** | 1 subagent, after the vérificateurs | Re-check only the ⚠️ and ❌ claims, without seeing the first verdict |
+| **Contre-vérificateur** | 1 subagent, after the vérificateurs, on the main model | Re-check only the ⚠️ and ❌ claims, without seeing the first verdict |
 
 ## Step 1: Extract and number the claims
 
-Follow `verification.md` §1. Give each claim a number (C1, C2…) and quote it **exactly** as written, with the heading or paragraph it comes from (the context changes the meaning: "art. 6" in a chapter on the Constitution is not "art. 6" in a chapter on the Code civil).
+Follow `verification.md` §1. Read the document in parts if it is long (SKILL.md, "Saving tokens"). Give each claim a number (C1, C2…) and quote it **exactly** as written, with the heading or paragraph it comes from (the context changes the meaning: "art. 6" in a chapter on the Constitution is not "art. 6" in a chapter on the Code civil).
 
 ## Step 2: Make the lots
 
@@ -58,15 +58,16 @@ Interdits :
 - Jamais ✅ de mémoire : sans source ouverte, le verdict est ❓.
 - Une source privée (Dalloz, Lexis, Doctrine, blog, Wikipédia) peut aider à trouver la référence, jamais la prouver.
 
-Verdicts : ✅ Confirmé · ⚠️ À nuancer · ❌ Inexact · ❓ Non vérifiable (définitions dans l'échelle ci-dessous).
-[coller ici l'échelle des verdicts de verification.md §3]
+Verdicts : ✅ Confirmé (source officielle identique, en vigueur) · ⚠️ À nuancer (renuméroté, modifié en partie, incomplet, vrai seulement avant une réforme) · ❌ Inexact (la source dit autre chose, ou abrogé sans équivalent) · ❓ Non vérifiable (pas de source officielle ouverte). Une affirmation sur l'état du droit à une date passée est ✅ si elle était vraie alors.
 
 Réponds UNIQUEMENT avec ce tableau, une ligne par affirmation, dans l'ordre :
 | # | Verdict | Extrait du texte officiel (≤ 40 mots) | Lien | Version / date de consultation | Route utilisée | Commentaire (≤ 30 mots) |
 Puis une ligne : « Routes bloquées : … » et « Recherches Legal Data Hunter utilisées : n ».
 ```
 
-Fill in the site list for the lot from `sources-officielles.md` and paste the verdict scale; don't make the subagent read the skill files.
+Fill in the site list for the lot (from SKILL.md "Official sources, in short", or the matching section of `sources-officielles.md`). Keep each prompt to **its own lot**: only its claims, their context line, its site list and the template. Don't paste the course, the other lots, or the skill files.
+
+**Model**: if the subagent tool lets you choose a model, run the vérificateurs on a smaller, cheaper model (for example Sonnet or Haiku class) and keep the contre-vérificateur on the main model: the checkers do lookups and comparisons, and the blind re-check of every ⚠️ / ❌ catches their mistakes. If you can't choose, use the default.
 
 ## Step 4: Contre-vérification of ⚠️ and ❌
 

@@ -1,4 +1,8 @@
-# Mode Vérifier : method
+# Mode 2 : Vérifier (fact-check)
+
+**8 or more checkable claims and a subagent tool (Agent / Task)?** Read `verificateurs.md` and follow it (lots by source type, parallel vérificateurs, blind contre-vérification of ⚠️ and ❌). This applies wherever Mode 2 runs: alone, in Mode 1 step 3, and for the *fond* in Mode 5. Otherwise check the claims yourself, as below. The student sees the same report either way.
+
+Quote each claim exactly as written: the report points at problems, it doesn't rewrite the notes. If the student also wants corrected notes, do Mode 1 with ⚠️ blocks.
 
 ## 1. Extract the claims
 
@@ -16,7 +20,7 @@ Skip opinions, plans and transitions. Quote each claim **exactly** as written.
 
 ## 2. Check each claim
 
-For each one, find the official source (see `sources-officielles.md`) and open it. Compare the text, not your memory. For calculations, redo them and show your working.
+For each one, find the official source (SKILL.md "Official sources, in short"; `sources-officielles.md` only if you need more) and open it. Compare the text, not your memory. For calculations, redo them and show your working.
 
 ## 3. Verdict scale
 
@@ -33,7 +37,7 @@ A claim about the **state of the law at a past date** (for example a course on l
 
 ```markdown
 ## Vérification : [titre]
-Date : JJ/MM/AAAA · Sources consultées : Légifrance, …
+Date : JJ/MM/AAAA · Routes utilisées : … · bloquées : …
 
 ### Résumé
 - X affirmations vérifiées : ✅ a · ⚠️ b · ❌ c · ❓ d
@@ -44,7 +48,7 @@ Date : JJ/MM/AAAA · Sources consultées : Légifrance, …
 |---|---|---|---|---|
 ```
 
-Keep comments short and factual. Keep the technical terms used in the notes; if the official text uses a different term, quote both and explain the difference rather than choosing one.
+Keep comments short and factual (≤ 25 words each). No text after the table except the routes line and, if useful, one line on what to ask the professor. Keep the technical terms used in the notes; if the official text uses a different term, quote both and explain the difference rather than choosing one.
 
 ## 5. Honesty rules
 

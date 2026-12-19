@@ -1,4 +1,6 @@
-# Fiches de révision et quiz
+# Modes 3 et 4 : Fiches de révision et quiz
+
+Read only the section for your mode. Build from the professor's notes first: their plan (I, A, 1…) and vocabulary are what the exam expects. If `methode-fac.md` exists, read only its fiche d'arrêt section for arrêts in a fiche, and the section for the exercise when a quiz has method questions. Write long output to a file when the student works with files, and give the path.
 
 ## Fiche de révision : template
 
@@ -38,6 +40,7 @@ II. …
 ```
 
 Guidelines:
+- Include: plan, key definitions, articles (number + short official quote), arrêts (name, date, court, rule in one line), distinctions, pitfalls, mini glossary.
 - The professor's plan and definitions come first and word for word. Additions are marked ➕.
 - One idea per line. Bold the technical terms. No paraphrasing of definitions the professor dictated.
 - 1 to 2 pages per fiche. Split long chapters.
@@ -45,7 +48,7 @@ Guidelines:
 
 ## Quiz : formats
 
-Mix at least three formats per quiz. Default: 10 questions.
+Base questions on the student's course, then on verified official sources. Mix at least three formats per quiz. Default: 10 questions. Corrigé answers: the answer, a justification of 1 to 3 lines, the source; no essays.
 
 1. **QCM** – 4 options. Say "une seule bonne réponse" or "plusieurs bonnes réponses possibles". Wrong options must be plausible (an old article number, a neighbouring notion, the wrong court).
 2. **Vrai / Faux + justification** – the student must justify; the corrigé gives the article or arrêt.
