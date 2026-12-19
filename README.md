@@ -1,19 +1,19 @@
-# ⚖️ Lex Appeal · Claude skill for French law students
+# Lex Appeal, un skill Claude pour les étudiants en droit
 
-Un *skill* pour Claude qui aide un étudiant en licence de droit à travailler sur **ses propres cours** :
+Lex Appeal est un *skill* pour Claude. Il aide un étudiant en licence de droit (et de finance) à travailler sur ses propres cours et ses propres copies. Il sait faire six choses :
 
-1. **Enrichir** les notes du professeur **sans jamais les modifier** : Claude ajoute seulement des blocs balisés (articles de loi, jurisprudence, définitions, points à vérifier), et un script vérifie que le texte original est resté identique mot pour mot.
-2. **Vérifier** l'exactitude des informations (articles, arrêts, dates, chiffres) sur des **sources officielles** : Légifrance, service-public.fr, vie-publique.fr, Conseil constitutionnel, Conseil d'État, Cour de cassation, BOFiP, AMF, Banque de France, ANC, INSEE, EUR-Lex…
+1. **Enrichir** les notes du professeur sans en changer un mot. Claude ajoute des blocs balisés (articles, jurisprudence, définitions, points à vérifier), puis un script contrôle que le texte d'origine est resté identique.
+2. **Vérifier** les articles, arrêts, dates et chiffres sur des sources officielles : Légifrance, service-public.fr, vie-publique.fr, le Conseil constitutionnel, le Conseil d'État, la Cour de cassation, le BOFiP, l'AMF, la Banque de France, l'ANC, l'INSEE, EUR-Lex…
 3. Faire des **fiches de révision**.
-4. Faire des **quiz** (QCM, vrai/faux, cas pratiques, exercices chiffrés) avec corrigé sourcé.
-5. **Corriger vos copies** (dissertation, commentaire d'arrêt, cas pratique, exercice de finance) : conseils sur chaque erreur, comparaison avec vos **annales corrigées** et les documents de méthode (par exemple Dalloz) que vous fournissez, et suivi de vos erreurs récurrentes. Avant de corriger, le skill vous demande si vous avez des annales corrigées, un corrigé type ou le barème du professeur. Si vous lui confiez vos **copies notées** et vos **annales**, il apprend ce que vos professeurs valorisent et sanctionnent vraiment, et relève les bonnes pratiques visibles dans les corrigés.
-6. Sortir les **notions clés** : termes techniques, grands principes et grands concepts, avec la définition du cours mot pour mot et la définition des sources officielles.
+4. Faire des **quiz** (QCM, vrai/faux, cas pratiques, exercices chiffrés), avec un corrigé sourcé.
+5. **Corriger vos copies** (dissertation, commentaire d'arrêt, cas pratique, exercice de finance). Avant de commencer, il vous demande le sujet, vos annales corrigées, un corrigé type ou le barème du professeur. Il commente chaque erreur, compare avec les annales et les documents de méthode que vous lui donnez, et garde la trace de vos erreurs récurrentes. Si vous lui confiez vos copies notées et vos annales, il apprend ce que vos professeurs récompensent ou sanctionnent, et repère les bonnes pratiques des corrigés.
+6. Sortir les **notions clés** d'un cours : termes techniques, grands principes et grands concepts, avec la définition du cours mot pour mot et celle des sources officielles.
 
-Dans tous les modes, **les termes techniques sont conservés tels quels** : s'ils sont expliqués, l'explication est ajoutée à côté, le terme n'est jamais remplacé.
+Les termes techniques ne sont jamais remplacés. Quand Claude explique un terme, il ajoute l'explication à côté.
 
-> *English summary: a Claude skill for French law & finance students. It enriches lecture notes by adding official legal sources without changing a word of the professor's text (verified by a script), fact-checks claims against official French government databases, and builds revision sheets and quizzes, and gives feedback on the student's essays using past corrected exams and method guides, while keeping technical vocabulary intact.*
+> *English summary: a Claude skill for French law and finance students. It adds official legal sources to lecture notes without changing a word of the professor's text (checked by a script), fact-checks claims against official French databases, builds revision sheets, quizzes and key-notion lists, and gives feedback on the student's essays based on their teachers' real comments and past corrected exams. Technical vocabulary is always kept as is.*
 
----
+Le mode d'emploi complet est dans [GUIDE.md](GUIDE.md).
 
 ## Installation
 
@@ -25,35 +25,20 @@ cp -r lex-appeal/lex-appeal ~/.claude/skills/
 mkdir -p ~/.claude/commands && cp lex-appeal/commands/*.md ~/.claude/commands/
 ```
 
-Redémarrez Claude Code. Tapez `/lex-aide` pour voir les commandes (`/lex-enrichir`, `/lex-verifier`, `/lex-fiche`, `/lex-quiz`, `/lex-corriger`, `/lex-retour`, `/lex-notions`, `/lex-suggestion`). Le skill se déclenche aussi tout seul quand vous parlez de vos cours, de Légifrance, de fiches ou de quiz.
+Redémarrez Claude Code, puis tapez `/lex-aide` pour voir les commandes (`/lex-enrichir`, `/lex-verifier`, `/lex-fiche`, `/lex-quiz`, `/lex-corriger`, `/lex-retour`, `/lex-notions`, `/lex-suggestion`). Le skill se lance aussi tout seul quand vous parlez de vos cours, de Légifrance, de fiches ou de quiz.
 
-### Claude.ai (web / application)
+### Claude.ai (web et application)
 
-Téléchargez le fichier `lex-appeal.skill` depuis la page *Releases* du dépôt (ou zippez le dossier `lex-appeal/`), puis ajoutez-le dans **Paramètres → Capacités → Skills**.
+Téléchargez le fichier `lex-appeal.skill` sur la page *Releases* du dépôt (ou zippez le dossier `lex-appeal/`), puis ajoutez-le dans Paramètres → Capacités → Skills. Les commandes `/lex-…` n'existent pas sur claude.ai : demandez simplement ce que vous voulez.
 
-### Pour la recherche sur Légifrance : connectez Legal Data Hunter (recommandé)
+### Recherche sur Légifrance : le connecteur Legal Data Hunter (recommandé)
 
-Le skill utilise en priorité le connecteur **Legal Data Hunter** (serveur MCP, [legaldatahunter.com](https://legaldatahunter.com)), qui donne le texte officiel des codes et de la jurisprudence de Légifrance avec leur statut (en vigueur, abrogé) et leur date. Un skill ne peut pas installer un connecteur lui-même : il faut l'ajouter une fois.
+Le skill passe d'abord par le connecteur Legal Data Hunter (serveur MCP, [legaldatahunter.com](https://legaldatahunter.com)). Il donne le texte officiel des codes et de la jurisprudence de Légifrance, avec leur statut (en vigueur, abrogé) et leur date. Un skill ne peut pas installer de connecteur, il faut donc l'ajouter une fois :
 
-- **claude.ai** : Paramètres → Connecteurs → ajoutez *Legal Data Hunter*.
-- **Claude Code** : ajoutez-le comme serveur MCP (voir la documentation de Legal Data Hunter pour l'adresse du serveur).
+- sur claude.ai : Paramètres → Connecteurs → *Legal Data Hunter* ;
+- dans Claude Code : ajoutez-le comme serveur MCP (l'adresse est dans la documentation de Legal Data Hunter).
 
-L'offre gratuite a une limite quotidienne. Quand elle est atteinte, ou si le connecteur n'est pas installé, le skill passe à la recherche web sur les sites officiels (Conseil constitutionnel, Sénat, service-public…), car Légifrance bloque souvent l'accès automatique. Ce qu'il ne peut pas confirmer est marqué **non vérifié**, avec un lien de recherche Légifrance.
-
-### Vérification en parallèle (sous-agents)
-
-Pour un long document (8 affirmations ou plus), quand Claude peut lancer des sous-agents (Claude Code notamment), le skill répartit la vérification :
-
-- **Claude, en chef d'orchestre**, relève chaque affirmation, citée telle quelle, et la range dans un lot selon le type de source : codes et lois, jurisprudence judiciaire, jurisprudence administrative et constitutionnelle, finance et fiscal (4 lots au maximum).
-- **Un vérificateur par lot** travaille en parallèle des autres, avec les mêmes règles que le skill : sources officielles seulement, aucun lien inventé, termes techniques intacts, et sa part du quota Legal Data Hunter.
-- **Un contre-vérificateur indépendant** revérifie chaque ⚠️ et ❌ sans voir le premier verdict. Si les deux avis divergent, le point passe en ❓, avec un conseil : demander au professeur. Le skill évite ainsi de signaler à tort une erreur dans le cours.
-- **Un contrôle final** retire tout lien qui ne vient pas d'une vraie recherche.
-
-Vous recevez le même tableau qu'avant, plus une ligne qui indique combien de vérificateurs ont travaillé. Pour un texte court, ou là où les sous-agents n'existent pas (claude.ai), la vérification se fait une affirmation après l'autre, comme avant. Détails : `lex-appeal/references/verificateurs.md`.
-
----
-
-📘 **Mode d'emploi complet : [GUIDE.md](GUIDE.md)**
+L'offre gratuite a une limite par jour. Une fois la limite atteinte, ou sans connecteur, le skill cherche sur les autres sites officiels (Conseil constitutionnel, Sénat, service-public…), parce que Légifrance bloque souvent les accès automatiques. Ce qu'il n'arrive pas à confirmer est marqué « non vérifié », avec un lien de recherche Légifrance.
 
 ## Exemples de demandes
 
@@ -66,11 +51,9 @@ Vous recevez le même tableau qu'avant, plus une ligne qui indique combien de v�
 - « Quelles erreurs je refais tout le temps dans mes dissertations ? »
 - « Sors-moi les termes et les grands principes du chapitre 2, avec les définitions exactes, en flashcards »
 
----
-
 ## Le principe « ajout uniquement »
 
-Chaque ajout est entouré de balises invisibles à l'affichage :
+Chaque ajout est entouré de balises qui ne s'affichent pas :
 
 ```markdown
 <!-- ajout:debut -->
@@ -79,17 +62,60 @@ Chaque ajout est entouré de balises invisibles à l'affichage :
 <!-- ajout:fin -->
 ```
 
-Si Claude pense que le cours contient une erreur ou une référence ancienne (par exemple l'ancien article 1134 du Code civil, renuméroté en 2016), il **ne corrige pas le texte** : il ajoute un bloc **⚠️ Point à vérifier** pour que vous puissiez en parler à votre professeur.
+Si Claude pense que le cours contient une erreur ou une référence ancienne (l'ancien article 1134 du Code civil, renuméroté en 2016, par exemple), il ne touche pas au texte. Il ajoute un bloc « ⚠️ Point à vérifier » pour que vous en parliez à votre professeur.
 
-Vous pouvez vérifier vous-même que rien n'a été modifié :
+Vous pouvez contrôler vous-même que rien n'a changé :
 
 ```bash
 python3 lex-appeal/scripts/verifier_ajouts.py cours_original.md cours_enrichi.md
 ```
 
-Réponse `OK` = texte du professeur intact. Sinon, le script affiche les lignes modifiées.
+Si le script répond `OK`, le texte du professeur est intact. Sinon, il affiche les lignes modifiées.
 
----
+## Vérification en parallèle
+
+Pour un long document (8 affirmations ou plus), quand Claude peut lancer des sous-agents (dans Claude Code, notamment), le skill partage le travail. Claude relève chaque affirmation telle qu'elle est écrite et la classe selon le type de source : codes et lois, jurisprudence judiciaire, jurisprudence administrative et constitutionnelle, finance et fiscal. Chaque groupe (quatre au plus) part chez un vérificateur, et les vérificateurs travaillent en même temps, avec les règles du skill : sources officielles seulement, aucun lien inventé, termes techniques intacts, et chacun sa part du quota Legal Data Hunter.
+
+Un second vérificateur reprend ensuite chaque ⚠️ et ❌ sans voir le premier verdict. Si les deux ne sont pas d'accord, le point passe en ❓ et le skill vous conseille d'en parler au professeur, ce qui évite de signaler à tort une erreur dans le cours. Avant de rendre le tableau, Claude retire tout lien qui ne vient pas d'une vraie recherche.
+
+Vous recevez le même tableau que d'habitude, avec une ligne qui indique combien de vérificateurs ont travaillé. Pour un texte court, ou là où les sous-agents n'existent pas (claude.ai), Claude vérifie les affirmations une par une. Le détail est dans `lex-appeal/references/verificateurs.md`.
+
+## Votre méthode de fac
+
+Le skill corrige les copies et construit les fiches selon la méthode de votre fac, placée dans `lex-appeal/references/methode-fac.md`. Ce fichier vient de cours personnels, il n'est donc pas publié sur GitHub (voir `.gitignore`). Pour l'utiliser, créez-le chez vous avec les critères de votre fac (fiche d'arrêt, dissertation, commentaire, cas pratique). Sans lui, le skill suit la méthode universitaire générale et des annales corrigées trouvées en ligne (Dalloz Étudiant, sites de facs).
+
+## Vos copies notées et vos annales
+
+Pour que la correction colle à vos propres professeurs, gardez chez vous, jamais sur GitHub :
+
+- `mes-copies/` : vos copies notées, avec les remarques du prof, l'appréciation et la note ;
+- `mes-annales/` : les annales corrigées de votre cours ou de votre fac.
+
+Le skill en tire un fichier `mes-attentes-prof.md`. On y trouve ce que vos profs récompensent et ce qu'ils sanctionnent, avec leurs remarques citées, ainsi que les bonnes pratiques visibles dans les annales : forme de la problématique, plan, accroche, nombre d'arrêts cités… Vos nouvelles copies sont d'abord comparées à ces attentes, puis à la méthode générale. Le détail est dans `lex-appeal/references/attentes-prof.md`.
+
+## Les notions clés (`/lex-notions`)
+
+Pour réviser le vocabulaire et les bases, le skill relève les termes techniques, les grands principes et les grands concepts du cours. Pour chacun, il donne le terme d'origine (jamais un synonyme), la définition du cours mot pour mot, la définition officielle avec sa source et sa date, le fondement (article ou arrêt), les précisions utiles et ce qu'il ne faut pas confondre. Quand le cours et la source officielle ne disent pas la même chose, il montre les deux. Il peut aussi en faire des flashcards (importables dans Anki) ou un quiz.
+
+## Envoyer une suggestion (`/lex-suggestion`)
+
+Vous avez une idée ou vous avez trouvé un problème ? La commande vous aide à rédiger la suggestion, sans contenu de cours ni information personnelle, puis vous donne un lien GitHub prérempli. Un clic suffit pour qu'elle arrive dans les [Issues](https://github.com/blackxmat/Lex-appeal/issues) du dépôt. Vous pouvez aussi passer par Issues → New issue → « Suggestion ou problème ». Il faut un compte GitHub.
+
+## Confidentialité de vos documents
+
+Vos documents restent sur votre ordinateur. Le `.gitignore` exclut `exemples/`, `mes-cours/`, `mes-copies/`, `mes-annales/`, `mes-notes.md`, `mes-erreurs-recurrentes.md`, `mes-attentes-prof.md` et `methode-fac.md`, pour qu'aucun de ces fichiers ne parte sur GitHub par erreur.
+
+Le skill se contente de les lire. Une de ses règles lui interdit d'en recopier le contenu dans un fichier public, une suggestion, un commit ou sur GitHub. S'il a besoin d'un exemple, il en invente un.
+
+L'utilisation de vos conversations pour entraîner les modèles ne dépend pas du skill. Elle se règle dans les paramètres de confidentialité de votre compte claude.ai, où vous pouvez la désactiver.
+
+## Limites et bon usage
+
+- Ce n'est pas un conseil juridique. Pour une situation réelle, voyez un professionnel.
+- Le skill n'écrit pas vos devoirs notés à votre place. Il explique la méthode, vérifie les sources et corrige vos brouillons. Pour une copie qui sera notée, il donne le diagnostic et les conseils, et c'est vous qui corrigez.
+- Il n'a pas accès aux bases payantes (Dalloz, Lexis). Donnez-lui les documents de méthode ou les annales auxquels vous avez accès, souvent par la bibliothèque universitaire ou l'ENT. Pour les règles de droit, il ne cite que des sources officielles.
+- Vérifiez vous-même les ajouts importants sur Légifrance : Claude peut se tromper, c'est pour ça qu'il donne les liens et les dates de consultation.
+- Ne publiez pas les cours de vos professeurs sans leur accord : ils sont protégés par le droit d'auteur.
 
 ## Structure du dépôt
 
@@ -101,7 +127,7 @@ lex-appeal/
 ├── LICENSE                      (MIT)
 ├── .github/ISSUE_TEMPLATE/      formulaire « Suggestion »
 └── lex-appeal/                  ← le skill (dossier à installer)
-    ├── SKILL.md                 instructions principales (5 modes, 3 règles)
+    ├── SKILL.md                 instructions principales (6 modes, 4 règles)
     ├── references/
     │   ├── sources-officielles.md   sites officiels, méthode de recherche, pièges
     │   ├── enrichissement.md        quoi ajouter, types de blocs, exemple
@@ -115,43 +141,6 @@ lex-appeal/
     │   └── verifier_ajouts.py       contrôle que le texte original est intact
     └── evals/                   cas de test (format `claude plugin eval`)
 ```
-
----
-
-## Votre méthode de fac
-
-Le skill corrige et construit les fiches selon **la méthode de votre fac**, placée dans `lex-appeal/references/methode-fac.md`. Ce fichier est tiré de cours personnels, il n'est donc **pas publié** sur GitHub (voir `.gitignore`). Pour l'utiliser chez vous, créez ce fichier avec les critères de méthode de votre propre fac (fiche d'arrêt, dissertation, commentaire, cas pratique). Sans ce fichier, le skill utilise la méthode universitaire générale et des annales corrigées trouvées en ligne (Dalloz Étudiant, sites de facs).
-
-## Vos copies notées et vos annales
-
-Pour que la correction colle à **vos** professeurs, mettez chez vous (jamais sur GitHub) :
-
-- `mes-copies/` : vos copies notées, avec les remarques du prof, l'appréciation et la note ;
-- `mes-annales/` : les annales corrigées de votre cours ou de votre fac.
-
-Le skill en tire un fichier `mes-attentes-prof.md` : ce que vos profs **valorisent**, ce qu'ils **sanctionnent** (avec leurs remarques citées) et les **bonnes pratiques visibles dans les annales** (forme de la problématique, plan, accroche, nombre d'arrêts cités…). Il vérifie ensuite vos nouvelles copies par rapport à ces attentes réelles, avant la méthode générale. Détails : `lex-appeal/references/attentes-prof.md`.
-
-## Notions clés : `/lex-notions`
-
-Pour réviser le vocabulaire et les fondamentaux : le skill relève les **termes techniques**, les **grands principes** et les **grands concepts** du cours. Pour chacun : le terme original (jamais de synonyme), la **définition du cours mot pour mot**, la **définition officielle** avec sa source et sa date, le fondement (article ou arrêt), les précisions et ce qu'il ne faut pas confondre. Si le cours et la source officielle diffèrent, les deux sont montrés. En option : flashcards (importables dans Anki) et quiz.
-
-## Suggestions : `/lex-suggestion`
-
-Une idée ou un problème ? La commande vous aide à rédiger la suggestion, **sans aucun contenu de cours ni information personnelle**, puis vous donne un lien GitHub prérempli : un clic, et elle arrive dans les [Issues](https://github.com/blackxmat/Lex-appeal/issues) du dépôt. Vous pouvez aussi passer directement par **Issues → New issue → Suggestion ou problème**. Il faut un compte GitHub.
-
-## Confidentialité de vos documents
-
-- **Vos documents restent chez vous.** Le `.gitignore` exclut `exemples/`, `mes-cours/`, `mes-copies/`, `mes-annales/`, `mes-notes.md`, `mes-erreurs-recurrentes.md`, `mes-attentes-prof.md` et `methode-fac.md`, pour qu'ils ne partent jamais sur GitHub par erreur.
-- **Le skill les lit seulement.** Une règle du skill lui interdit de recopier leur contenu dans un fichier public, une suggestion, un commit ou GitHub ; pour un exemple, il en invente un.
-- **L'entraînement des modèles ne dépend pas du skill.** C'est un réglage de votre compte claude.ai, dans les paramètres de confidentialité : désactivez l'option qui autorise l'utilisation de vos conversations pour améliorer Claude.
-
-## Limites et bon usage
-
-- **Ce n'est pas un conseil juridique.** Pour une situation réelle, consultez un professionnel.
-- **Intégrité académique** : le skill n'écrit pas vos devoirs notés à votre place ; il explique la méthode, vérifie les sources et corrige vos brouillons. Pour une copie qui sera notée, il vous donne le diagnostic et les conseils, et c'est vous qui corrigez.
-- **Dalloz et autres éditeurs** : le skill n'a pas accès aux bases payantes. Fournissez les documents de méthode ou annales auxquels vous avez accès (souvent via la bibliothèque universitaire / l'ENT). Pour les règles de droit, les preuves citées restent des sources officielles.
-- **Vérifiez toujours** les ajouts importants vous-même sur Légifrance : Claude peut se tromper, d'où les liens et les dates de consultation.
-- **Ne publiez pas les cours de vos professeurs** sur GitHub sans leur accord : ils sont protégés par le droit d'auteur. Le `.gitignore` exclut un dossier `mes-cours/` pour vous éviter de les envoyer par erreur.
 
 ## Licence
 
