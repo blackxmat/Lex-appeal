@@ -1,6 +1,6 @@
 # ⚖️ Lex Appeal · Claude skill for French law students
 
-Un *skill* (compétence) pour Claude qui aide un étudiant en licence de droit / finance à travailler sur **ses propres cours** :
+Un *skill* pour Claude qui aide un étudiant en licence de droit à travailler sur **ses propres cours** :
 
 1. **Enrichir** les notes du professeur **sans jamais les modifier** : Claude ajoute seulement des blocs balisés (articles de loi, jurisprudence, définitions, points à vérifier), et un script vérifie que le texte original est resté identique mot pour mot.
 2. **Vérifier** l'exactitude des informations (articles, arrêts, dates, chiffres) sur des **sources officielles** : Légifrance, service-public.fr, vie-publique.fr, Conseil constitutionnel, Conseil d'État, Cour de cassation, BOFiP, AMF, Banque de France, ANC, INSEE, EUR-Lex…
