@@ -1,6 +1,6 @@
 # Lex Appeal, un skill Claude pour les étudiants en droit
 
-Lex Appeal est un *skill* pour Claude. Il aide un étudiant en licence de droit (et de finance) à travailler sur ses propres cours et ses propres copies. Il sait faire six choses :
+Lex Appeal est un *skill* pour Claude. Il aide un étudiant en licence de droit à travailler sur ses propres cours et ses propres copies. Il sait faire six choses :
 
 1. **Enrichir** les notes du professeur sans en changer un mot. Claude ajoute des blocs balisés (articles, jurisprudence, définitions, points à vérifier), puis un script contrôle que le texte d'origine est resté identique.
 2. **Vérifier** les articles, arrêts, dates et chiffres sur des sources officielles : Légifrance, service-public.fr, vie-publique.fr, le Conseil constitutionnel, le Conseil d'État, la Cour de cassation, le BOFiP, l'AMF, la Banque de France, l'ANC, l'INSEE, EUR-Lex…
