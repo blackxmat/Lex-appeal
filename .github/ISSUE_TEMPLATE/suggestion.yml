@@ -1,0 +1,37 @@
+name: Suggestion ou problème
+description: Proposer une idée ou signaler un problème sur Lex Appeal
+title: "[Suggestion] "
+labels: ["suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci ! **N'ajoutez aucun contenu de cours, de copie, d'annale ni d'information personnelle** : ce dépôt est public.
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options:
+        - Idée
+        - Problème
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode concerné
+      options:
+        - Enrichir
+        - Vérifier
+        - Fiche de révision
+        - Quiz
+        - Corriger ma copie / retour de copie
+        - Notions clés
+        - Autre
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Que proposez-vous, ou que s'est-il passé et qu'attendiez-vous ?
+    validations:
+      required: true

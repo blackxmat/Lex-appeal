@@ -8,11 +8,12 @@
 
 Vous donnez vos notes, votre fiche ou votre copie ; Lex Appeal **ajoute** des sources officielles sans rien changer, **vérifie** ce qui est juste et à jour, fait des **fiches**, des **quiz**, et **corrige** vos copies avec des conseils.
 
-## Les 3 règles qu'il respecte toujours
+## Les 4 règles qu'il respecte toujours
 
 1. **Le texte du professeur n'est jamais modifié.** Tout ce que Claude ajoute est dans un bloc ➕ ou ⚠️, et un petit script vérifie que l'original est intact, mot pour mot.
 2. **Les termes techniques restent tels quels.** *Nullité*, *résolution*, *capitaux propres*… Si un terme est expliqué, l'explication est ajoutée à côté ; le terme n'est jamais remplacé.
 3. **Seulement des sources vérifiées.** Un article ou un arrêt n'est cité que s'il a été trouvé sur une source officielle (Légifrance via Legal Data Hunter, Conseil constitutionnel, service-public…). Sinon : **❓ non vérifié**, avec un lien pour vérifier vous-même.
+4. **Vos documents restent privés.** Cours, copies, annales et notes sont lus, jamais publiés : rien ne part sur GitHub, dans une suggestion ou un commit. (L'utilisation de vos conversations pour entraîner les modèles se règle dans les paramètres de confidentialité de claude.ai.)
 
 ---
 
@@ -29,6 +30,8 @@ Tapez `/` dans Claude Code puis le nom de la commande. Glissez votre fichier dan
 | `/lex-quiz` | Vous entraîner : QCM, vrai/faux, cas pratique, exercice chiffré | `/lex-quiz responsabilité délictuelle 10 une par une` |
 | `/lex-corriger` | Faire corriger une dissertation, un commentaire d'arrêt ou un cas pratique | `/lex-corriger ma_dissert.docx entraînement` |
 | `/lex-retour` | Comprendre une copie **rendue** : les remarques du prof et la note | `/lex-retour ma_copie.pdf remarques.jpg 11/20` |
+| `/lex-notions` | Réviser les termes, grands principes et grands concepts avec leurs définitions exactes | `/lex-notions cours_contrats.md flashcards` |
+| `/lex-suggestion` | Envoyer une idée ou signaler un problème à l'auteur du skill | `/lex-suggestion ajouter un mode pour les TD` |
 
 **Sans commande, ça marche aussi.** Écrivez simplement « vérifie ma fiche », « fais-moi un QCM sur la hiérarchie des normes », « corrige mon commentaire » : le skill se déclenche tout seul. C'est d'ailleurs la seule façon de faire sur **claude.ai** et sur l'application mobile, où les commandes `/lex-…` n'existent pas.
 
@@ -60,6 +63,7 @@ Questions d'abord, **corrigé après**, chaque réponse justifiée et sourcée. 
 4. Il peut tenir un fichier `mes-erreurs-recurrentes.md` pour suivre vos progrès d'une copie à l'autre.
 
 **Sur quoi il se base pour corriger et faire les fiches**, dans cet ordre :
+0. **les vraies attentes de vos profs**, tirées de vos copies notées (`mes-copies/`) et de vos annales (`mes-annales/`) : ce qu'ils valorisent, ce qu'ils sanctionnent, les bonnes pratiques des corrigés ;
 1. le corrigé ou le barème de votre professeur, si vous le donnez ;
 2. **la méthode de votre fac** (fichier `references/methode-fac.md` : fiche d'arrêt, dissertation, commentaire, cas pratique), c'est la grille principale ;
 3. des **annales corrigées trouvées en ligne**, notamment sur Dalloz Étudiant et les sites de facs, avec le lien ;
@@ -70,6 +74,9 @@ Questions d'abord, **corrigé après**, chaque réponse justifiée et sourcée. 
 - explique d'où vient la note et les 3 changements qui auraient rapporté le plus ;
 - ne conteste jamais la note : c'est la correction du prof qui fait foi ;
 - tient un fichier `mes-notes.md` pour suivre vos progrès et caler ses estimations sur la façon de noter de chaque prof.
+
+### 📚 Notions clés
+Termes techniques, grands principes, grands concepts : le terme original, la définition du cours mot pour mot, la définition officielle avec sa source, le fondement, et ce qu'il ne faut pas confondre. En option : flashcards et quiz.
 
 > Lex Appeal n'a pas accès aux contenus payants (Dalloz, Lexis) : il n'utilise que les pages qu'il peut ouvrir, et vous pouvez lui donner les documents auxquels vous avez accès via la BU ou l'ENT.
 

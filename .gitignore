@@ -10,3 +10,11 @@ dist/
 
 # Méthode personnelle de la fac (tirée de vos cours) : non publiée
 lex-appeal/references/methode-fac.md
+
+# Exemples et documents personnels : lus par Claude, jamais publiés
+exemples/
+mes-copies/
+mes-annales/
+mes-notes.md
+mes-erreurs-recurrentes.md
+mes-attentes-prof.md

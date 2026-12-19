@@ -6,7 +6,8 @@ Un *skill* pour Claude qui aide un étudiant en licence de droit à travailler s
 2. **Vérifier** l'exactitude des informations (articles, arrêts, dates, chiffres) sur des **sources officielles** : Légifrance, service-public.fr, vie-publique.fr, Conseil constitutionnel, Conseil d'État, Cour de cassation, BOFiP, AMF, Banque de France, ANC, INSEE, EUR-Lex…
 3. Faire des **fiches de révision**.
 4. Faire des **quiz** (QCM, vrai/faux, cas pratiques, exercices chiffrés) avec corrigé sourcé.
-5. **Corriger vos copies** (dissertation, commentaire d'arrêt, cas pratique, exercice de finance) : conseils sur chaque erreur, comparaison avec vos **annales corrigées** et les documents de méthode (par exemple Dalloz) que vous fournissez, et suivi de vos erreurs récurrentes. Avant de corriger, le skill vous demande si vous avez des annales corrigées, un corrigé type ou le barème du professeur.
+5. **Corriger vos copies** (dissertation, commentaire d'arrêt, cas pratique, exercice de finance) : conseils sur chaque erreur, comparaison avec vos **annales corrigées** et les documents de méthode (par exemple Dalloz) que vous fournissez, et suivi de vos erreurs récurrentes. Avant de corriger, le skill vous demande si vous avez des annales corrigées, un corrigé type ou le barème du professeur. Si vous lui confiez vos **copies notées** et vos **annales**, il apprend ce que vos professeurs valorisent et sanctionnent vraiment, et relève les bonnes pratiques visibles dans les corrigés.
+6. Sortir les **notions clés** : termes techniques, grands principes et grands concepts, avec la définition du cours mot pour mot et la définition des sources officielles.
 
 Dans tous les modes, **les termes techniques sont conservés tels quels** : s'ils sont expliqués, l'explication est ajoutée à côté, le terme n'est jamais remplacé.
 
@@ -24,7 +25,7 @@ cp -r lex-appeal/lex-appeal ~/.claude/skills/
 mkdir -p ~/.claude/commands && cp lex-appeal/commands/*.md ~/.claude/commands/
 ```
 
-Redémarrez Claude Code. Tapez `/lex-aide` pour voir les commandes (`/lex-enrichir`, `/lex-verifier`, `/lex-fiche`, `/lex-quiz`, `/lex-corriger`, `/lex-retour`). Le skill se déclenche aussi tout seul quand vous parlez de vos cours, de Légifrance, de fiches ou de quiz.
+Redémarrez Claude Code. Tapez `/lex-aide` pour voir les commandes (`/lex-enrichir`, `/lex-verifier`, `/lex-fiche`, `/lex-quiz`, `/lex-corriger`, `/lex-retour`, `/lex-notions`, `/lex-suggestion`). Le skill se déclenche aussi tout seul quand vous parlez de vos cours, de Légifrance, de fiches ou de quiz.
 
 ### Claude.ai (web / application)
 
@@ -63,8 +64,7 @@ Vous recevez le même tableau qu'avant, plus une ligne qui indique combien de v�
 - « Interroge-moi une question à la fois sur la comptabilité générale, avec des écritures au journal »
 - « Corrige mon commentaire d'arrêt, voilà le sujet et les annales corrigées de l'an dernier »
 - « Quelles erreurs je refais tout le temps dans mes dissertations ? »
-
-Voir [`exemples/`](exemples/) : un cours original et sa version enrichie.
+- « Sors-moi les termes et les grands principes du chapitre 2, avec les définitions exactes, en flashcards »
 
 ---
 
@@ -99,7 +99,7 @@ lex-appeal/
 ├── GUIDE.md                     guide d'utilisation (à partager)
 ├── commands/                    commandes /lex-… pour Claude Code
 ├── LICENSE                      (MIT)
-├── exemples/                    cours original + version enrichie
+├── .github/ISSUE_TEMPLATE/      formulaire « Suggestion »
 └── lex-appeal/                  ← le skill (dossier à installer)
     ├── SKILL.md                 instructions principales (5 modes, 3 règles)
     ├── references/
@@ -107,6 +107,8 @@ lex-appeal/
     │   ├── enrichissement.md        quoi ajouter, types de blocs, exemple
     │   ├── verification.md          méthode et barème ✅ ⚠️ ❌ ❓
     │   ├── verificateurs.md         vérification en parallèle par sous-agents
+    │   ├── attentes-prof.md         vraies appréciations des profs et bonnes pratiques des annales
+    │   ├── notions.md               notions clés : termes, principes, concepts
     │   ├── fiches-et-quiz.md        modèles de fiche et formats de quiz
     │   └── correction-copies.md     correction des copies, grilles par exercice
     ├── scripts/
@@ -119,6 +121,29 @@ lex-appeal/
 ## Votre méthode de fac
 
 Le skill corrige et construit les fiches selon **la méthode de votre fac**, placée dans `lex-appeal/references/methode-fac.md`. Ce fichier est tiré de cours personnels, il n'est donc **pas publié** sur GitHub (voir `.gitignore`). Pour l'utiliser chez vous, créez ce fichier avec les critères de méthode de votre propre fac (fiche d'arrêt, dissertation, commentaire, cas pratique). Sans ce fichier, le skill utilise la méthode universitaire générale et des annales corrigées trouvées en ligne (Dalloz Étudiant, sites de facs).
+
+## Vos copies notées et vos annales
+
+Pour que la correction colle à **vos** professeurs, mettez chez vous (jamais sur GitHub) :
+
+- `mes-copies/` : vos copies notées, avec les remarques du prof, l'appréciation et la note ;
+- `mes-annales/` : les annales corrigées de votre cours ou de votre fac.
+
+Le skill en tire un fichier `mes-attentes-prof.md` : ce que vos profs **valorisent**, ce qu'ils **sanctionnent** (avec leurs remarques citées) et les **bonnes pratiques visibles dans les annales** (forme de la problématique, plan, accroche, nombre d'arrêts cités…). Il vérifie ensuite vos nouvelles copies par rapport à ces attentes réelles, avant la méthode générale. Détails : `lex-appeal/references/attentes-prof.md`.
+
+## Notions clés : `/lex-notions`
+
+Pour réviser le vocabulaire et les fondamentaux : le skill relève les **termes techniques**, les **grands principes** et les **grands concepts** du cours. Pour chacun : le terme original (jamais de synonyme), la **définition du cours mot pour mot**, la **définition officielle** avec sa source et sa date, le fondement (article ou arrêt), les précisions et ce qu'il ne faut pas confondre. Si le cours et la source officielle diffèrent, les deux sont montrés. En option : flashcards (importables dans Anki) et quiz.
+
+## Suggestions : `/lex-suggestion`
+
+Une idée ou un problème ? La commande vous aide à rédiger la suggestion, **sans aucun contenu de cours ni information personnelle**, puis vous donne un lien GitHub prérempli : un clic, et elle arrive dans les [Issues](https://github.com/blackxmat/Lex-appeal/issues) du dépôt. Vous pouvez aussi passer directement par **Issues → New issue → Suggestion ou problème**. Il faut un compte GitHub.
+
+## Confidentialité de vos documents
+
+- **Vos documents restent chez vous.** Le `.gitignore` exclut `exemples/`, `mes-cours/`, `mes-copies/`, `mes-annales/`, `mes-notes.md`, `mes-erreurs-recurrentes.md`, `mes-attentes-prof.md` et `methode-fac.md`, pour qu'ils ne partent jamais sur GitHub par erreur.
+- **Le skill les lit seulement.** Une règle du skill lui interdit de recopier leur contenu dans un fichier public, une suggestion, un commit ou GitHub ; pour un exemple, il en invente un.
+- **L'entraînement des modèles ne dépend pas du skill.** C'est un réglage de votre compte claude.ai, dans les paramètres de confidentialité : désactivez l'option qui autorise l'utilisation de vos conversations pour améliorer Claude.
 
 ## Limites et bon usage
 
