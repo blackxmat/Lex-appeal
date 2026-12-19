@@ -77,5 +77,6 @@ In an interactive chat, offer: "Tu veux que je te pose les questions une par une
 ### Rules
 - Technical terms in the question and the answer are the exact ones from the course.
 - Every answer that relies on a rule cites its source (article, arrêt, or "cours du professeur").
+- Put ❓ only on a claim you actually tried and failed to verify, once, at the end of its sentence. Never on a plain label or a distractor you are merely naming (e.g. « 706 Prestations de services »).
 - Don't test outside the course unless the student asks for "aller plus loin"; label such questions ➕.
 - Vary difficulty: some recall, some application, one or two "partiel" style.
