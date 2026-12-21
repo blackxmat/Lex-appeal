@@ -6,6 +6,8 @@ Quote each claim exactly as written: the report points at problems, it doesn't r
 
 ## 1. Extract the claims
 
+References (articles, lois, décisions) are where hallucinations hide: an existing number is not enough, compare the number, date, subject and status with the official text.
+
 Go through the document and list every statement that can be checked:
 
 - article numbers and what they say

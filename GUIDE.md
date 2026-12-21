@@ -12,7 +12,7 @@ Vous donnez vos notes, votre fiche ou votre copie ; Lex Appeal **ajoute** des so
 
 1. **Le texte du professeur n'est jamais modifié.** Tout ce que Claude ajoute est dans un bloc ➕ ou ⚠️, et un petit script vérifie que l'original est intact, mot pour mot.
 2. **Les termes techniques restent tels quels.** *Nullité*, *résolution*, *capitaux propres*… Si un terme est expliqué, l'explication est ajoutée à côté ; le terme n'est jamais remplacé.
-3. **Seulement des sources vérifiées.** Un article ou un arrêt n'est cité que s'il a été trouvé sur une source officielle (Légifrance via Legal Data Hunter, Conseil constitutionnel, service-public…). Sinon : **❓ non vérifié**, avec un lien pour vérifier vous-même.
+3. **Seulement des sources vérifiées.** Un article ou un arrêt n'est cité que s'il a été trouvé sur une source officielle (Légifrance via OpenLegi, Conseil constitutionnel, service-public…). Sinon : **❓ non vérifié**, avec un lien pour vérifier vous-même.
 4. **Vos documents restent privés.** Cours, copies, annales et notes sont lus, jamais publiés : rien ne part sur GitHub, dans une suggestion ou un commit. (L'utilisation de vos conversations pour entraîner les modèles se règle dans les paramètres de confidentialité de claude.ai.)
 
 ---
@@ -57,7 +57,7 @@ Le plan du prof, ses définitions mot pour mot, les articles et arrêts clés, l
 Questions d'abord, **corrigé après**, chaque réponse justifiée et sourcée. En mode « une par une », Claude vous interroge, corrige et compte les points.
 
 ### ✍️ Corriger ma copie
-1. Claude vous demande d'abord : le sujet, des **annales corrigées** ou un corrigé type, le **barème**, le **document de méthode** (Dalloz, guide de la fac), et s'il s'agit d'un entraînement ou d'une copie notée.
+1. Claude vous demande d'abord : le sujet, des **annales corrigées** ou un corrigé type, le **barème**, le **document de méthode** (guide de la fac), et s'il s'agit d'un entraînement ou d'une copie notée.
 2. Il vous donne : ce qui marche, les erreurs classées de la plus coûteuse à la moins coûteuse (fond, méthode, vocabulaire, forme), 3 priorités pour la prochaine fois.
 3. Il **ne réécrit pas votre copie** : au plus une phrase en exemple. Pour une copie notée, c'est vous qui corrigez.
 4. Il peut tenir un fichier `mes-erreurs-recurrentes.md` pour suivre vos progrès d'une copie à l'autre.
@@ -66,7 +66,7 @@ Questions d'abord, **corrigé après**, chaque réponse justifiée et sourcée. 
 0. **les vraies attentes de vos profs**, tirées de vos copies notées (`mes-copies/`) et de vos annales (`mes-annales/`) : ce qu'ils valorisent, ce qu'ils sanctionnent, les bonnes pratiques des corrigés ;
 1. le corrigé ou le barème de votre professeur, si vous le donnez ;
 2. **la méthode de votre fac** (fichier `references/methode-fac.md` : fiche d'arrêt, dissertation, commentaire, cas pratique), c'est la grille principale ;
-3. des **annales corrigées trouvées en ligne**, notamment sur Dalloz Étudiant et les sites de facs, avec le lien ;
+3. des **annales corrigées trouvées en ligne**, sur les sites de facs, avec le lien ;
 4. la méthode universitaire générale.
 
 **Copie rendue par le prof ?** Donnez la copie, les remarques (annotations, appréciation, rapport de correction, même en photo) et la note. Lex Appeal :
@@ -78,17 +78,39 @@ Questions d'abord, **corrigé après**, chaque réponse justifiée et sourcée. 
 ### 📚 Notions clés
 Termes techniques, grands principes, grands concepts : le terme original, la définition du cours mot pour mot, la définition officielle avec sa source, le fondement, et ce qu'il ne faut pas confondre. En option : flashcards et quiz.
 
-> Lex Appeal n'a pas accès aux contenus payants (Dalloz, Lexis) : il n'utilise que les pages qu'il peut ouvrir, et vous pouvez lui donner les documents auxquels vous avez accès via la BU ou l'ENT.
+> Lex Appeal n'accède ni à Dalloz ni aux autres contenus payants : il n'utilise que les pages publiques qu'il peut ouvrir.
 
 ---
 
-## Legal Data Hunter : la recherche dans Légifrance
+## OpenLegi : la recherche dans Légifrance
 
-Légifrance bloque souvent l'accès automatique. Lex Appeal passe donc d'abord par **Legal Data Hunter**, un connecteur qui donne le texte officiel des codes et de la jurisprudence avec leur statut (en vigueur, abrogé) et leur date.
+Chacun crée son propre compte, une seule fois.
 
-- **Déjà connecté ?** Si vous l'avez ajouté à votre compte Claude, rien à faire.
-- **Sinon** : claude.ai → Paramètres → Connecteurs → *Legal Data Hunter*.
-- **Limite gratuite** : quelques recherches par jour. Quand elle est atteinte, Lex Appeal le dit, passe aux autres sites officiels (Conseil constitutionnel, Sénat, service-public…) et marque le reste **❓ non vérifié** avec un lien Légifrance.
+1. **Créer un compte** sur [openlegi.fr](https://www.openlegi.fr/accounts/signup/).
+2. **Brancher le connecteur**
+   - claude.ai : Paramètres → Connecteurs → Ajouter un connecteur personnalisé, avec l'adresse `https://mcp.openlegi.fr/legifrance/mcp`. Si un *Client ID* est demandé, copiez celui indiqué [sur cette page](https://www.openlegi.fr/documentation/demarrage-rapide/probleme-connexion-claude-oauth/), laissez le *Client Secret* vide, puis connectez-vous à OpenLegi.
+   - Claude Code : copiez l'adresse du service depuis votre [tableau de bord](https://auth.openlegi.fr/users/dashboard/) (elle contient votre jeton personnel), puis lancez `claude mcp add --transport http openlegi "ADRESSE_COPIÉE"`.
+3. **Ne partagez jamais** cette adresse avec jeton. En cas de fuite, régénérez le jeton depuis le tableau de bord.
+
+### Version plus rapide : votre propre clé Légifrance (facultatif)
+
+Sans clé, vous partagez la limite d'utilisation avec les autres comptes gratuits. Avec votre clé PISTE, gratuite, vos recherches ne sont plus décomptées (hors protection anti-abus).
+
+1. Créez un compte sur [piste.gouv.fr](https://piste.gouv.fr), puis une application abonnée à l'**API Légifrance**. L'approbation peut prendre quelques jours.
+2. Dans l'application, en environnement **Production** (pas Sandbox), copiez le **Client ID** et le **Consumer Secret** (pas les « API Keys »).
+3. Sur OpenLegi : tableau de bord → **Clés OAuth** → **Ajouter une clé**, collez les deux valeurs, attendez le statut **Active**.
+
+Détail : [documentation OpenLegi](https://www.openlegi.fr/documentation/demarrage-rapide/cles-api-personnelles/).
+
+> Lors d'un essai en décembre 2026, les codes et la jurisprudence judiciaire et administrative répondaient avec un compte gratuit. Si OpenLegi demande un abonnement, le skill passe par les sites des juridictions.
+
+---
+
+## Conditions d'utilisation
+
+- Lex Appeal **n'accède pas à Dalloz**, ni aux autres bases payantes avec votre compte.
+- Ne partagez ni ne publiez de documents protégés.
+- Vos jetons et clés restent privés.
 
 ---
 

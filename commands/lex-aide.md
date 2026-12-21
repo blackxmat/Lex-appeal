@@ -15,4 +15,4 @@ Présente brièvement le skill **lex-appeal** et ses commandes, en français, sa
 | `/lex-notions <fichier ou thème>` | Sortir les termes, grands principes et grands concepts avec leurs définitions exactes (cours + sources officielles) |
 | `/lex-suggestion <idée ou problème>` | Envoyer une suggestion à l'auteur du skill sur GitHub (lien prérempli) |
 
-Rappelle les 4 règles (rien n'est modifié dans le texte du prof, les termes techniques restent, seulement des sources vérifiées, mes documents restent privés et ne sont jamais publiés) et que Legal Data Hunter est utilisé en premier s'il est connecté. Donne un exemple d'utilisation pour chaque commande.
+Rappelle les 4 règles (rien n'est modifié dans le texte du prof, les termes techniques restent, seulement des sources vérifiées, mes documents restent privés et ne sont jamais publiés) et qu'OpenLegi est utilisé en premier s'il est connecté. Donne un exemple d'utilisation pour chaque commande.

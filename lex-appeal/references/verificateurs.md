@@ -33,7 +33,7 @@ Group claims by the kind of source that will answer them, so each vérificateur 
 Rules:
 - At most **4 lots**, and at most about **10 claims per lot**. If a lot is bigger, split it; if there are more than 40 claims, run the lots in several waves.
 - Merge small lots (fewer than 3 claims) with the closest one.
-- If Legal Data Hunter (or another legal database tool with a daily quota) is connected, give each lot a **lookup budget** proportional to its size, and keep a reserve for the contre-vérificateur.
+- If OpenLegi is connected, give each lot a **lookup budget** proportional to its size, and keep a reserve for the contre-vérificateur.
 
 ## Step 3: Launch the vérificateurs (in parallel)
 
@@ -49,7 +49,7 @@ C7 — [section : …] « … »
 
 Méthode :
 - Pour chaque affirmation, trouve la source OFFICIELLE et ouvre-la. Compare le texte, pas ta mémoire.
-- Ordre des routes : (1) Legal Data Hunter (outils search / resolve_reference / get_document), budget : N recherches au total, arrête-toi dès que l'outil signale la limite ; (2) recherche web limitée aux sites officiels [liste du lot, tirée de sources-officielles.md] ; (3) sinon verdict ❓.
+- Ordre des routes : (1) OpenLegi (rechercher_code, rechercher_dans_texte_legal, rechercher_jurisprudence_*), budget : N recherches au total, arrête-toi dès que l'outil signale la limite ; compare le numéro, la date, l'objet et l'état ; (2) recherche web limitée aux sites officiels [liste du lot, tirée de sources-officielles.md] ; (3) sinon verdict ❓.
 - Légifrance refuse souvent les chargements automatiques (403) : ne réessaie pas, passe à la route suivante.
 - Vérifie le statut du texte : en vigueur, modifié, abrogé, transféré (renuméroté).
 - Pour un calcul, refais-le et montre le détail.
@@ -58,13 +58,13 @@ Interdits :
 - Ne jamais inventer un lien, un identifiant (LEGIARTI, JURITEXT), une date ou un numéro de décision. N'indique un lien que s'il vient d'un résultat d'outil que tu as obtenu.
 - Ne jamais remplacer un terme technique par un synonyme. Si le texte officiel emploie un autre terme, cite les deux.
 - Jamais ✅ de mémoire : sans source ouverte, le verdict est ❓.
-- Une source privée (Dalloz, Lexis, Doctrine, blog, Wikipédia) peut aider à trouver la référence, jamais la prouver.
+- Un blog, Wikipédia ou un forum peut aider à trouver la référence, jamais la prouver. N'accède jamais à Dalloz.
 
 Verdicts : ✅ Confirmé (source officielle identique, en vigueur) · ⚠️ À nuancer (renuméroté, modifié en partie, incomplet, vrai seulement avant une réforme) · ❌ Inexact (la source dit autre chose, ou abrogé sans équivalent) · ❓ Non vérifiable (pas de source officielle ouverte). Une affirmation sur l'état du droit à une date passée est ✅ si elle était vraie alors.
 
 Réponds UNIQUEMENT avec ce tableau, une ligne par affirmation, dans l'ordre :
 | # | Verdict | Extrait du texte officiel (≤ 40 mots) | Lien | Version / date de consultation | Route utilisée | Commentaire (≤ 30 mots) |
-Puis une ligne : « Routes bloquées : … » et « Recherches Legal Data Hunter utilisées : n ».
+Puis une ligne : « Routes bloquées : … » et « Recherches OpenLegi utilisées : n ».
 ```
 
 Fill in the site list for the lot (from SKILL.md "Official sources, in short", or the matching section of `sources-officielles.md`). Keep each prompt to **its own lot**: only its claims, their context line, its site list and the template. Don't paste the course, the other lots, or the skill files.
