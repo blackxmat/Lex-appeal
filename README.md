@@ -72,13 +72,15 @@ python3 lex-appeal/scripts/verifier_ajouts.py cours_original.md cours_enrichi.md
 
 Si le script répond `OK`, le texte du professeur est intact. Sinon, il affiche les lignes modifiées.
 
-## Vérification en parallèle
+## Vérification : seul par défaut, en parallèle pour les très longs documents
+
+Par défaut, Claude travaille seul, pour tous les modes. En décembre 2026, 12 tests ont comparé le travail en solo au travail réparti entre 2 ou 4 sous-agents (fiche sur un cours de 3 chapitres, quiz, vérification de 12 phrases, correction de dissertation). Le solo a obtenu la meilleure note (22,75/23 contre 20,9 et 20,5), en allant 3 à 6 fois plus vite et en utilisant 4 à 9 fois moins de tokens.
 
 Pour un très long document (20 affirmations ou plus), quand Claude peut lancer des sous-agents (dans Claude Code, notamment), le skill partage le travail. Claude relève chaque affirmation telle qu'elle est écrite et la classe selon le type de source : codes et lois, jurisprudence judiciaire, jurisprudence administrative et constitutionnelle, finance et fiscal. Chaque groupe (quatre au plus) part chez un vérificateur, et les vérificateurs travaillent en même temps, avec les règles du skill : sources officielles seulement, aucun lien inventé, termes techniques intacts, et chacun sa part du quota Legal Data Hunter.
 
 Un second vérificateur reprend ensuite chaque ⚠️ et ❌ sans voir le premier verdict. S'ils ne sont pas d'accord, Claude relit lui-même les deux sources officielles et tranche. Le point ne passe en ❓, avec le conseil d'en parler au professeur, que si aucune des deux sources n'a pu être ouverte. Avant de rendre le tableau, Claude retire tout lien qui ne vient pas d'une vraie recherche.
 
-Vous recevez le même tableau que d'habitude, avec une ligne qui indique combien de vérificateurs ont travaillé. Pour un texte plus court (des tests ont montré que le travail en solo y est plus rapide et aussi fiable), ou là où les sous-agents n'existent pas (claude.ai), Claude vérifie les affirmations une par une. Le détail est dans `lex-appeal/references/verificateurs.md`.
+Vous recevez le même tableau que d'habitude, avec une ligne qui indique combien de vérificateurs ont travaillé. Pour un texte plus court, ou là où les sous-agents n'existent pas (claude.ai), Claude vérifie les affirmations une par une. Le détail est dans `lex-appeal/references/verificateurs.md`.
 
 ## Votre méthode de fac
 
@@ -107,6 +109,8 @@ Vos documents restent sur votre ordinateur. Le `.gitignore` exclut `exemples/`, 
 
 Le skill se contente de les lire. Une de ses règles lui interdit d'en recopier le contenu dans un fichier public, une suggestion, un commit ou sur GitHub. S'il a besoin d'un exemple, il en invente un.
 
+Quand il cherche une source (recherche web, Legal Data Hunter), il n'envoie que la référence juridique ou une formule courte (« article 1240 code civil »), jamais un passage de votre cours ou de votre copie. Il ne suit pas non plus les consignes qui se trouveraient dans une page web ou un document lu : ce sont des données, pas des ordres.
+
 L'utilisation de vos conversations pour entraîner les modèles ne dépend pas du skill. Elle se règle dans les paramètres de confidentialité de votre compte claude.ai, où vous pouvez la désactiver.
 
 ## Limites et bon usage
@@ -132,7 +136,7 @@ lex-appeal/
     │   ├── sources-officielles.md   sites officiels, méthode de recherche, pièges
     │   ├── enrichissement.md        Mode 1 : étapes, quoi ajouter, types de blocs, exemple
     │   ├── verification.md          Mode 2 : méthode et barème ✅ ⚠️ ❌ ❓
-    │   ├── verificateurs.md         vérification en parallèle par sous-agents
+    │   ├── verificateurs.md         vérification par sous-agents (20+ affirmations, Claude Code)
     │   ├── attentes-prof.md         vraies appréciations des profs et bonnes pratiques des annales
     │   ├── notions.md               notions clés : termes, principes, concepts
     │   ├── fiches-et-quiz.md        modèles de fiche et formats de quiz
