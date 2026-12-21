@@ -6,7 +6,7 @@ Quote each claim exactly as written: the report points at problems, it doesn't r
 
 ## 1. Extract the claims
 
-References (articles, lois, décisions) are where hallucinations hide: an existing number is not enough, compare the number, date, subject and status with the official text.
+References (articles, lois, décisions) are where hallucinations hide: follow `controle-references.md` (the script that lists them, lookup calls, other spellings, reassigned numbers, four points to compare).
 
 Go through the document and list every statement that can be checked:
 
@@ -23,6 +23,8 @@ Skip opinions, plans and transitions. Quote each claim **exactly** as written.
 ## 2. Check each claim
 
 For each one, find the official source (SKILL.md "Official sources, in short"; `sources-officielles.md` only if you need more) and open it. Compare the text, not your memory. For calculations, redo them and show your working.
+
+With fewer than 20 claims and no subagent, take each ⚠️ and ❌ a second time before writing the report (`controle-references.md` §6).
 
 ## 3. Verdict scale
 

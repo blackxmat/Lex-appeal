@@ -141,6 +141,7 @@ lex-appeal/
     │   ├── sources-officielles.md   sites officiels, méthode de recherche, pièges
     │   ├── enrichissement.md        Mode 1 : étapes, quoi ajouter, types de blocs, exemple
     │   ├── verification.md          Mode 2 : méthode et barème ✅ ⚠️ ❌ ❓
+    │   ├── controle-references.md   contrôle anti-hallucination des articles, lois et arrêts
     │   ├── openlegi.md              créer son compte et brancher le connecteur
     │   ├── verificateurs.md         vérification par sous-agents (20+ affirmations, Claude Code)
     │   ├── attentes-prof.md         vraies appréciations des profs et bonnes pratiques des annales
@@ -149,6 +150,7 @@ lex-appeal/
     │   ├── correction-copies.md     Mode 5a : correction des copies, grilles par exercice
     │   └── retour-copie.md          Mode 5b : copie déjà notée, remarques du prof décodées
     ├── scripts/
+    │   ├── reperer_references.py    liste les références à vérifier et les dates impossibles
     │   └── verifier_ajouts.py       contrôle que le texte original est intact
     └── evals/                   cas de test (format `claude plugin eval`)
 ```

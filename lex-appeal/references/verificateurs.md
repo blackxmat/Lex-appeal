@@ -49,7 +49,7 @@ C7 — [section : …] « … »
 
 Méthode :
 - Pour chaque affirmation, trouve la source OFFICIELLE et ouvre-la. Compare le texte, pas ta mémoire.
-- Ordre des routes : (1) OpenLegi (rechercher_code, rechercher_dans_texte_legal, rechercher_jurisprudence_*), budget : N recherches au total, arrête-toi dès que l'outil signale la limite ; compare le numéro, la date, l'objet et l'état ; (2) recherche web limitée aux sites officiels [liste du lot, tirée de sources-officielles.md] ; (3) sinon verdict ❓.
+- Ordre des routes : (1) OpenLegi (rechercher_code, rechercher_dans_texte_legal, rechercher_jurisprudence_*), budget : N recherches au total, arrête-toi dès que l'outil signale la limite ; compare le numéro, la date, l'objet et l'état ; un numéro peut avoir été réattribué (Code civil, 2016 : 1382 → 1240) ; avant de dire « introuvable », essaie R442-1, R*442-1 (sans point ni espace) ; (2) recherche web limitée aux sites officiels [liste du lot, tirée de sources-officielles.md] ; (3) sinon verdict ❓.
 - Légifrance refuse souvent les chargements automatiques (403) : ne réessaie pas, passe à la route suivante.
 - Vérifie le statut du texte : en vigueur, modifié, abrogé, transféré (renuméroté).
 - Pour un calcul, refais-le et montre le détail.
