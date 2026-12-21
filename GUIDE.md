@@ -42,6 +42,8 @@ Vos notes, identiques, avec des blocs ajoutés après les paragraphes concernés
 
 ### Vérifier
 Un tableau : votre phrase citée telle quelle → **✅ Confirmé · ⚠️ À nuancer · ❌ Inexact · ❓ Non vérifiable** → source officielle → commentaire.
+Pour les articles, les lois et les arrêts, un numéro qui existe ne suffit pas : Claude compare le numéro, la date, l'objet et l'état, essaie les autres écritures (R. 442-1, R*442-1) et repère les numéros du Code civil réattribués en 2016. Une référence introuvable est marquée ❓, pas « inventée ». Il relit aussi ses ⚠️ et ❌ avant de répondre.
+
 Claude vérifie seul, phrase par phrase : les tests ont montré que c'est plus rapide et plus fiable. Pour un très long document (20 phrases ou plus) dans Claude Code, il peut répartir le travail entre plusieurs vérificateurs puis faire revérifier chaque ⚠️ et ❌. En cas de désaccord, il relit lui-même les sources officielles avant de trancher.
 
 ### Fiche de révision

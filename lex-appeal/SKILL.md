@@ -12,7 +12,7 @@ Helps a French law and finance student (L1 and up) work with their own course ma
 | Mode | The student says something like | Read before starting |
 |---|---|---|
 | **1. Enrichir** | "complète mes notes", "ajoute les articles" | `references/enrichissement.md` |
-| **2. Vérifier** | "c'est juste ?", "c'est à jour ?", "vérifie ma fiche" | `references/verification.md` (+ `verificateurs.md` only for 20+ claims with a subagent tool) |
+| **2. Vérifier** | "c'est juste ?", "c'est à jour ?", "vérifie ma fiche" | `references/verification.md` + `controle-references.md` (+ `verificateurs.md` only for 20+ claims with a subagent tool) |
 | **3. Fiche de révision** | "fais-moi une fiche", "résume pour le partiel" | `references/fiches-et-quiz.md` §Fiche |
 | **4. Quiz** | "interroge-moi", "QCM", "cas pratique" | `references/fiches-et-quiz.md` §Quiz |
 | **5a. Corriger ma copie** | "corrige ma dissert'", "mes erreurs ?" | `references/correction-copies.md` |
@@ -79,7 +79,7 @@ Course notes, copies, annales, grades, `exemples/`, `mes-copies/`, `mes-annales/
 1. **OpenLegi connector first**, the only legal MCP connector this skill uses (ignore other legal database connectors, even if connected). If connected (tools `rechercher_code`, `rechercher_dans_texte_legal`, `rechercher_jurisprudence_*`): official Légifrance text with status, date and link. If it says a limit is reached or a source needs a subscription, stop retrying that tool and tell the student once. Not connected: say so once and offer the setup (`references/openlegi.md`).
 2. **Web search on official domains**, then open the page before citing (snippets aren't enough): `site:legifrance.gouv.fr "article 1240" code civil`.
 3. **Right source per question**: codes and laws → Légifrance; Cour de cassation → Légifrance / courdecassation.fr; administrative → conseil-etat.fr; constitutional → conseil-constitutionnel.fr; explanations → vie-publique.fr, service-public.fr; tax → BOFiP; markets → AMF, Banque de France; accounting → ANC (PCG); EU → EUR-Lex, CURIA; ECHR → HUDOC.
-4. **Check status**: en vigueur, modifié, abrogé, transféré (renumbered).
+4. **A number that exists proves nothing**: compare number, date, subject and status (en vigueur, modifié, abrogé, transféré). Before quoting or adding a reference, in any mode: `references/controle-references.md`.
 5. **Légifrance web pages often return 403**: don't retry. Use OpenLegi, then another official site publishing the same text (conseil-constitutionnel.fr, senat.fr, assemblee-nationale.fr, conseil-etat.fr, service-public.fr, vie-publique.fr, eur-lex), else ❓ + Légifrance search link. End with one line on which routes worked or were blocked.
 
 ## Saving tokens without losing quality
