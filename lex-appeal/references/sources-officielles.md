@@ -70,7 +70,7 @@ Figures (taux, barèmes, plafonds, SMIC, PIB) change every year: always give the
 
 ## 6. Search patterns
 
-**With Legal Data Hunter** (preferred when connected): use `resolve_reference` when you already have a citation, `search` for a notion, then `get_document` to read the text you'll quote. It covers Légifrance codes and case law with status and dates. The free plan has a small daily quota: don't spend it on facts you're sure of.
+**With OpenLegi** (preferred when connected): use `rechercher_code`, `rechercher_dans_texte_legal` and `rechercher_jurisprudence_*`.
 
 **With web search:**
 

@@ -11,7 +11,7 @@ The aim is that the student understands each mistake and stops making it: explai
 3. `methode-fac.md`: §1 and the section for this exercise only. It takes priority over the generic checklists below.
 4. This file: §1-1b to ask and search, the §2 checklist for this exercise only, §3-5.
 
-The checklists below are the usual French university method (as in Dalloz's *Méthodes du droit*). The professor's corrigé, barème or method document, then `methode-fac.md`, take priority (some want *deux parties* strictly, some accept three; some want the *fiche d'arrêt* written out in a commentaire, some don't).
+The checklists below are the usual French university method . The professor's corrigé, barème or method document, then `methode-fac.md`, take priority (some want *deux parties* strictly, some accept three; some want the *fiche d'arrêt* written out in a commentaire, some don't).
 
 ## Steps
 
@@ -29,20 +29,19 @@ Ask once, in a short list, only for what's missing:
 1. Le sujet exact et le type d'exercice
 2. Des **annales corrigées** / un corrigé type de ce professeur ou de cette matière
 3. Le **barème** ou les remarques du professeur sur une copie précédente
-4. Le **document de méthode** à suivre (Dalloz, guide de la fac, consignes du chargé de TD)
+4. Le **document de méthode** à suivre (guide de la fac, consignes du chargé de TD)
 5. Entraînement ou copie à rendre pour une note ?
 
 How to use annales corrigées: identify what the corrigé expected (problématique, plan, the key arrêts and articles, the *apport* of the decision), then compare point by point. Say clearly "le corrigé attendait X, ta copie fait Y".
 
 ## 1b. Finding annales corrigées online
 
-When the student has no corrigé, look for one on the same exercise or theme before correcting, and say what you found:
+When the student has no corrigé, look for one on the same exercise or theme before correcting, and say what you found.
 
-- Dalloz Étudiant (free method sheets, sujets and corrigés): `site:dalloz-etudiant.fr commentaire d'arrêt corrigé <thème>`, `site:dalloz-etudiant.fr dissertation corrigée <thème>`, `site:dalloz-etudiant.fr fiche méthode <exercice>`
 - Faculty and tutorat sites: `"annales" "corrigé" "L1" droit <matière> <thème>`, `"sujet d'examen" "corrigé" "introduction au droit"`
 - For an arrêt: search its number or name with "commentaire" and "corrigé".
 
-Rules: only use a page you actually opened (Dalloz content behind a paywall is out of reach; never claim to have read it); quote briefly, summarise, and give the link; compare the student's copie with what the corrigé expected (problématique, plan, key arrêts and articles, portée); when the corrigé's method differs from the faculty method, follow the faculty method and tell the student.
+Rules: only use a page you actually opened (never claim to have read a page you couldn't open); quote briefly, summarise, and give the link; compare the student's copie with what the corrigé expected (problématique, plan, key arrêts and articles, portée); when the corrigé's method differs from the faculty method, follow the faculty method and tell the student.
 
 ## 2. Method checklists
 
@@ -88,7 +87,7 @@ Spelling, grammar, syntax, sentence length, register (no "je", no familiar words
 
 ```markdown
 # Correction : [type d'exercice] · [sujet]
-Références utilisées : [annales corrigées de …, méthode Dalloz fournie, barème…] ou « méthode universitaire standard (pas de corrigé fourni) »
+Références utilisées : [annales corrigées de …, méthode de la fac fournie, barème…] ou « méthode universitaire standard (pas de corrigé fourni) »
 
 ## Ce qui fonctionne
 - …

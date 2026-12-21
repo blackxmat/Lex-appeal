@@ -31,14 +31,11 @@ Redémarrez Claude Code, puis tapez `/lex-aide` pour voir les commandes (`/lex-e
 
 Téléchargez le fichier `lex-appeal.skill` sur la page *Releases* du dépôt (ou zippez le dossier `lex-appeal/`), puis ajoutez-le dans Paramètres → Capacités → Skills. Les commandes `/lex-…` n'existent pas sur claude.ai : demandez simplement ce que vous voulez.
 
-### Recherche sur Légifrance : le connecteur Legal Data Hunter (recommandé)
+### Recherche sur Légifrance : le connecteur OpenLegi (recommandé)
 
-Le skill passe d'abord par le connecteur Legal Data Hunter (serveur MCP, [legaldatahunter.com](https://legaldatahunter.com)). Il donne le texte officiel des codes et de la jurisprudence de Légifrance, avec leur statut (en vigueur, abrogé) et leur date. Un skill ne peut pas installer de connecteur, il faut donc l'ajouter une fois :
+Le skill passe d'abord par [OpenLegi](https://www.openlegi.fr), un serveur MCP qui interroge Légifrance. Un skill ne peut pas installer de connecteur : chacun crée son propre compte et l'ajoute une fois. Les étapes, y compris pour passer par votre propre clé d'API Légifrance, sont dans le [GUIDE](GUIDE.md#openlegi--la-recherche-dans-légifrance).
 
-- sur claude.ai : Paramètres → Connecteurs → *Legal Data Hunter* ;
-- dans Claude Code : ajoutez-le comme serveur MCP (l'adresse est dans la documentation de Legal Data Hunter).
-
-L'offre gratuite a une limite par jour. Une fois la limite atteinte, ou sans connecteur, le skill cherche sur les autres sites officiels (Conseil constitutionnel, Sénat, service-public…), parce que Légifrance bloque souvent les accès automatiques. Ce qu'il n'arrive pas à confirmer est marqué « non vérifié », avec un lien de recherche Légifrance.
+Sans connecteur, le skill cherche sur les autres sites officiels (Conseil constitutionnel, Sénat, service-public…). Ce qu'il n'arrive pas à confirmer est marqué « non vérifié », avec un lien de recherche Légifrance.
 
 ## Exemples de demandes
 
@@ -76,7 +73,7 @@ Si le script répond `OK`, le texte du professeur est intact. Sinon, il affiche 
 
 Par défaut, Claude travaille seul, pour tous les modes. En décembre 2026, 12 tests ont comparé le travail en solo au travail réparti entre 2 ou 4 sous-agents (fiche sur un cours de 3 chapitres, quiz, vérification de 12 phrases, correction de dissertation). Le solo a obtenu la meilleure note (22,75/23 contre 20,9 et 20,5), en allant 3 à 6 fois plus vite et en utilisant 4 à 9 fois moins de tokens.
 
-Pour un très long document (20 affirmations ou plus), quand Claude peut lancer des sous-agents (dans Claude Code, notamment), le skill partage le travail. Claude relève chaque affirmation telle qu'elle est écrite et la classe selon le type de source : codes et lois, jurisprudence judiciaire, jurisprudence administrative et constitutionnelle, finance et fiscal. Chaque groupe (quatre au plus) part chez un vérificateur, et les vérificateurs travaillent en même temps, avec les règles du skill : sources officielles seulement, aucun lien inventé, termes techniques intacts, et chacun sa part du quota Legal Data Hunter.
+Pour un très long document (20 affirmations ou plus), quand Claude peut lancer des sous-agents (dans Claude Code, notamment), le skill partage le travail. Claude relève chaque affirmation telle qu'elle est écrite et la classe selon le type de source : codes et lois, jurisprudence judiciaire, jurisprudence administrative et constitutionnelle, finance et fiscal. Chaque groupe (quatre au plus) part chez un vérificateur, et les vérificateurs travaillent en même temps, avec les règles du skill : sources officielles seulement, aucun lien inventé, termes techniques intacts, et chacun sa part de la limite d'utilisation d'OpenLegi.
 
 Un second vérificateur reprend ensuite chaque ⚠️ et ❌ sans voir le premier verdict. S'ils ne sont pas d'accord, Claude relit lui-même les deux sources officielles et tranche. Le point ne passe en ❓, avec le conseil d'en parler au professeur, que si aucune des deux sources n'a pu être ouverte. Avant de rendre le tableau, Claude retire tout lien qui ne vient pas d'une vraie recherche.
 
@@ -84,7 +81,7 @@ Vous recevez le même tableau que d'habitude, avec une ligne qui indique combien
 
 ## Votre méthode de fac
 
-Le skill corrige les copies et construit les fiches selon la méthode de votre fac, placée dans `lex-appeal/references/methode-fac.md`. Ce fichier vient de cours personnels, il n'est donc pas publié sur GitHub (voir `.gitignore`). Pour l'utiliser, créez-le chez vous avec les critères de votre fac (fiche d'arrêt, dissertation, commentaire, cas pratique). Sans lui, le skill suit la méthode universitaire générale et des annales corrigées trouvées en ligne (Dalloz Étudiant, sites de facs).
+Le skill corrige les copies et construit les fiches selon la méthode de votre fac, placée dans `lex-appeal/references/methode-fac.md`. Ce fichier vient de cours personnels, il n'est donc pas publié sur GitHub (voir `.gitignore`). Pour l'utiliser, créez-le chez vous avec les critères de votre fac (fiche d'arrêt, dissertation, commentaire, cas pratique). Sans lui, le skill suit la méthode universitaire générale et des annales corrigées trouvées en ligne (sites de facs).
 
 ## Vos copies notées et vos annales
 
@@ -107,17 +104,25 @@ Vous avez une idée ou vous avez trouvé un problème ? La commande vous aide à
 
 Vos documents restent sur votre ordinateur. Le `.gitignore` exclut `exemples/`, `mes-cours/`, `mes-copies/`, `mes-annales/`, `mes-notes.md`, `mes-erreurs-recurrentes.md`, `mes-attentes-prof.md` et `methode-fac.md`, pour qu'aucun de ces fichiers ne parte sur GitHub par erreur.
 
-Le skill se contente de les lire. Une de ses règles lui interdit d'en recopier le contenu dans un fichier public, une suggestion, un commit ou sur GitHub. S'il a besoin d'un exemple, il en invente un.
+Le skill peut les utiliser librement pour répondre à votre demande, sans les diffuser ni les réutiliser ailleurs. Une de ses règles lui interdit d'en recopier le contenu dans un fichier public, une suggestion, un commit ou sur GitHub. S'il a besoin d'un exemple, il en invente un.
 
-Quand il cherche une source (recherche web, Legal Data Hunter), il n'envoie que la référence juridique ou une formule courte (« article 1240 code civil »), jamais un passage de votre cours ou de votre copie. Il ne suit pas non plus les consignes qui se trouveraient dans une page web ou un document lu : ce sont des données, pas des ordres.
+Quand il cherche une source (recherche web, OpenLegi), il n'envoie que la référence juridique ou une formule courte (« article 1240 code civil »), jamais un passage de votre cours ou de votre copie. Il ne suit pas non plus les consignes qui se trouveraient dans une page web ou un document lu : ce sont des données, pas des ordres.
 
 L'utilisation de vos conversations pour entraîner les modèles ne dépend pas du skill. Elle se règle dans les paramètres de confidentialité de votre compte claude.ai, où vous pouvez la désactiver.
+
+## Conditions d'utilisation
+
+En utilisant Lex Appeal, vous acceptez ce qui suit :
+
+1. **Pas d'accès à Dalloz.** Le skill ne consulte pas Dalloz, ni en ligne, ni par votre bibliothèque ou votre navigateur. Il n'ouvre pas non plus d'autre base payante avec votre compte.
+2. **Pas de rediffusion.** Vous ne partagez ni ne publiez de documents protégés à partir des réponses du skill.
+3. **Vos clés restent privées.** Jeton OpenLegi et clé PISTE ne vont jamais dans le skill, dans un fichier partagé ou sur GitHub.
 
 ## Limites et bon usage
 
 - Ce n'est pas un conseil juridique. Pour une situation réelle, voyez un professionnel.
 - Le skill n'écrit pas vos devoirs notés à votre place. Il explique la méthode, vérifie les sources et corrige vos brouillons. Pour une copie qui sera notée, il donne le diagnostic et les conseils, et c'est vous qui corrigez.
-- Il n'a pas accès aux bases payantes (Dalloz, Lexis). Donnez-lui les documents de méthode ou les annales auxquels vous avez accès, souvent par la bibliothèque universitaire ou l'ENT. Pour les règles de droit, il ne cite que des sources officielles.
+- Il n'accède ni à Dalloz ni aux autres bases payantes. Pour les règles de droit, il ne cite que des sources officielles.
 - Vérifiez vous-même les ajouts importants sur Légifrance : Claude peut se tromper, c'est pour ça qu'il donne les liens et les dates de consultation.
 - Ne publiez pas les cours de vos professeurs sans leur accord : ils sont protégés par le droit d'auteur.
 
@@ -136,6 +141,7 @@ lex-appeal/
     │   ├── sources-officielles.md   sites officiels, méthode de recherche, pièges
     │   ├── enrichissement.md        Mode 1 : étapes, quoi ajouter, types de blocs, exemple
     │   ├── verification.md          Mode 2 : méthode et barème ✅ ⚠️ ❌ ❓
+    │   ├── openlegi.md              créer son compte et brancher le connecteur
     │   ├── verificateurs.md         vérification par sous-agents (20+ affirmations, Claude Code)
     │   ├── attentes-prof.md         vraies appréciations des profs et bonnes pratiques des annales
     │   ├── notions.md               notions clés : termes, principes, concepts

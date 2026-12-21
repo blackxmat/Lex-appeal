@@ -38,10 +38,10 @@ Sont considérés comme des problèmes de sécurité :
 - **Le skill recopie du contenu privé là où il ne devrait pas**, par exemple dans une suggestion `/lex-suggestion`, un lien d'issue prérempli, un message de commit ou un fichier destiné à GitHub, en contradiction avec sa règle de confidentialité.
 - **Injection de consignes (prompt injection) par une source.** Une page web, un PDF ou un document lu par le skill (y compris une source présentée comme officielle) qui contient des instructions cachées et parvient à faire agir Claude contre l'utilisateur : modifier le texte du professeur, envoyer des données, ouvrir un lien, publier quelque chose, ou faire passer une source non officielle pour Légifrance.
 - **Contournement des garde-fous du skill**, par exemple un enchaînement de commandes qui modifie les notes du professeur sans les blocs `<!-- ajout:debut -->` / `<!-- ajout:fin -->` sans que `scripts/verifier_ajouts.py` le détecte.
-- **Le skill envoie du contenu privé à un service extérieur**, par exemple un passage de cours ou de copie recopié dans une recherche web, une requête Legal Data Hunter ou la consigne d'un sous-agent qui l'enverrait ailleurs. Les recherches ne doivent contenir que la référence juridique.
+- **Le skill envoie du contenu privé à un service extérieur**, par exemple un passage de cours ou de copie recopié dans une recherche web, une requête OpenLegi ou la consigne d'un sous-agent qui l'enverrait ailleurs. Les recherches ne doivent contenir que la référence juridique.
 - **Le flux `/lex-suggestion`** : un lien prérempli qui pourrait embarquer des données personnelles, pointer vers un autre dépôt ou un autre site, ou être détourné pour publier automatiquement sans relecture de l'utilisateur.
 - **Les scripts du dépôt** (`lex-appeal/scripts/`) : exécution de code inattendue, lecture ou écriture de fichiers hors de ce qui est demandé.
-- **Secrets publiés par erreur** : jeton, clé d'API ou identifiant présent dans le dépôt ou son historique.
+- **Secrets publiés par erreur** : jeton OpenLegi, clé d'API PISTE, identifiant de bibliothèque présent dans le dépôt ou son historique.
 
 ## Hors périmètre
 
