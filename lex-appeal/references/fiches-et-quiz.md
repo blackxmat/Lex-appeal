@@ -44,7 +44,6 @@ Guidelines:
 - The professor's plan and definitions come first and word for word. Additions are marked ➕.
 - One idea per line. Bold the technical terms. No paraphrasing of definitions the professor dictated.
 - 1 to 2 pages per fiche. Split long chapters.
-- For finance: add a "Formules" section (formula, what each letter means, a worked example with numbers) and, for accounting, the PCG account numbers (e.g. 512 Banque, 401 Fournisseurs, 411 Clients).
 
 ## Quiz : formats
 
@@ -55,7 +54,6 @@ Base questions on the student's course, then on verified official sources. Mix a
 3. **Définition à compléter**: "La ______ est la sanction d'un contrat qui ne respecte pas les conditions de sa formation." → **nullité**.
 4. **Quel article ? / Quel arrêt ?**: from a quote or a rule to the reference, or the reverse.
 5. **Cas pratique (droit)**: 5 to 10 lines of facts. Corrigé follows the method: faits qualifiés → problème de droit → règle (articles, arrêts) → application aux faits → solution.
-6. **Exercice chiffré (finance / compta / éco)**: a calculation (intérêts simples/composés, VAN, TRI simple, seuil de rentabilité, écritures au journal, ratios). Corrigé with formula, steps and result, units included.
 
 ### Layout
 
@@ -77,6 +75,6 @@ In an interactive chat, offer: "Tu veux que je te pose les questions une par une
 ### Rules
 - Technical terms in the question and the answer are the exact ones from the course.
 - Every answer that relies on a rule cites its source (article, arrêt, or "cours du professeur").
-- Put ❓ only on a claim you actually tried and failed to verify, once, at the end of its sentence. Never on a plain label or a distractor you are merely naming (e.g. « 706 Prestations de services »).
+- Put ❓ only on a claim you actually tried and failed to verify, once, at the end of its sentence. Never on a plain label or a distractor you are merely naming (e.g. « art. 1382 » offered as a wrong option).
 - Don't test outside the course unless the student asks for "aller plus loin"; label such questions ➕.
 - Vary difficulty: some recall, some application, one or two "partiel" style.

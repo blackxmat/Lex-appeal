@@ -3,15 +3,15 @@
 Lex Appeal est un *skill* pour Claude. Il aide un étudiant en licence de droit à travailler sur ses propres cours et ses propres copies. Voici ce qu'il fait :
 
 1. Enrichir les notes du professeur sans en changer un mot. Claude ajoute des blocs balisés (articles, jurisprudence, définitions, points à vérifier), puis un script contrôle que le texte d'origine est resté identique.
-2. Vérifier les articles, arrêts, dates et chiffres sur des sources officielles : Légifrance, service-public.fr, vie-publique.fr, le Conseil constitutionnel, le Conseil d'État, la Cour de cassation, le BOFiP, l'AMF, la Banque de France, l'ANC, l'INSEE, EUR-Lex…
+2. Vérifier les articles, arrêts, dates et chiffres sur des sources officielles : Légifrance, service-public.fr, vie-publique.fr, le Conseil constitutionnel, le Conseil d'État, la Cour de cassation, le BOFiP, l'AMF, EUR-Lex…
 3. Faire des fiches de révision.
-4. Faire des quiz (QCM, vrai/faux, cas pratiques, exercices chiffrés), avec un corrigé sourcé.
-5. Corriger vos copies (dissertation, commentaire d'arrêt, cas pratique, exercice de finance). Avant de commencer, il vous demande le sujet, vos annales corrigées, un corrigé type ou le barème du professeur. Il commente chaque erreur, compare avec les annales et les documents de méthode que vous lui donnez, et garde la trace de vos erreurs récurrentes. Si vous lui confiez vos copies notées et vos annales, il apprend ce que vos professeurs récompensent ou sanctionnent, et repère les bonnes pratiques des corrigés.
+4. Faire des quiz (QCM, vrai/faux, cas pratiques), avec un corrigé sourcé.
+5. Corriger vos copies (dissertation, commentaire d'arrêt, cas pratique). Avant de commencer, il vous demande le sujet, vos annales corrigées, un corrigé type ou le barème du professeur. Il commente chaque erreur, compare avec les annales et les documents de méthode que vous lui donnez, et garde la trace de vos erreurs récurrentes. Si vous lui confiez vos copies notées et vos annales, il apprend ce que vos professeurs récompensent ou sanctionnent, et repère les bonnes pratiques des corrigés.
 6. Sortir les notions clés d'un cours : termes techniques, grands principes et grands concepts, avec la définition du cours mot pour mot et celle des sources officielles.
 
 Quand Claude explique un terme technique, il ajoute l'explication à côté et garde le terme.
 
-> *English summary: a Claude skill for French law and finance students. It adds official legal sources to lecture notes without changing a word of the professor's text (checked by a script), fact-checks claims against official French databases, builds revision sheets, quizzes and key-notion lists, and gives feedback on the student's essays based on their teachers' real comments and past corrected exams. Technical vocabulary is always kept as is.*
+> *English summary: a Claude skill for French law students. It adds official legal sources to lecture notes without changing a word of the professor's text (checked by a script), fact-checks claims against official French databases, builds revision sheets, quizzes and key-notion lists, and gives feedback on the student's essays based on their teachers' real comments and past corrected exams. Technical vocabulary is always kept as is.*
 
 Le mode d'emploi complet est dans [GUIDE.md](GUIDE.md).
 
@@ -43,7 +43,7 @@ Sans connecteur, le skill cherche sur les autres sites officiels (Conseil consti
 - « Vérifie ma fiche d'institutions, est-ce que tout est encore à jour ? »
 - « Fais-moi une fiche de révision du chapitre sur la hiérarchie des normes »
 - « Fais un QCM de 10 questions sur la responsabilité délictuelle, corrigé à la fin »
-- « Interroge-moi une question à la fois sur la comptabilité générale, avec des écritures au journal »
+- « Interroge-moi une question à la fois sur le droit constitutionnel »
 - « Corrige mon commentaire d'arrêt, voilà le sujet et les annales corrigées de l'an dernier »
 - « Quelles erreurs je refais tout le temps dans mes dissertations ? »
 - « Sors-moi les termes et les grands principes du chapitre 2, avec les définitions exactes, en flashcards »
@@ -73,7 +73,7 @@ Si le script répond `OK`, le texte du professeur est intact. Sinon, il affiche 
 
 Par défaut, Claude travaille seul, pour tous les modes. En décembre 2026, 12 tests ont comparé le travail en solo au travail réparti entre 2 ou 4 sous-agents (fiche sur un cours de 3 chapitres, quiz, vérification de 12 phrases, correction de dissertation). En solo, Claude a obtenu la meilleure note (22,75/23 contre 20,9 et 20,5), en allant 3 à 6 fois plus vite et en utilisant 4 à 9 fois moins de tokens.
 
-Pour un très long document (20 affirmations ou plus), quand Claude peut lancer des sous-agents (dans Claude Code, notamment), le skill partage le travail. Claude relève chaque affirmation telle qu'elle est écrite et la classe selon le type de source : codes et lois, jurisprudence judiciaire, jurisprudence administrative et constitutionnelle, finance et fiscal. Chaque groupe (quatre au plus) part chez un vérificateur, et les vérificateurs travaillent en même temps, avec les règles du skill : sources officielles seulement, aucun lien inventé, termes techniques intacts, et chacun sa part de la limite d'utilisation d'OpenLegi.
+Pour un très long document (20 affirmations ou plus), quand Claude peut lancer des sous-agents (dans Claude Code, notamment), le skill partage le travail. Claude relève chaque affirmation telle qu'elle est écrite et la classe selon le type de source : codes et lois, jurisprudence judiciaire, jurisprudence administrative et constitutionnelle, fiscal et finances publiques. Chaque groupe (quatre au plus) part chez un vérificateur, et les vérificateurs travaillent en même temps, avec les règles du skill : sources officielles seulement, aucun lien inventé, termes techniques intacts, et chacun sa part de la limite d'utilisation d'OpenLegi.
 
 Un second vérificateur reprend ensuite chaque ⚠️ et ❌ sans voir le premier verdict. S'ils ne sont pas d'accord, Claude relit lui-même les deux sources officielles et tranche. Le point ne passe en ❓, avec le conseil d'en parler au professeur, que si aucune des deux sources n'a pu être ouverte. Avant de rendre le tableau, Claude retire tout lien qui ne vient pas d'une vraie recherche.
 

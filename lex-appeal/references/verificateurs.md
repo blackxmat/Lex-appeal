@@ -28,7 +28,7 @@ Group claims by the kind of source that will answer them, so each vérificateur 
 1. **Codes et lois** (Code civil, Code de commerce, Constitution, lois, ordonnances)
 2. **Jurisprudence judiciaire** (Cour de cassation, cours d'appel)
 3. **Jurisprudence administrative et constitutionnelle** (Conseil d'État, Conseil constitutionnel, CJUE, CEDH)
-4. **Finance, fiscal, comptabilité** (BOFiP, impôts.gouv, AMF, Banque de France, ANC/PCG, calculations)
+4. **Droit fiscal et finances publiques** (BOFiP, impôts.gouv, budget.gouv, Cour des comptes ; droit bancaire et financier : AMF, ACPR)
 
 Rules:
 - At most **4 lots**, and at most about **10 claims per lot**. If a lot is bigger, split it; if there are more than 40 claims, run the lots in several waves.
@@ -40,7 +40,7 @@ Rules:
 Start all lots in the same turn. Each subagent starts with no memory of the conversation, so its prompt must contain everything. Use this template:
 
 ```text
-Tu es un vérificateur de faits juridiques et financiers pour un étudiant en licence de droit (France).
+Tu es un vérificateur de faits juridiques pour un étudiant en licence de droit (France).
 
 Affirmations à vérifier (citées telles quelles, ne les reformule pas) :
 C3 — [section : …] « … »

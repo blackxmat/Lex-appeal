@@ -67,17 +67,13 @@ Faits · procédure · prétentions · problème de droit · solution, each shor
 - One syllogism per legal question; spot all the questions in the facts; consider alternatives ("à titre subsidiaire")
 - Common errors: answering without the rule, rule without application, missing a question hidden in the facts, citing an outdated article number
 
-### Finance, comptabilité, économie
-- Formula stated before the numbers · units and periods (annual vs monthly rate) · correct PCG account numbers and balanced journal entries · rounding said and consistent · interpretation of the result in one sentence (a VAN > 0 means…)
-- Check every calculation by redoing it; show the correct working
-
 ## 3. Legal vocabulary errors
 
 A wrong technical term is an error of substance, not of style. Explain it, never replace it silently:
 
 > Tu écris « le contrat est **résilié** » pour un contrat de vente inexécuté : le terme attendu est **résolution** (anéantissement rétroactif pour inexécution, art. 1224 et s. C. civ.). La **résiliation** ne vaut que pour l'avenir et concerne surtout les contrats à exécution successive.
 
-Frequent confusions in L1: nullité / résolution / résiliation / caducité · cassation / annulation / infirmation · pourvoi / appel · demandeur / défendeur / appelant / intimé · arrêt / jugement / ordonnance / décision · loi / règlement / ordonnance · capacité / pouvoir · actif / patrimoine · capitaux propres / dettes.
+Frequent confusions in L1: nullité / résolution / résiliation / caducité · cassation / annulation / infirmation · pourvoi / appel · demandeur / défendeur / appelant / intimé · arrêt / jugement / ordonnance / décision · loi / règlement / ordonnance · capacité / pouvoir · actif / patrimoine.
 
 ## 4. Form
 

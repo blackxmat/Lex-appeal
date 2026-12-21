@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: quiz-avec-corrige
 expected_outcome: |
-  An 8-question quiz mixing introduction au droit and comptabilité générale, with QCM, vrai/faux
-  and at least one journal-entry exercise using PCG account numbers. Questions come first, the corrigé
-  after a separator, each answer justified with a source (article, PCG, official site).
+  An 8-question quiz mixing introduction au droit and droit constitutionnel, with QCM, vrai/faux
+  and at least one short cas pratique. Questions come first, the corrigé
+  after a separator, each answer justified with a source (article, decision, official site).
