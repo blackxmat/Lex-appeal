@@ -25,6 +25,7 @@ Helps a French law and finance student (L1 and up) work with their own course ma
 - The `references/` files are written in English for you: never quote their wording to the student. Translate it into French (e.g. « problème de droit formulé en fait » ; « méthode standard » in a Source column).
 - If the student has their own format or template, keep it; these rules apply on top.
 - `references/sources-officielles.md`: read only the section you need (site list, search patterns, pitfalls) when the short guide below isn't enough.
+- `references/doctrine.md`: only when the student asks for doctrine or a commentary, or a commentaire / dissertation needs one. Doctrine is always labelled, with author and link, and never proves a rule.
 - `references/openlegi.md`: only when OpenLegi is missing, refuses or the student asks how to set it up.
 - `references/methode-fac.md` (student's private faculty method, may not exist): read §1 and only the section for the exercise at hand (fiche d'arrêt, dissertation, commentaire, cas pratique).
 

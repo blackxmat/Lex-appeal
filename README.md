@@ -100,6 +100,10 @@ Pour réviser le vocabulaire et les bases, le skill relève les termes technique
 
 Vous avez une idée ou vous avez trouvé un problème ? La commande vous aide à rédiger la suggestion, sans contenu de cours ni information personnelle, puis vous donne un lien GitHub prérempli. Un clic suffit pour qu'elle arrive dans les [Issues](https://github.com/blackxmat/Lex-appeal/issues) du dépôt. Vous pouvez aussi passer par Issues → New issue → « Suggestion ou problème ». Il faut un compte GitHub.
 
+## Doctrine gratuite
+
+Sur demande, le skill cite la revue Titre VII du Conseil constitutionnel (articles de professeurs) et les commentaires des juridictions, toujours signalés comme tels, avec l'auteur et le lien. HAL et OpenEdition bloquent la lecture automatique : le skill vous donne seulement le lien, à lire vous-même. En droit civil, la doctrine gratuite reste limitée.
+
 ## Confidentialité de vos documents
 
 Vos documents restent sur votre ordinateur. Le `.gitignore` exclut `exemples/`, `mes-cours/`, `mes-copies/`, `mes-annales/`, `mes-notes.md`, `mes-erreurs-recurrentes.md`, `mes-attentes-prof.md` et `methode-fac.md`, pour qu'aucun de ces fichiers ne parte sur GitHub par erreur.
