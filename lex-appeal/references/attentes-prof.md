@@ -1,6 +1,6 @@
 # Real teacher expectations: graded copies and annales
 
-Generic method is a fallback. What the student's own correctors actually wrote and rewarded is the best grading grid there is. This file explains how to turn the student's real material into that grid, and how to use it in Mode 5.
+Generic method is a fallback: grade first against what the student's own correctors actually wrote and rewarded. This file explains how to turn the student's real material into that grid, and how to use it in Mode 5.
 
 All the files below are **private, read-only inputs** (Rule 4 in `SKILL.md`): read them, never copy them into a public file, a suggestion, a commit or GitHub.
 

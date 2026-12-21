@@ -30,7 +30,7 @@ Helps a French law and finance student (L1 and up) work with their own course ma
 
 ## Rules that apply in every mode
 
-The student is graded on the **professor's** version of the course. Silently changing it makes the notes worse for the exam, and a hallucinated article number is worse than no source.
+The student is graded on the professor's version of the course, so a silent change makes the notes worse for the exam. A hallucinated article number is worse than no source.
 
 ### Rule 1: Never change the professor's text (add only)
 
