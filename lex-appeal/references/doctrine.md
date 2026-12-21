@@ -15,7 +15,15 @@ In droit civil there is little author doctrine that can be read for free. Say so
 
 ## Links to read, not to quote
 
-**HAL** (hal.science) and **OpenEdition** (journals.openedition.org) hold free articles and theses, but their pages block automated reading. Don't retry and don't work around it. If a search result matches, give it as « 📖 À lire toi-même » with the title and link exactly as the search shows them, no author or date the result doesn't show, and no claim about what it says. If the student gives you the file, use it like any other document.
+**HAL** (hal.science) and **OpenEdition** (journals.openedition.org) hold free articles and theses, but their pages block automated reading. Don't retry and don't work around it. If a search result matches, give it as « 📖 À lire toi-même » with the title and link exactly as the search or the API shows them, no author or date they don't show, and no claim about what it says. If the student gives you the file, use it like any other document.
+
+**With a shell that has network** (Claude Code), HAL's official API gives exact title, author, journal and year, so add them to the « à lire » line. One query per question, short legal keywords only; if it is refused, fall back to web search:
+
+```bash
+curl -sG https://api.archives-ouvertes.fr/search/ --data-urlencode 'q="manquement contractuel" tiers' --data 'fq=domain_s:*shs.droit*&fl=title_s,authFullName_s,producedDateY_i,journalTitle_s,uri_s&rows=4&wt=json'
+```
+
+In claude.ai, web fetch refuses this address: don't retry. The metadata proves the piece exists, not what it says.
 
 Same for conclusions of a rapporteur public on ArianeWeb: « pas libres de droits », so quote one short sentence at most, with name and date.
 
