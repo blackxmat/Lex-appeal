@@ -6,7 +6,7 @@ The goal is notes the student can revise from: the professor's course stays exac
 
 1. Get the notes as text. For `.docx`, `.pdf` or images, extract the text to a file first and say if anything couldn't be read (tables, handwriting). Work on a copy; never overwrite the original. If the student asks for one chapter of a long file, enrich only that chapter.
 2. Go through the notes in order. For each notion, decide what would help without changing the course (see "What to add").
-3. Verify each addition with an official source (Rule 3) before writing it. With 8 or more additions and a subagent tool, verify them as a batch (`verificateurs.md`); otherwise one by one.
+3. Verify each addition with an official source (Rule 3) before writing it. With 20 or more additions and a subagent tool, verify them as a batch (`verificateurs.md`); otherwise one by one.
 4. Insert addition blocks after the relevant paragraph, only where they help understanding or the exam.
 5. Save as a new file, e.g. `NOM-DU-COURS_enrichi.md`, next to the original or where the student asks. Don't paste the file in the reply.
 6. Run the check script and report the result:

@@ -1,6 +1,6 @@
 # Mode 2 : Vérifier (fact-check)
 
-**8 or more checkable claims and a subagent tool (Agent / Task)?** Read `verificateurs.md` and follow it (lots by source type, parallel vérificateurs, blind contre-vérification of ⚠️ and ❌). This applies wherever Mode 2 runs: alone, in Mode 1 step 3, and for the *fond* in Mode 5. Otherwise check the claims yourself, as below. The student sees the same report either way.
+**20 or more checkable claims and a subagent tool (Agent / Task)?** Read `verificateurs.md` and follow it (lots by source type, parallel vérificateurs, blind contre-vérification of ⚠️ and ❌). This applies wherever Mode 2 runs: alone, in Mode 1 step 3, and for the *fond* in Mode 5. Otherwise check the claims yourself, as below. The student sees the same report either way.
 
 Quote each claim exactly as written: the report points at problems, it doesn't rewrite the notes. If the student also wants corrected notes, do Mode 1 with ⚠️ blocks.
 

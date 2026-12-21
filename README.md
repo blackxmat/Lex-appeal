@@ -74,11 +74,11 @@ Si le script répond `OK`, le texte du professeur est intact. Sinon, il affiche 
 
 ## Vérification en parallèle
 
-Pour un long document (8 affirmations ou plus), quand Claude peut lancer des sous-agents (dans Claude Code, notamment), le skill partage le travail. Claude relève chaque affirmation telle qu'elle est écrite et la classe selon le type de source : codes et lois, jurisprudence judiciaire, jurisprudence administrative et constitutionnelle, finance et fiscal. Chaque groupe (quatre au plus) part chez un vérificateur, et les vérificateurs travaillent en même temps, avec les règles du skill : sources officielles seulement, aucun lien inventé, termes techniques intacts, et chacun sa part du quota Legal Data Hunter.
+Pour un très long document (20 affirmations ou plus), quand Claude peut lancer des sous-agents (dans Claude Code, notamment), le skill partage le travail. Claude relève chaque affirmation telle qu'elle est écrite et la classe selon le type de source : codes et lois, jurisprudence judiciaire, jurisprudence administrative et constitutionnelle, finance et fiscal. Chaque groupe (quatre au plus) part chez un vérificateur, et les vérificateurs travaillent en même temps, avec les règles du skill : sources officielles seulement, aucun lien inventé, termes techniques intacts, et chacun sa part du quota Legal Data Hunter.
 
-Un second vérificateur reprend ensuite chaque ⚠️ et ❌ sans voir le premier verdict. Si les deux ne sont pas d'accord, le point passe en ❓ et le skill vous conseille d'en parler au professeur, ce qui évite de signaler à tort une erreur dans le cours. Avant de rendre le tableau, Claude retire tout lien qui ne vient pas d'une vraie recherche.
+Un second vérificateur reprend ensuite chaque ⚠️ et ❌ sans voir le premier verdict. S'ils ne sont pas d'accord, Claude relit lui-même les deux sources officielles et tranche. Le point ne passe en ❓, avec le conseil d'en parler au professeur, que si aucune des deux sources n'a pu être ouverte. Avant de rendre le tableau, Claude retire tout lien qui ne vient pas d'une vraie recherche.
 
-Vous recevez le même tableau que d'habitude, avec une ligne qui indique combien de vérificateurs ont travaillé. Pour un texte court, ou là où les sous-agents n'existent pas (claude.ai), Claude vérifie les affirmations une par une. Le détail est dans `lex-appeal/references/verificateurs.md`.
+Vous recevez le même tableau que d'habitude, avec une ligne qui indique combien de vérificateurs ont travaillé. Pour un texte plus court (des tests ont montré que le travail en solo y est plus rapide et aussi fiable), ou là où les sous-agents n'existent pas (claude.ai), Claude vérifie les affirmations une par une. Le détail est dans `lex-appeal/references/verificateurs.md`.
 
 ## Votre méthode de fac
 

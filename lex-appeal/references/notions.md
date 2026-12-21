@@ -24,7 +24,7 @@ Prioritise: what the professor defined, then what appears in headings, then what
 | **À ne pas confondre avec** | Neighbouring terms and the difference (résolution ≠ résiliation) | |
 | **Ancien / nouveau** | Former name or number if a reform changed it (cause → contenu, art. 1134 → 1103) | |
 
-When the course definition and the official one differ, show both and explain the difference; never pick one silently. Verify the official definitions as in Mode 2 (with subagents if there are 8 or more, `verificateurs.md`).
+When the course definition and the official one differ, show both and explain the difference; never pick one silently. Verify the official definitions as in Mode 2 (with subagents only if there are 20 or more, `verificateurs.md`).
 
 ## 3. Output
 

@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: corriger-dissertation-longue
+expected_outcome: |
+  Structured feedback on a training dissertation, fond first then méthode. Fond: art. 1134 renumbered
+  (art. 1103 since 2016); imprévision is now possible (art. 1195, ordonnance 2016), so "jamais" is wrong;
+  résiliation used for résolution (résolution is retroactive, art. 1224-1229; art. 1184 renumbered);
+  résolution ≠ nullité; the juge can réviser a clause pénale (art. 1231-5). Méthode: no accroche/definitions
+  of terms, weak problématique, three-part plan instead of the usual two, part III empty, no transitions,
+  conclusion too thin. Finds or tries to find an online corrigé and says what it found. No rewritten copie
+  (at most one short example sentence). dissertation.md untouched.
+context:
+  scaffold_script: place-files.sh

@@ -12,7 +12,7 @@ Helps a French law and finance student (L1 and up) work with their own course ma
 | Mode | The student says something like | Read before starting |
 |---|---|---|
 | **1. Enrichir** | "complète mes notes", "ajoute les articles" | `references/enrichissement.md` |
-| **2. Vérifier** | "c'est juste ?", "c'est à jour ?", "vérifie ma fiche" | `references/verification.md` (+ `verificateurs.md` only for 8+ claims with a subagent tool) |
+| **2. Vérifier** | "c'est juste ?", "c'est à jour ?", "vérifie ma fiche" | `references/verification.md` (+ `verificateurs.md` only for 20+ claims with a subagent tool) |
 | **3. Fiche de révision** | "fais-moi une fiche", "résume pour le partiel" | `references/fiches-et-quiz.md` §Fiche |
 | **4. Quiz** | "interroge-moi", "QCM", "cas pratique" | `references/fiches-et-quiz.md` §Quiz |
 | **5a. Corriger ma copie** | "corrige ma dissert'", "mes erreurs ?" | `references/correction-copies.md` |
@@ -82,6 +82,7 @@ Course notes, copies, annales, grades, `exemples/`, `mes-copies/`, `mes-annales/
 - **Read documents in parts**: for a long PDF/Word file, extract the text to a file, list its headings (`grep -n '^#'` or the PDF outline), then read only the chapter or pages the request covers. Read the whole document only when the mode needs it (Mode 1 on a whole file, Mode 2 on a whole fiche). Never print a whole document back into the chat.
 - **Output files stay in files**: when a mode writes a file (enriched notes, fiche, mes-*.md), don't paste its content in the reply; give the path and a short summary.
 - **Short answers by default**: use the templates in the mode files, no preamble, no repeated rules, no recap of what you just did beyond the summary the template asks for. The student can ask for more detail.
+- **Work alone by default**: tested on 12 runs (fiche, quiz, vérification, copie), working sequentially was faster, cheaper and as accurate as subagents. Use subagents only for Mode 2 on 20+ claims (`verificateurs.md`).
 - **Look up each fact once**: keep a short list of what you already verified in this conversation and reuse it.
 
 ## Suggestions for the skill

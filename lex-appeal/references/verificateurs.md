@@ -3,7 +3,9 @@
 Use this when Mode 2 runs (alone, inside Mode 1 step 3, or inside Mode 5 for the *fond*) **and** both conditions hold:
 
 - you have a tool that starts subagents (Agent / Task tool), and
-- the document has **8 or more** checkable claims.
+- the document has **20 or more** checkable claims.
+
+Below that, working alone was faster, cheaper and at least as accurate in tests (December 2026).
 
 Otherwise, check the claims yourself one by one, as described in `verification.md`. The result must look the same to the student either way: one table, one verdict per claim.
 
@@ -82,7 +84,7 @@ Then compare:
 |---|---|---|
 | ⚠️ or ❌ | same | Keep it |
 | ⚠️ | ❌, or ❌ → ⚠️ | ⚠️, and mention both readings in the comment |
-| ⚠️ or ❌ | ✅ | ❓ « avis divergents », with both sources, and recommend asking the professor |
+| ⚠️ or ❌ | ✅ | Open both sources yourself and decide. Keep the 1st verdict if its official source, read now, shows the problem (renumbered, modified, repealed, different wording); take ✅ if it doesn't. ❓ « avis divergents » only if neither source can be opened, then recommend asking the professor |
 | any | ❓ | Keep the 1st verdict, note that the re-check found no source |
 
 Skip this step if there are no ⚠️ or ❌, or if the quota is exhausted (say so in the report).
@@ -96,4 +98,4 @@ Before writing the report:
 3. **Missing rows**: if a subagent skipped a claim or failed, check it yourself or mark it ❓ « non traité ».
 4. Write the report in the format of `verification.md` §4. Add one line at the end: « Vérification faite par N vérificateurs en parallèle, contre-vérification de M points ; routes utilisées : … ; routes bloquées : … ».
 
-Don't tell the student about lots or subagents beyond that line: they want the table.
+Don't tell the student about lots, subagents, « première vérification » or « contre-vérification » beyond that line: they want the table. Never mark ❓ a claim that an official source you opened confirms.
