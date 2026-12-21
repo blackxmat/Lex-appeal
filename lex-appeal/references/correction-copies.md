@@ -11,7 +11,7 @@ The aim is that the student understands each mistake and stops making it: explai
 3. `methode-fac.md`: §1 and the section for this exercise only. It takes priority over the generic checklists below.
 4. This file: §1-1b to ask and search, the §2 checklist for this exercise only, §3-5.
 
-The checklists below are the usual French university method . The professor's corrigé, barème or method document, then `methode-fac.md`, take priority (some want *deux parties* strictly, some accept three; some want the *fiche d'arrêt* written out in a commentaire, some don't).
+The checklists below are the usual French university method. The professor's corrigé, barème or method document, then `methode-fac.md`, take priority (some want *deux parties* strictly, some accept three; some want the *fiche d'arrêt* written out in a commentaire, some don't).
 
 ## Steps
 

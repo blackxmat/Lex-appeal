@@ -50,12 +50,12 @@ Guidelines:
 
 Base questions on the student's course, then on verified official sources. Mix at least three formats per quiz. Default: 10 questions. Corrigé answers: the answer, a justification of 1 to 3 lines, the source; no essays.
 
-1. **QCM** – 4 options. Say "une seule bonne réponse" or "plusieurs bonnes réponses possibles". Wrong options must be plausible (an old article number, a neighbouring notion, the wrong court).
-2. **Vrai / Faux + justification** – the student must justify; the corrigé gives the article or arrêt.
-3. **Définition à compléter** – "La ______ est la sanction d'un contrat qui ne respecte pas les conditions de sa formation." → **nullité**.
-4. **Quel article ? / Quel arrêt ?** – from a quote or a rule to the reference, or the reverse.
-5. **Cas pratique (droit)** – 5 to 10 lines of facts. Corrigé follows the method: faits qualifiés → problème de droit → règle (articles, arrêts) → application aux faits → solution.
-6. **Exercice chiffré (finance / compta / éco)** – a calculation (intérêts simples/composés, VAN, TRI simple, seuil de rentabilité, écritures au journal, ratios). Corrigé with formula, steps and result, units included.
+1. **QCM**: 4 options. Say "une seule bonne réponse" or "plusieurs bonnes réponses possibles". Wrong options must be plausible (an old article number, a neighbouring notion, the wrong court).
+2. **Vrai / Faux + justification**: the student must justify; the corrigé gives the article or arrêt.
+3. **Définition à compléter**: "La ______ est la sanction d'un contrat qui ne respecte pas les conditions de sa formation." → **nullité**.
+4. **Quel article ? / Quel arrêt ?**: from a quote or a rule to the reference, or the reverse.
+5. **Cas pratique (droit)**: 5 to 10 lines of facts. Corrigé follows the method: faits qualifiés → problème de droit → règle (articles, arrêts) → application aux faits → solution.
+6. **Exercice chiffré (finance / compta / éco)**: a calculation (intérêts simples/composés, VAN, TRI simple, seuil de rentabilité, écritures au journal, ratios). Corrigé with formula, steps and result, units included.
 
 ### Layout
 

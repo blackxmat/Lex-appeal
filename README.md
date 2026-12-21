@@ -1,15 +1,15 @@
 # Lex Appeal, un skill Claude pour les étudiants en droit
 
-Lex Appeal est un *skill* pour Claude. Il aide un étudiant en licence de droit à travailler sur ses propres cours et ses propres copies. Il sait faire six choses :
+Lex Appeal est un *skill* pour Claude. Il aide un étudiant en licence de droit à travailler sur ses propres cours et ses propres copies. Voici ce qu'il fait :
 
-1. **Enrichir** les notes du professeur sans en changer un mot. Claude ajoute des blocs balisés (articles, jurisprudence, définitions, points à vérifier), puis un script contrôle que le texte d'origine est resté identique.
-2. **Vérifier** les articles, arrêts, dates et chiffres sur des sources officielles : Légifrance, service-public.fr, vie-publique.fr, le Conseil constitutionnel, le Conseil d'État, la Cour de cassation, le BOFiP, l'AMF, la Banque de France, l'ANC, l'INSEE, EUR-Lex…
-3. Faire des **fiches de révision**.
-4. Faire des **quiz** (QCM, vrai/faux, cas pratiques, exercices chiffrés), avec un corrigé sourcé.
-5. **Corriger vos copies** (dissertation, commentaire d'arrêt, cas pratique, exercice de finance). Avant de commencer, il vous demande le sujet, vos annales corrigées, un corrigé type ou le barème du professeur. Il commente chaque erreur, compare avec les annales et les documents de méthode que vous lui donnez, et garde la trace de vos erreurs récurrentes. Si vous lui confiez vos copies notées et vos annales, il apprend ce que vos professeurs récompensent ou sanctionnent, et repère les bonnes pratiques des corrigés.
-6. Sortir les **notions clés** d'un cours : termes techniques, grands principes et grands concepts, avec la définition du cours mot pour mot et celle des sources officielles.
+1. Enrichir les notes du professeur sans en changer un mot. Claude ajoute des blocs balisés (articles, jurisprudence, définitions, points à vérifier), puis un script contrôle que le texte d'origine est resté identique.
+2. Vérifier les articles, arrêts, dates et chiffres sur des sources officielles : Légifrance, service-public.fr, vie-publique.fr, le Conseil constitutionnel, le Conseil d'État, la Cour de cassation, le BOFiP, l'AMF, la Banque de France, l'ANC, l'INSEE, EUR-Lex…
+3. Faire des fiches de révision.
+4. Faire des quiz (QCM, vrai/faux, cas pratiques, exercices chiffrés), avec un corrigé sourcé.
+5. Corriger vos copies (dissertation, commentaire d'arrêt, cas pratique, exercice de finance). Avant de commencer, il vous demande le sujet, vos annales corrigées, un corrigé type ou le barème du professeur. Il commente chaque erreur, compare avec les annales et les documents de méthode que vous lui donnez, et garde la trace de vos erreurs récurrentes. Si vous lui confiez vos copies notées et vos annales, il apprend ce que vos professeurs récompensent ou sanctionnent, et repère les bonnes pratiques des corrigés.
+6. Sortir les notions clés d'un cours : termes techniques, grands principes et grands concepts, avec la définition du cours mot pour mot et celle des sources officielles.
 
-Les termes techniques ne sont jamais remplacés. Quand Claude explique un terme, il ajoute l'explication à côté.
+Quand Claude explique un terme technique, il ajoute l'explication à côté et garde le terme.
 
 > *English summary: a Claude skill for French law and finance students. It adds official legal sources to lecture notes without changing a word of the professor's text (checked by a script), fact-checks claims against official French databases, builds revision sheets, quizzes and key-notion lists, and gives feedback on the student's essays based on their teachers' real comments and past corrected exams. Technical vocabulary is always kept as is.*
 
@@ -71,7 +71,7 @@ Si le script répond `OK`, le texte du professeur est intact. Sinon, il affiche 
 
 ## Vérification : seul par défaut, en parallèle pour les très longs documents
 
-Par défaut, Claude travaille seul, pour tous les modes. En décembre 2026, 12 tests ont comparé le travail en solo au travail réparti entre 2 ou 4 sous-agents (fiche sur un cours de 3 chapitres, quiz, vérification de 12 phrases, correction de dissertation). Le solo a obtenu la meilleure note (22,75/23 contre 20,9 et 20,5), en allant 3 à 6 fois plus vite et en utilisant 4 à 9 fois moins de tokens.
+Par défaut, Claude travaille seul, pour tous les modes. En décembre 2026, 12 tests ont comparé le travail en solo au travail réparti entre 2 ou 4 sous-agents (fiche sur un cours de 3 chapitres, quiz, vérification de 12 phrases, correction de dissertation). En solo, Claude a obtenu la meilleure note (22,75/23 contre 20,9 et 20,5), en allant 3 à 6 fois plus vite et en utilisant 4 à 9 fois moins de tokens.
 
 Pour un très long document (20 affirmations ou plus), quand Claude peut lancer des sous-agents (dans Claude Code, notamment), le skill partage le travail. Claude relève chaque affirmation telle qu'elle est écrite et la classe selon le type de source : codes et lois, jurisprudence judiciaire, jurisprudence administrative et constitutionnelle, finance et fiscal. Chaque groupe (quatre au plus) part chez un vérificateur, et les vérificateurs travaillent en même temps, avec les règles du skill : sources officielles seulement, aucun lien inventé, termes techniques intacts, et chacun sa part de la limite d'utilisation d'OpenLegi.
 
@@ -120,10 +120,10 @@ En utilisant Lex Appeal, vous acceptez ce qui suit :
 
 ## Limites et bon usage
 
-- Ce n'est pas un conseil juridique. Pour une situation réelle, voyez un professionnel.
+- Lex Appeal ne donne pas de conseil juridique. Pour une situation réelle, voyez un professionnel.
 - Le skill n'écrit pas vos devoirs notés à votre place. Il explique la méthode, vérifie les sources et corrige vos brouillons. Pour une copie qui sera notée, il donne le diagnostic et les conseils, et c'est vous qui corrigez.
 - Il n'accède ni à Dalloz ni aux autres bases payantes. Pour les règles de droit, il ne cite que des sources officielles.
-- Vérifiez vous-même les ajouts importants sur Légifrance : Claude peut se tromper, c'est pour ça qu'il donne les liens et les dates de consultation.
+- Vérifiez vous-même les ajouts importants sur Légifrance : Claude peut se tromper, et c'est pour ça qu'il donne les liens et les dates de consultation.
 - Ne publiez pas les cours de vos professeurs sans leur accord : ils sont protégés par le droit d'auteur.
 
 ## Structure du dépôt

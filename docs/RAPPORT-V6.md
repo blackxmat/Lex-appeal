@@ -1,16 +1,8 @@
-<div align="center">
+# Lex Appeal : versions V6 et V6-01
 
-# ⚖️ Lex Appeal · V6 et V6-01
+Décembre 2026 · [PR 12 (V6)](https://github.com/blackxmat/Lex-appeal/pull/12) · PR 13 (V6-01)
 
-**OpenLegi pour Légifrance · Dalloz retiré · Conditions d'utilisation**
-
-Décembre 2026
-
-[PR 12 · V6](https://github.com/blackxmat/Lex-appeal/pull/12) · PR 13 · V6-01
-
-</div>
-
----
+La V6 passe par OpenLegi pour Légifrance, retire l'accès à Dalloz et ajoute des conditions d'utilisation.
 
 ## En bref
 
@@ -19,18 +11,16 @@ Décembre 2026
 | **V6** | [#12](https://github.com/blackxmat/Lex-appeal/pull/12) | Nouvelle source juridique, nouvelles règles d'accès, sécurité mise à jour |
 | **V6-01** | #13 | Ce rapport de version, sans changement du skill |
 
----
-
-## 🔎 V6 : ce qui change
+## V6 : ce qui change
 
 ### OpenLegi remplace Legal Data Hunter
 
 | | Avant | Avec la V6 |
 |---|---|---|
-| Connecteur juridique | Legal Data Hunter | **OpenLegi**, le seul connecteur MCP juridique utilisé |
+| Connecteur juridique | Legal Data Hunter | OpenLegi, le seul connecteur MCP juridique utilisé |
 | Sans connecteur | Sites officiels | Sites officiels (inchangé) |
-| Compte | — | Chacun crée le sien |
-| Clé Légifrance (PISTE) | — | Facultative, pour ne plus partager la limite d'utilisation |
+| Compte | Sans objet | Chacun crée le sien |
+| Clé Légifrance (PISTE) | Sans objet | Facultative, pour ne plus partager la limite d'utilisation |
 
 Les étapes d'installation sont dans le `GUIDE.md`.
 
@@ -46,19 +36,17 @@ Ajoutées au `README.md` et au `GUIDE.md` :
 - pas de rediffusion de documents protégés ;
 - les jetons et les clés restent privés.
 
-### 🔒 Sécurité
+### Sécurité
 
 - Les recherches ne contiennent que la référence juridique, jamais un passage d'un cours ou d'une copie.
 - Aucun jeton, clé ou mot de passe n'est écrit dans les fichiers. S'il en reçoit un, le skill conseille de le régénérer.
 - `SECURITY.md` couvre désormais les jetons OpenLegi, les clés PISTE et les identifiants de bibliothèque.
 
-### ✅ Vérification des références
+### Vérification des références
 
 Un numéro d'article qui existe ne suffit pas : le skill compare le numéro, la date, l'objet et l'état avec le texte officiel.
 
----
-
-## 🧪 Ce qui a été testé
+## Ce qui a été testé
 
 | Contrôle | Résultat |
 |---|---|
@@ -74,9 +62,7 @@ Un numéro d'article qui existe ne suffit pas : le skill compare le numéro, la 
 - Les étapes d'installation d'OpenLegi, reprises de leur documentation.
 - La V6 sur un cours complet.
 
----
-
-## ⬆️ Mettre à jour
+## Mettre à jour
 
 Après la fusion de la PR 12 :
 
