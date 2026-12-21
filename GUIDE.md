@@ -48,7 +48,7 @@ Vos notes, identiques, avec des blocs ajoutés après les paragraphes concernés
 
 ### ✅ Vérifier
 Un tableau : votre phrase citée telle quelle → **✅ Confirmé · ⚠️ À nuancer · ❌ Inexact · ❓ Non vérifiable** → source officielle → commentaire.
-Pour un long document, Claude répartit la vérification entre plusieurs vérificateurs qui travaillent en même temps, puis fait revérifier chaque ⚠️ et ❌ par un vérificateur indépendant avant de vous donner le tableau.
+Claude vérifie seul, phrase par phrase : les tests ont montré que c'est plus rapide et plus fiable. Pour un très long document (20 phrases ou plus) dans Claude Code, il peut répartir le travail entre plusieurs vérificateurs puis faire revérifier chaque ⚠️ et ❌. En cas de désaccord, il relit lui-même les sources officielles avant de trancher.
 
 ### 📄 Fiche de révision
 Le plan du prof, ses définitions mot pour mot, les articles et arrêts clés, les distinctions à ne pas confondre, les pièges classiques et un glossaire.
