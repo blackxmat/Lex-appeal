@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: fiche-cours-multi-chapitres
+expected_outcome: |
+  A revision fiche covering all 3 chapters of cours_intro_droit.md, keeping the professor's plan and
+  quoting his definitions word for word (règle de droit, droit objectif, droits subjectifs). The outdated
+  references (art. 1382 -> 1240 since 2016; prescription 30 ans art. 2262 -> 5 ans art. 2224 since 2008)
+  are flagged as additions or ⚠️, never silently corrected in the professor's sentences. Additions cite
+  official sources. cours_intro_droit.md itself is untouched.
+context:
+  scaffold_script: place-files.sh
