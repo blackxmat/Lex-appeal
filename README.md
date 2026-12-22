@@ -20,7 +20,8 @@ Le mode d'emploi complet est dans [GUIDE.md](GUIDE.md).
 ### Claude Code (terminal ou application de bureau)
 
 ```bash
-git clone https://github.com/<votre-compte>/lex-appeal.git
+git clone https://github.com/blackxmat/lex-appeal.git
+mkdir -p ~/.claude/skills
 cp -r lex-appeal/lex-appeal ~/.claude/skills/
 mkdir -p ~/.claude/commands && cp lex-appeal/commands/*.md ~/.claude/commands/
 ```
