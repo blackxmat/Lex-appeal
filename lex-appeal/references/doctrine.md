@@ -7,11 +7,21 @@ Read this only when the student asks for doctrine or a commentary, or a commenta
 | Source | What it is | Search |
 |---|---|---|
 | **Titre VII**, revue du Conseil constitutionnel | **Doctrine** signed by professors (droit constitutionnel, and QPC in civil, penal, admin law) | `site:conseil-constitutionnel.fr/publications/titre-vii <thème>` |
+| **RDLF**, Revue des droits et libertés fondamentaux (revuedlf.com) | **Doctrine** by academics, including droit civil, seen through fundamental rights. Give the year: an article on contracts or liability may predate a reform | `site:revuedlf.com <thème>` |
 | **Commentaire** of a QPC / DC decision (conseil-constitutionnel.fr) | **Commentaire officiel** by the institution, not an author's opinion | `site:conseil-constitutionnel.fr commentaire <numéro>` |
 | conseil-etat.fr: *Les grandes décisions*, discours et contributions | **Commentaire institutionnel** (give the speaker and office for a speech) | `site:conseil-etat.fr <arrêt ou thème>` |
 | courdecassation.fr: actualités, communiqués, Recueil des études, rapport annuel | **Commentaire institutionnel**; many pages and old PDFs don't open | `site:courdecassation.fr communiqué <thème>` |
 
 In droit civil there is little author doctrine that can be read for free. Say so rather than fill the gap, and point to the manuals and the faculty library.
+
+## Why a text says what it says (not doctrine)
+
+For a reform, especially in droit civil, these explain the choices. Label them **Explication officielle** and name the author.
+
+- **Rapport au Président de la République** on an ordonnance (for contracts: n° 2016-131): OpenLegi `recherche_journal_officiel`, `champ="TITLE"`, « Rapport au Président … ordonnance n° … », or the Légifrance link it returns.
+- **Parliamentary reports** on the bill (senat.fr, assemblee-nationale.fr): `site:senat.fr rapport commission des lois <texte>`. They can differ from the final law: check the article in force.
+
+These pages are long: read only the part on the article asked about.
 
 ## Links to read, not to quote
 
@@ -30,7 +40,7 @@ Same for conclusions of a rapporteur public on ArianeWeb: « pas libres de droit
 ## Rules
 
 - Open the page before using it (the two sources above excepted: link only).
-- Label every use **Doctrine** (author's opinion) or **Commentaire institutionnel**, with author or institution, title, date, link:
+- Label every use **Doctrine** (author's opinion), **Commentaire institutionnel** or **Explication officielle**, with author or institution, title, date, link:
   > **➕ Doctrine** : [idea in one or two lines, attributed: « Selon X, … »]
   > Source : X, « Titre », *Titre VII*, n° 8, avril 2022, [lien] (consulté le JJ/MM/AAAA)
 - Never present it as the law, and never mark a legal claim ✅ on doctrine or commentary alone: the text or the decision proves the rule.

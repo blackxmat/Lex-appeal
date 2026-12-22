@@ -102,7 +102,7 @@ Vous avez une idée ou vous avez trouvé un problème ? La commande vous aide à
 
 ## Doctrine gratuite
 
-Sur demande, le skill cite la revue Titre VII du Conseil constitutionnel (articles de professeurs) et les commentaires des juridictions, toujours signalés comme tels, avec l'auteur et le lien. HAL et OpenEdition bloquent la lecture automatique : le skill vous donne seulement le lien, à lire vous-même. En droit civil, la doctrine gratuite reste limitée.
+Sur demande, le skill cite la revue Titre VII du Conseil constitutionnel et la RDLF (articles d'universitaires), les commentaires des juridictions, et pour les réformes le rapport au Président et les rapports parlementaires, toujours signalés comme tels, avec l'auteur et le lien. HAL et OpenEdition bloquent la lecture automatique : le skill vous donne seulement le lien, à lire vous-même. En droit civil, la doctrine gratuite reste limitée.
 
 ## Confidentialité de vos documents
 
