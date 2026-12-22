@@ -13,13 +13,16 @@ A `‼` is something to check, not a verdict: it may be a typo in the notes.
 | Reference | OpenLegi call |
 |---|---|
 | Article of a code | `rechercher_code(search="1240", code_name="Code civil", champ="NUM_ARTICLE", page_size=2)`; the code name must be exact |
+| Several articles of the **same** code | `rechercher_code(search="1103 1104 1193", code_name="Code civil", champ="NUM_ARTICLE", type_recherche="UN_DES_MOTS", page_size=10)`: all the articles needed from that code in one request, 10 at most. OpenLegi takes one code per request |
 | Article of a loi | `rechercher_dans_texte_legal(search="7", text_id="78-17", champ="NUM_ARTICLE")` |
 | Loi, ordonnance, décret | `recherche_journal_officiel(search="2016-131", champ="NUM")` |
 | Cour de cassation, cour d'appel | `rechercher_jurisprudence_judiciaire(search="17-19.963", champ="NUM_AFFAIRE", panorama=True)` |
 | Conseil d'État, cours administratives | `rechercher_jurisprudence_administrative(search="108243", panorama=True)` |
 | Conseil constitutionnel | `rechercher_decisions_constitutionnelles(search="71-44", champ="NUM_DEC", panorama=True)` |
 
-Start with `panorama=True` and a small `page_size`; open the full decision (`get_decision_*`) only when the solution itself has to be compared. Without OpenLegi: official sites (SKILL.md, "Official sources, in short").
+**Grouped search**: put in the new number too when the script warns that one was renumbered (« 1116 » → add 1137). Tick off each number you asked for against the numbers in the answer. Use only the articles whose exact number came back (`1103` is not `1103-1`), and look up each missing one alone, once. Never fill a gap from memory.
+
+For decisions, start with `panorama=True` and a small `page_size`; open the full decision (`get_decision_*`) only when the solution itself has to be compared. Without OpenLegi: official sites (SKILL.md, "Official sources, in short").
 
 No number (old or famous decision): search by court, date (`date_debut` = `date_fin`) and two or three words of the subject.
 

@@ -35,6 +35,8 @@ With fewer than 20 claims and no subagent, take each ⚠️ and ❌ a second tim
 | ❌ **Inexact** | The rule itself is wrong today: the official source says something different, the text was repealed with no equivalent, or the rule was true only before a reform (say « ancien droit ») |
 | ❓ **Non vérifiable** | No official source found (old case without online text, figure without a source, access problem) |
 
+A wording difference that doesn't change the rule is ✅, with the exact wording in the comment. ⚠️ is for something that would cost the student points.
+
 A claim about the **state of the law at a past date** (for example a course on legal history) is ✅ if it was true then; say so in the comment.
 
 ## 4. Report format

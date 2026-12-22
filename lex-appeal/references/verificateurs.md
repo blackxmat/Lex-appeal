@@ -33,7 +33,7 @@ Group claims by the kind of source that will answer them, so each vérificateur 
 Rules:
 - At most **4 lots**, and at most about **10 claims per lot**. If a lot is bigger, split it; if there are more than 40 claims, run the lots in several waves.
 - Merge small lots (fewer than 3 claims) with the closest one.
-- If OpenLegi is connected, **you** make all its requests before launching anyone, one exact request per reference, one at a time (SKILL.md, "Plan before you query"). The shared access allows 30 requests per 5 minutes for everyone together, so subagents never call OpenLegi. Put each result (extract, status, date, link) in the prompt of the lot that needs it.
+- If OpenLegi is connected, **you** make all its requests before launching anyone, one grouped request per code with everything all the lots need, then the decisions, one request at a time (SKILL.md, "Plan before you query"). The shared access allows 30 requests per 5 minutes for everyone together, so subagents never call OpenLegi. Put each result (extract, status, date, link) in the prompt of the lot that needs it.
 
 ## Step 3: Launch the vérificateurs (in parallel)
 
@@ -74,6 +74,10 @@ Puis une ligne : « Routes bloquées : … ».
 Fill in the site list for the lot (from SKILL.md "Official sources, in short", or the matching section of `sources-officielles.md`). Keep each prompt to **its own lot**: only its claims, their context line, its site list and the template. Don't paste the course, the other lots, or the skill files.
 
 **Model**: start every subagent, the contre-vérificateur included, on Sonnet 5.6 (`model: "sonnet"`). If the tool offers no model choice, use the default and say so in one line.
+
+## Step 3 bis: One last grouped request
+
+When all the vérificateurs have answered, collect every reference they could not find (❓ with a reference to look up). If OpenLegi still answers, send them the same way: one grouped request per code. Settle those claims yourself from the texts, and give the texts to the contre-vérificateur for the claims it re-checks. Never one request per subagent.
 
 ## Step 4: Contre-vérification of ⚠️ and ❌
 
