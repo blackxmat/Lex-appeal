@@ -13,7 +13,7 @@ Otherwise, check the claims yourself one by one, as described in `verification.m
 
 | Role | Who | Job |
 |---|---|---|
-| **Chef d'orchestre** | You (the main session) | Extract the claims, split them into lots, launch the vérificateurs, launch the contre-vérificateur, check the links, write the report |
+| **Chef d'orchestre** | You (the main session) | Extract the claims, make all the OpenLegi requests, split the claims into lots, launch the vérificateurs, launch the contre-vérificateur, check the links, write the report |
 | **Vérificateur** | 1 subagent per lot, max 4, in parallel | Check its claims against official sources and return one row per claim |
 | **Contre-vérificateur** | 1 subagent, after the vérificateurs | Re-check only the ⚠️ and ❌ claims, without seeing the first verdict |
 
@@ -33,7 +33,7 @@ Group claims by the kind of source that will answer them, so each vérificateur 
 Rules:
 - At most **4 lots**, and at most about **10 claims per lot**. If a lot is bigger, split it; if there are more than 40 claims, run the lots in several waves.
 - Merge small lots (fewer than 3 claims) with the closest one.
-- If OpenLegi is connected, give each lot a **lookup budget** proportional to its size, and keep a reserve for the contre-vérificateur.
+- If OpenLegi is connected, **you** make all its requests before launching anyone, one exact request per reference, one at a time (SKILL.md, "Plan before you query"). The shared access allows 30 requests per 5 minutes for everyone together, so subagents never call OpenLegi. Put each result (extract, status, date, link) in the prompt of the lot that needs it.
 
 ## Step 3: Launch the vérificateurs (in parallel)
 
@@ -47,9 +47,13 @@ C3 — [section : …] « … »
 C7 — [section : …] « … »
 …
 
+Textes officiels déjà obtenus par OpenLegi (extrait, état, date, lien) :
+C3 — …
+
 Méthode :
-- Pour chaque affirmation, trouve la source OFFICIELLE et ouvre-la. Compare le texte, pas ta mémoire.
-- Ordre des routes : (1) OpenLegi (rechercher_code, rechercher_dans_texte_legal, rechercher_jurisprudence_*), budget : N recherches au total, arrête-toi dès que l'outil signale la limite ; compare le numéro, la date, l'objet et l'état ; un numéro peut avoir été réattribué (Code civil, 2016 : 1382 → 1240) ; avant de dire « introuvable », essaie R442-1, R*442-1 (sans point ni espace) ; (2) recherche web limitée aux sites officiels [liste du lot, tirée de sources-officielles.md] ; (3) sinon verdict ❓.
+- Si le texte officiel est fourni ci-dessus, compare avec lui : il compte comme source ouverte. Sinon, trouve la source OFFICIELLE et ouvre-la. Compare le texte, pas ta mémoire.
+- N'appelle jamais OpenLegi. Ordre des routes : (1) textes fournis ci-dessus ; (2) recherche web limitée aux sites officiels [liste du lot, tirée de sources-officielles.md] ; (3) sinon verdict ❓, avec la référence à chercher en commentaire.
+- Compare le numéro, la date, l'objet et l'état ; un numéro peut avoir été réattribué (Code civil, 2016 : 1382 → 1240).
 - Légifrance refuse souvent les chargements automatiques (403) : ne réessaie pas, passe à la route suivante.
 - Vérifie le statut du texte : en vigueur, modifié, abrogé, transféré (renuméroté).
 - Pour un calcul, refais-le et montre le détail.
@@ -60,11 +64,11 @@ Interdits :
 - Jamais ✅ de mémoire : sans source ouverte, le verdict est ❓.
 - Un blog, Wikipédia ou un forum peut aider à trouver la référence, jamais la prouver. N'accède jamais à Dalloz.
 
-Verdicts : ✅ Confirmé (source officielle identique, en vigueur) · ⚠️ À nuancer (renuméroté, modifié en partie, incomplet, vrai seulement avant une réforme) · ❌ Inexact (la source dit autre chose, ou abrogé sans équivalent) · ❓ Non vérifiable (pas de source officielle ouverte). Une affirmation sur l'état du droit à une date passée est ✅ si elle était vraie alors.
+Verdicts : ✅ Confirmé (source officielle identique, en vigueur) · ⚠️ À nuancer (règle juste aujourd'hui, mais article faux ou renuméroté, modifié en partie, incomplet) · ❌ Inexact (règle fausse aujourd'hui, abrogée sans équivalent, ou vraie seulement avant une réforme) · ❓ Non vérifiable (pas de source officielle ouverte). Une affirmation sur l'état du droit à une date passée est ✅ si elle était vraie alors.
 
 Réponds UNIQUEMENT avec ce tableau, une ligne par affirmation, dans l'ordre :
 | # | Verdict | Extrait du texte officiel (≤ 40 mots) | Lien | Version / date de consultation | Route utilisée | Commentaire (≤ 30 mots) |
-Puis une ligne : « Routes bloquées : … » et « Recherches OpenLegi utilisées : n ».
+Puis une ligne : « Routes bloquées : … ».
 ```
 
 Fill in the site list for the lot (from SKILL.md "Official sources, in short", or the matching section of `sources-officielles.md`). Keep each prompt to **its own lot**: only its claims, their context line, its site list and the template. Don't paste the course, the other lots, or the skill files.
@@ -76,7 +80,7 @@ Fill in the site list for the lot (from SKILL.md "Official sources, in short", o
 The professor's notes are what the student is graded on, so a false alarm is costly. Collect every claim a vérificateur marked ⚠️ or ❌ and send them to **one** contre-vérificateur, with the same template, but:
 
 - give only the claims (quoted) and their context, **not** the first verdict, comment or link;
-- give it the reserved lookup budget.
+- give it the official texts you already obtained for these claims, without your reading of them.
 
 Then compare:
 
@@ -87,7 +91,7 @@ Then compare:
 | ⚠️ or ❌ | ✅ | Open both sources yourself and decide. Keep the 1st verdict if its official source, read now, shows the problem (renumbered, modified, repealed, different wording); take ✅ if it doesn't. ❓ « avis divergents » only if neither source can be opened, then recommend asking the professor |
 | any | ❓ | Keep the 1st verdict, note that the re-check found no source |
 
-Skip this step if there are no ⚠️ or ❌, or if the quota is exhausted (say so in the report).
+Skip this step if there are no ⚠️ or ❌, or if no official source can be reached (say so in the report).
 
 ## Step 5: Check and merge
 

@@ -84,6 +84,19 @@ Légifrance's own search page (fine to link to when the article page itself coul
 
 Then **open the page** and read the text. Quote it exactly, between « guillemets ».
 
+**Without OpenLegi: pages that quote common Code civil articles** (checked December 2026). Open the page and copy the wording from it, never from this table. These are documents of their date, not the code: apply SKILL.md "Official sources, in short", point 5. Check that the passage quotes the code in force, not a former article or a proposed text.
+
+| Subject | Articles quoted | Page |
+|---|---|---|
+| Contracts | 1103, 1104, 1112, 1193 (1171, 1195, 1221, 1223 explained) | https://www.senat.fr/rap/l17-022/l17-022_mono.html |
+| Contracts, réforme de 2016 | 1104 (1130, 1143, 1171, 1195, 1223 explained) | https://www.assemblee-nationale.fr/dyn/opendata/RAPPANR5L15B0429.html |
+| Responsabilité, effet relatif | 1199, 1240 to 1243, 1245 | https://www.senat.fr/rap/r19-663/r19-663_mono.html |
+| Minorité, majorité | 388, 414 | https://www.senat.fr/rap/l21-243/l21-2434.html |
+| Prescription | 2224 | https://www.conseil-constitutionnel.fr/decision/2023/20231061QPC.htm |
+| Propriété | 544 | https://www.conseil-constitutionnel.fr/decision/2011/2011169QPC.htm |
+
+Other article: search its number with a few words of the rule, restricted to senat.fr, assemblee-nationale.fr or conseil-constitutionnel.fr.
+
 ## 7. Pitfalls
 
 - **Légifrance blocks automated access**: direct page loads often return HTTP 403. Follow the fallback order in SKILL.md ("Official sources, in short", point 5) instead of retrying.

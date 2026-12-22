@@ -52,7 +52,7 @@ So when the subject doesn't match the number:
 
 Use the scale of `verification.md` §3 (✅ ⚠️ ❌ ❓).
 
-**No result is not proof of invention.** The database is partial (old or unpublished decisions, cours d'appel) and searches are literal. ❌ needs an official text that says otherwise: the article repealed, another subject, another date. Nothing found after the other spellings and one search by subject: ❓ « introuvable », with what was tried and a Légifrance search link. Say a reference looks invented only when an official source contradicts it.
+**No result is not proof of invention.** The database is partial (old or unpublished decisions, cours d'appel) and searches are literal. ❌ needs an official text that says the rule or the date is wrong. If only the article number is wrong and the rule is right, the verdict is ⚠️, with the right article. Nothing found after the other spellings and one search by subject: ❓ « introuvable », with what was tried and a Légifrance search link. Say a reference looks invented only when an official source contradicts it.
 
 ## 6. Second look (fewer than 20 claims, no subagent)
 

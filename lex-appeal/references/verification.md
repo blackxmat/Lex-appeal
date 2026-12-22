@@ -31,8 +31,8 @@ With fewer than 20 claims and no subagent, take each ⚠️ and ❌ a second tim
 | Verdict | Meaning |
 |---|---|
 | ✅ **Confirmé** | The official source says the same thing, and it is in force today |
-| ⚠️ **À nuancer** | Basically right but: renumbered, partially modified, incomplete, true only before a reform, or depends on conditions the notes omit |
-| ❌ **Inexact** | The official source says something different, or the text was repealed with no equivalent |
+| ⚠️ **À nuancer** | The rule is right today, but the reference is wrong or renumbered, or the claim is incomplete, partially modified or omits a condition (« présomption d'innocence, art. 9 C. civ. » instead of 9-1: right rule, wrong article) |
+| ❌ **Inexact** | The rule itself is wrong today: the official source says something different, the text was repealed with no equivalent, or the rule was true only before a reform (say « ancien droit ») |
 | ❓ **Non vérifiable** | No official source found (old case without online text, figure without a source, access problem) |
 
 A claim about the **state of the law at a past date** (for example a course on legal history) is ✅ if it was true then; say so in the comment.
