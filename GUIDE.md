@@ -77,7 +77,7 @@ Pour les termes techniques, les grands principes et les grands concepts, vous ob
 > Lex Appeal n'accède ni à Dalloz ni aux autres contenus payants : il n'utilise que les pages publiques qu'il peut ouvrir.
 
 ### Doctrine et commentaires
-Demandez « tu as de la doctrine là-dessus ? ». Le skill cite la revue Titre VII et les commentaires des juridictions, avec l'auteur et le lien, et ne les présente jamais comme la loi. Pour HAL et OpenEdition, il donne seulement le lien à lire.
+Demandez « tu as de la doctrine là-dessus ? ». Le skill cite la revue Titre VII, la RDLF, les commentaires des juridictions et les rapports sur les réformes, avec l'auteur et le lien, et ne les présente jamais comme la loi. Pour HAL et OpenEdition, il donne seulement le lien à lire.
 
 ## OpenLegi : la recherche dans Légifrance
 
