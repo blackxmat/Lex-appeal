@@ -49,6 +49,7 @@ Labels to put after the ➕ / ⚠️ symbol, so the student can scan:
 
 - `**➕ Article**`: text of a legal provision
 - `**➕ Jurisprudence**`: a decision
+- `**➕ Doctrine**` / `**➕ Commentaire institutionnel**`: only if asked (`doctrine.md`)
 - `**➕ Définition**`: a technical term explained (term kept in bold)
 - `**➕ Pour comprendre**`: an official explanation or example
 - `**➕ Chiffre / formule**`: finance figure or formula, with year
