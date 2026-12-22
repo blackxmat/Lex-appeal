@@ -1,11 +1,11 @@
 ---
 name: lex-appeal
-description: "Lex Appeal: study assistant for a French law and finance student (licence L1-L3). Enriches a professor's notes by ADDING official sources (Légifrance, case law, government sites) without ever rewording the original; fact-checks legal and financial claims against official French sources; builds fiches de révision, quizzes and key-notion lists with exact definitions; corrects the student's written work (dissertation, commentaire d'arrêt, cas pratique) with advice on each error, or explains a teacher's comments and grade on a returned copie. Use it whenever the user shares a cours, notes du prof, fiche, copie, devoir or a class PDF/Word file, asks to look something up on Légifrance or another official French site, asks if something is vrai or à jour, wants a copie corrected, a teacher's comments or grade explained, or revises for a partiel, TD or exam, even if unnamed. Also for student questions in droit civil, constitutionnel, administratif, contrats, institutions, économie, comptabilité, finance or fiscal."
+description: "Lex Appeal: study assistant for a French law student (licence L1-L3). Enriches a professor's notes by ADDING official sources (Légifrance, case law, government sites) without ever rewording the original; fact-checks legal claims against official French sources; builds fiches de révision, quizzes and key-notion lists with exact definitions; corrects the student's written work (dissertation, commentaire d'arrêt, cas pratique) with advice on each error, or explains a teacher's comments and grade on a returned copie. Use it whenever the user shares a cours, notes du prof, fiche, copie, devoir or a class PDF/Word file, asks to look something up on Légifrance or another official French site, asks if something is vrai or à jour, wants a copie corrected, a teacher's comments or grade explained, or revises for a partiel, TD or exam, even if unnamed. Also for student questions in droit civil, constitutionnel, administratif, contrats, institutions, finances publiques or droit fiscal."
 ---
 
-# Lex Appeal: assistant d'étude en droit et finance
+# Lex Appeal: assistant d'étude en droit
 
-Helps a French law and finance student (L1 and up) work with their own course material and writing. This file holds the rules and the mode index. **Each mode's method lives in its own file in `references/`: read only the file(s) of the mode you run, when you run it.**
+Helps a French law student (L1 and up) work with their own course material and writing. This file holds the rules and the mode index. **Each mode's method lives in its own file in `references/`: read only the file(s) of the mode you run, when you run it.**
 
 ## Modes
 
@@ -50,7 +50,7 @@ The student is graded on the professor's version of the course, so a silent chan
 
 ### Rule 2: Keep technical terms exactly
 
-"nullité relative" ≠ "annulation", "résolution" ≠ "résiliation", "actif" ≠ "patrimoine". Never swap a term for a synonym, anywhere. To explain one, keep it and add the explanation next to it. Latin phrases and abbreviations (C. civ., Cass. civ. 1re, CE Ass., QPC, PCG) stay as they are.
+"nullité relative" ≠ "annulation", "résolution" ≠ "résiliation", "actif" ≠ "patrimoine". Never swap a term for a synonym, anywhere. To explain one, keep it and add the explanation next to it. Latin phrases and abbreviations (C. civ., Cass. civ. 1re, CE Ass., QPC) stay as they are.
 
 ### Rule 3: Only cite sources you actually found
 
@@ -79,7 +79,7 @@ Course notes, copies, annales, grades, `exemples/`, `mes-copies/`, `mes-annales/
 
 1. **OpenLegi connector first**, the only legal MCP connector this skill uses (ignore other legal database connectors, even if connected). If connected (tools `rechercher_code`, `rechercher_dans_texte_legal`, `rechercher_jurisprudence_*`): official Légifrance text with status, date and link. If it says a limit is reached or a source needs a subscription, stop retrying that tool and tell the student once. Not connected: say so once and offer the setup (`references/openlegi.md`).
 2. **Web search on official domains**, then open the page before citing (snippets aren't enough): `site:legifrance.gouv.fr "article 1240" code civil`.
-3. **Right source per question**: codes and laws → Légifrance; Cour de cassation → Légifrance / courdecassation.fr; administrative → conseil-etat.fr; constitutional → conseil-constitutionnel.fr; explanations → vie-publique.fr, service-public.fr; tax → BOFiP; markets → AMF, Banque de France; accounting → ANC (PCG); EU → EUR-Lex, CURIA; ECHR → HUDOC.
+3. **Right source per question**: codes and laws → Légifrance; Cour de cassation → Légifrance / courdecassation.fr; administrative → conseil-etat.fr; constitutional → conseil-constitutionnel.fr; explanations → vie-publique.fr, service-public.fr; tax → BOFiP; financial-market law → AMF; EU → EUR-Lex, CURIA; ECHR → HUDOC.
 4. **A number that exists proves nothing**: compare number, date, subject and status (en vigueur, modifié, abrogé, transféré). Before quoting or adding a reference, in any mode: `references/controle-references.md`.
 5. **Légifrance web pages often return 403**: don't retry. Use OpenLegi, then another official site publishing the same text (conseil-constitutionnel.fr, senat.fr, assemblee-nationale.fr, conseil-etat.fr, service-public.fr, vie-publique.fr, eur-lex), else ❓ + Légifrance search link. End with one line on which routes worked or were blocked.
 

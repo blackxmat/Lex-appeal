@@ -6,9 +6,9 @@ Goal: a list the student can learn for the exam, where every entry uses the **or
 
 Go through the course in order and pick out:
 
-- **Termes techniques**: every term the course defines or uses as a term of art (nullité relative, résolution, capitaux propres, acte administratif unilatéral…).
+- **Termes techniques**: every term the course defines or uses as a term of art (nullité relative, résolution, acte administratif unilatéral…).
 - **Grands principes**: principles and adages (force obligatoire du contrat, *pacta sunt servanda*, principe de légalité, non-rétroactivité, *nemo auditur*…), with their legal basis.
-- **Grands concepts**: the structuring notions of the chapter (hiérarchie des normes, responsabilité du fait d'autrui, bilan / compte de résultat…).
+- **Grands concepts**: the structuring notions of the chapter (hiérarchie des normes, responsabilité du fait d'autrui, séparation des pouvoirs…).
 
 Prioritise: what the professor defined, then what appears in headings, then what comes up several times. Skip everyday words.
 
@@ -18,7 +18,7 @@ Prioritise: what the professor defined, then what appears in headings, then what
 |---|---|---|
 | **Terme** | The term exactly as written in the course | Never a synonym (Rule 2) |
 | **Définition du cours** | The professor's definition, word for word, in quotes | If the course gives none, write « pas de définition dans le cours » |
-| **Définition officielle** | The definition from an official source: the code article that defines it, Légifrance, vie-publique.fr, service-public.fr, the PCG (ANC) for accounting, BOFiP for tax | With its link and version date (Rule 3). If none was found: ❓ non vérifié |
+| **Définition officielle** | The definition from an official source: the code article that defines it, Légifrance, vie-publique.fr, service-public.fr, BOFiP for tax | With its link and version date (Rule 3). If none was found: ❓ non vérifié |
 | **Fondement** | The article(s) or leading arrêt(s) | Official source only |
 | **Précisions** | Conditions, exceptions, regime, in a few lines | Keep the course's words |
 | **À ne pas confondre avec** | Neighbouring terms and the difference (résolution ≠ résiliation) | |

@@ -1,6 +1,6 @@
 # Politique de sécurité
 
-Lex Appeal est un skill Claude pour étudiants en droit et en finance. Il ne contient pas de serveur ni de base de données, mais il manipule des documents privés (cours, copies, annales) et lit des sites web. Cette page explique ce qui compte comme un problème de sécurité et comment le signaler sans l'exposer publiquement.
+Lex Appeal est un skill Claude pour étudiants en droit. Il ne contient pas de serveur ni de base de données, mais il manipule des documents privés (cours, copies, annales) et lit des sites web. Cette page explique ce qui compte comme un problème de sécurité et comment le signaler sans l'exposer publiquement.
 
 _Dernière mise à jour : 21 décembre 2026._
 

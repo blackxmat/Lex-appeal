@@ -14,7 +14,7 @@ vérifie toutes les phrases de ma fiche, je veux savoir ce qui est juste et à j
 6. Le Premier ministre peut engager la responsabilité du Gouvernement sur un texte avec l'article 49 alinéa 3 autant de fois qu'il le veut.
 7. La décision Liberté d'association du Conseil constitutionnel date du 16 juillet 1971.
 8. Le taux normal de TVA en France est de 20 %.
-9. Le compte 512 du PCG correspond au compte Banque.
+9. L'article 34 de la Constitution fixe le domaine de la loi.
 10. L'arrêt Nicolo (CE Ass., 1989) admet la supériorité du traité sur la loi postérieure.
 11. La majorité est fixée à dix-huit ans par l'article 388 du Code civil.
 12. Le capital social minimum d'une SARL est de 7 500 euros.

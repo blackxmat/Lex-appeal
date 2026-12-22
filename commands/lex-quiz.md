@@ -1,5 +1,5 @@
 ---
-description: Lex Appeal · Quiz (QCM, vrai/faux, cas pratique, exercice chiffré) avec corrigé sourcé
+description: Lex Appeal · Quiz (QCM, vrai/faux, cas pratique) avec corrigé sourcé
 argument-hint: <thème ou fichier> [nombre de questions] [une par une]
 ---
 

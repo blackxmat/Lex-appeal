@@ -25,7 +25,7 @@ If the student wants Word, produce the `.docx` with the same content, additions 
 3. **Reforms and renumbering**: if a rule moved or changed (2016 contract reform, 2008 constitutional revision, recent finance laws), say when and how. Use a ⚠️ block when the course's reference is outdated.
 4. **Definitions of technical terms** the first time they appear, keeping the term itself (see Rule 2 in SKILL.md).
 5. **Official explanations** (vie-publique.fr, service-public.fr, economie.gouv.fr) that clarify a hard passage.
-6. **For finance and economics**: the formula behind a concept, the current official figure with its year (taux directeur, taux d'inflation INSEE, barème IR), the PCG account number for an accounting entry.
+6. **For tax law and public finance**: the current official figure with its year (barème IR, seuils, plafonds).
 
 ## What not to add
 
@@ -52,7 +52,7 @@ Labels to put after the ➕ / ⚠️ symbol, so the student can scan:
 - `**➕ Doctrine**` / `**➕ Commentaire institutionnel**`: only if asked (`doctrine.md`)
 - `**➕ Définition**`: a technical term explained (term kept in bold)
 - `**➕ Pour comprendre**`: an official explanation or example
-- `**➕ Chiffre / formule**`: finance figure or formula, with year
+- `**➕ Chiffre**`: official figure (seuil, barème, montant), with year
 - `**⚠️ Point à vérifier**`: possible error or outdated reference in the course (never fixed in the text itself)
 - `**❓ Non vérifié**`: something useful you couldn't confirm with an official source
 

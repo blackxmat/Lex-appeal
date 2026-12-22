@@ -1,6 +1,6 @@
 # Lex Appeal : guide d'utilisation
 
-*Lex* (la loi, en latin) et *appeal* (le charme, mais aussi l'appel). Un assistant Claude pour réviser le droit et la finance à partir de **vos propres cours**.
+*Lex* (la loi, en latin) et *appeal* (le charme, mais aussi l'appel). Un assistant Claude pour réviser le droit à partir de **vos propres cours**.
 
 ## Ce que fait Lex Appeal
 
@@ -23,7 +23,7 @@ Tapez `/` dans Claude Code puis le nom de la commande. Glissez votre fichier dan
 | `/lex-enrichir` | Compléter vos notes avec articles, arrêts, définitions, sans toucher au texte du prof | `/lex-enrichir cours_contrats.md` |
 | `/lex-verifier` | Savoir si une fiche ou des phrases sont justes et **à jour** | `/lex-verifier fiche_intro_droit.md` |
 | `/lex-fiche` | Transformer un chapitre en fiche de révision (1 à 2 pages) | `/lex-fiche cours_institutions.md chapitre 3` |
-| `/lex-quiz` | Vous entraîner : QCM, vrai/faux, cas pratique, exercice chiffré | `/lex-quiz responsabilité délictuelle 10 une par une` |
+| `/lex-quiz` | Vous entraîner : QCM, vrai/faux, cas pratique | `/lex-quiz responsabilité délictuelle 10 une par une` |
 | `/lex-corriger` | Faire corriger une dissertation, un commentaire d'arrêt ou un cas pratique | `/lex-corriger ma_dissert.docx entraînement` |
 | `/lex-retour` | Comprendre une copie **rendue** : les remarques du prof et la note | `/lex-retour ma_copie.pdf remarques.jpg 11/20` |
 | `/lex-notions` | Réviser les termes, grands principes et grands concepts avec leurs définitions exactes | `/lex-notions cours_contrats.md flashcards` |

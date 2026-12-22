@@ -6,7 +6,7 @@ Use these as **proof**. Other sites can help you find a reference, but cite one 
 1. Textes (codes, lois, décrets)
 2. Jurisprudence
 3. Explications officielles (grand public, pédagogiques)
-4. Finance, fiscalité, comptabilité, économie
+4. Droit fiscal, finances publiques, droit bancaire et financier
 5. Droit européen et international
 6. Search patterns
 7. Pitfalls
@@ -42,22 +42,18 @@ Famous *grands arrêts* (Blanco, Nicolo, Jacques Vabre, Perruche, Desmares, Jand
 | justice.fr, justice.gouv.fr | Organisation judiciaire, procédures |
 | gouvernement.fr, elysee.fr | Institutions, actualité des réformes |
 
-## 4. Finance, fiscalité, comptabilité, économie
+## 4. Droit fiscal, finances publiques, droit bancaire et financier
 
 | Site | What it has |
 |---|---|
 | **economie.gouv.fr** | Ministère de l'Économie: fiches, réglementation, DGFiP, DGCCRF, Trésor |
 | **impots.gouv.fr** et **bofip.impots.gouv.fr** | Doctrine fiscale officielle (BOFiP-Impôts), barèmes, taux en vigueur |
 | **amf-france.org** | Autorité des marchés financiers: règlement général, marchés, produits financiers, épargne |
-| **banque-france.fr** | Politique monétaire, statistiques, taux, éducation financière (mesquestionsdargent.fr) |
 | **acpr.banque-france.fr** | Supervision banques et assurances |
-| **anc.gouv.fr** | Autorité des normes comptables: Plan comptable général (PCG, règlement ANC n° 2014-03 modifié) |
-| **insee.fr** | Statistiques officielles (PIB, inflation, chômage), définitions des concepts économiques |
 | **ccomptes.fr** | Cour des comptes: rapports sur les finances publiques |
 | budget.gouv.fr | Lois de finances, LOLF |
-| ecb.europa.eu | BCE: taux directeurs, politique monétaire de la zone euro |
 
-Figures (taux, barèmes, plafonds, SMIC, PIB) change every year: always give the year and the page you took it from.
+Figures (taux, barèmes, plafonds, SMIC) change every year: always give the year and the page you took it from.
 
 ## 5. Droit européen et international
 
@@ -82,7 +78,6 @@ With a web search tool, restrict to the official domain and use exact quotes:
 - Constitutional decision: `site:conseil-constitutionnel.fr "71-44 DC"`
 - Explanation: `site:vie-publique.fr "hiérarchie des normes"`
 - Tax doctrine: `site:bofip.impots.gouv.fr "BOI-IR"` + keyword
-- Accounting: `site:anc.gouv.fr "plan comptable général"`
 
 Légifrance's own search page (fine to link to when the article page itself couldn't be opened):
 `https://www.legifrance.gouv.fr/search/all?query=<mots-clés encodés>`

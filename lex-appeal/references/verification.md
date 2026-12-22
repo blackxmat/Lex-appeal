@@ -15,7 +15,7 @@ Go through the document and list every statement that can be checked:
 - dates of laws, reforms, constitutional revisions
 - definitions presented as legal definitions
 - figures (taux, seuils, montants, délais, majorités)
-- formulas and calculations (finance, comptabilité)
+- calculations (délais, montants, impôt)
 - "X is competent for Y", "the rule is Z" statements about institutions
 
 Skip opinions, plans and transitions. Quote each claim **exactly** as written.
