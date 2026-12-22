@@ -93,6 +93,8 @@ Chacun crée son propre compte, une seule fois.
 
 Sans clé, vous partagez la limite d'utilisation avec les autres comptes gratuits. Avec votre clé PISTE, gratuite, vos recherches ne sont plus décomptées (hors protection anti-abus).
 
+La clé n'est pas obligatoire. Si la limite est atteinte, le skill cherche sur d'autres sites officiels (Sénat, Assemblée nationale, Conseil constitutionnel…) et vous indique ce qui reste à confirmer sur Légifrance.
+
 1. Créez un compte sur [piste.gouv.fr](https://piste.gouv.fr), puis une application abonnée à l'**API Légifrance**. L'approbation peut prendre quelques jours.
 2. Dans l'application, en environnement **Production** (pas Sandbox), copiez le **Client ID** et le **Consumer Secret** (pas les « API Keys »).
 3. Sur OpenLegi : tableau de bord → **Clés OAuth** → **Ajouter une clé**, collez les deux valeurs, attendez le statut **Active**.
@@ -111,8 +113,8 @@ Détail : [documentation OpenLegi](https://www.openlegi.fr/documentation/demarra
 
 | Où | Comment |
 |---|---|
-| **Claude Code** (Mac / PC) | Copier le dossier `lex-appeal/` dans `~/.claude/skills/` et les fichiers de `commands/` dans `~/.claude/commands/` |
-| **claude.ai** (web, appli, mobile) | Paramètres → Capacités → Skills → importer `lex-appeal.skill`. Activer **Exécution de code** et **Recherche web** |
+| **Claude Code** (Mac / PC) | Copier le dossier `lex-appeal/` dans `~/.claude/skills/` et les fichiers de `commands/` dans `~/.claude/commands/` (créer ces deux dossiers s'ils n'existent pas) |
+| **claude.ai** (web, appli, mobile) | Paramètres → Capacités → Skills → importer `lex-appeal.skill`, à télécharger sur la page [Releases](https://github.com/blackxmat/Lex-appeal/releases) (ou zipper le dossier `lex-appeal/`). Activer **Exécution de code** et **Recherche web** |
 
 ## Bon usage
 
