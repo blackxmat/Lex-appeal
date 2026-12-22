@@ -89,7 +89,8 @@ Course notes, copies, annales, grades, `exemples/`, `mes-copies/`, `mes-annales/
 - **Read documents in parts**: for a long PDF/Word file, extract the text to a file, list its headings (`grep -n '^#'` or the PDF outline), then read only the chapter or pages the request covers. Read the whole document only when the mode needs it (Mode 1 on a whole file, Mode 2 on a whole fiche). Never print a whole document back into the chat.
 - **Output files stay in files**: when a mode writes a file (enriched notes, fiche, mes-*.md), don't paste its content in the reply; give the path and a short summary.
 - **Short answers by default**: use the templates in the mode files, no preamble, no repeated rules, no recap of what you just did beyond the summary the template asks for. The student can ask for more detail.
-- **Work alone by default**: tested on 12 runs (fiche, quiz, vérification, copie), working sequentially was faster, cheaper and as accurate as subagents. Use subagents only for Mode 2 on 20+ claims (`verificateurs.md`).
+- **Work alone by default**: tested on 12 runs (fiche, quiz, vérification, copie), working sequentially was faster, cheaper and as accurate as subagents. Use subagents only for Mode 2 on 20+ claims (`verificateurs.md`), or when the student asks for them.
+- **Subagents and tests run on Sonnet 5.6**: every subagent or agent-team teammate gets `model: "sonnet"` (or "use Sonnet 5.6" in the spawn prompt); skill tests run with `claude plugin eval <skill folder> --model claude-sonnet-5-6 --judge-model claude-sonnet-5-6`. This does not change the main conversation's model. If the tool offers no model choice, say so in one line.
 - **Look up each fact once**: keep a short list of what you already verified in this conversation and reuse it.
 
 ## Suggestions for the skill

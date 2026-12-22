@@ -77,7 +77,7 @@ Pour un très long document (20 affirmations ou plus), quand Claude peut lancer 
 
 Un second vérificateur reprend ensuite chaque ⚠️ et ❌ sans voir le premier verdict. S'ils ne sont pas d'accord, Claude relit lui-même les deux sources officielles et tranche. Le point ne passe en ❓, avec le conseil d'en parler au professeur, que si aucune des deux sources n'a pu être ouverte. Avant de rendre le tableau, Claude retire tout lien qui ne vient pas d'une vraie recherche.
 
-Vous recevez le même tableau que d'habitude, avec une ligne qui indique combien de vérificateurs ont travaillé. Pour un texte plus court, ou là où les sous-agents n'existent pas (claude.ai), Claude vérifie les affirmations une par une. Le détail est dans `lex-appeal/references/verificateurs.md`.
+Vous recevez le même tableau que d'habitude, avec une ligne qui indique combien de vérificateurs ont travaillé. Pour un texte plus court, ou là où les sous-agents n'existent pas (claude.ai), Claude vérifie les affirmations une par une. Les sous-agents et les tests du skill tournent sur Sonnet 5.6, quand le modèle peut être choisi. Le détail est dans `lex-appeal/references/verificateurs.md`.
 
 ## Votre méthode de fac
 

@@ -15,7 +15,7 @@ Otherwise, check the claims yourself one by one, as described in `verification.m
 |---|---|---|
 | **Chef d'orchestre** | You (the main session) | Extract the claims, split them into lots, launch the vérificateurs, launch the contre-vérificateur, check the links, write the report |
 | **Vérificateur** | 1 subagent per lot, max 4, in parallel | Check its claims against official sources and return one row per claim |
-| **Contre-vérificateur** | 1 subagent, after the vérificateurs, on the main model | Re-check only the ⚠️ and ❌ claims, without seeing the first verdict |
+| **Contre-vérificateur** | 1 subagent, after the vérificateurs | Re-check only the ⚠️ and ❌ claims, without seeing the first verdict |
 
 ## Step 1: Extract and number the claims
 
@@ -69,7 +69,7 @@ Puis une ligne : « Routes bloquées : … » et « Recherches OpenLegi utilisé
 
 Fill in the site list for the lot (from SKILL.md "Official sources, in short", or the matching section of `sources-officielles.md`). Keep each prompt to **its own lot**: only its claims, their context line, its site list and the template. Don't paste the course, the other lots, or the skill files.
 
-**Model**: if the subagent tool lets you choose a model, run the vérificateurs on a smaller, cheaper model (for example Sonnet or Haiku class) and keep the contre-vérificateur on the main model: the checkers do lookups and comparisons, and the blind re-check of every ⚠️ / ❌ catches their mistakes. If you can't choose, use the default.
+**Model**: start every subagent, the contre-vérificateur included, on Sonnet 5.6 (`model: "sonnet"`). If the tool offers no model choice, use the default and say so in one line.
 
 ## Step 4: Contre-vérification of ⚠️ and ❌
 
