@@ -10,7 +10,7 @@ _Dernière mise à jour : 23 décembre 2026._
 
 | Version | Prise en charge |
 | --- | --- |
-| `main` et la dernière release (V7.2) | ✅ Correctifs de sécurité |
+| `main` et la dernière release (V7.3) | ✅ Correctifs de sécurité |
 | Releases antérieures | ❌ Non prises en charge : mettez à jour |
 
 Les correctifs sont publiés sur `main`. Il n'y a pas de rétroportage sur les anciennes versions.

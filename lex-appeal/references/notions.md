@@ -55,6 +55,8 @@ Order: principes, concepts, then termes (alphabetical or in course order, as the
 
 When the student asks for Anki cards (or « exporte en flashcards »): one card per notion of your list, recto the term as the course writes it, verso the course's definition word for word (the official one, labelled, if the course gives none; « ❓ non vérifié » stays visible), then the source.
 
-With code execution, write the notions to a JSON file (`[{"terme": "…", "definition": "…", "source": "…"}]`) and run `python3 scripts/exporter_anki.py notions.json cartes-anki-CHAPITRE.txt`. Without it, write the file yourself: first two lines `#separator:tab` and `#html:true`, then one line per card, `terme<TAB>définition<br><i>source</i>`, no tab or line break inside a field, `&`, `<`, `>` escaped.
+**Outdated course rule** (your list marks it ⚠️): the student must not memorise it. Put the law in force in the `actuel` field: it is printed first, and the course wording follows, struck through and labelled « Dépassé ». The source is that of the current rule. Never an outdated rule first with the correction underneath.
+
+With code execution, write the notions to a JSON file (`[{"terme": "…", "definition": "…", "source": "…"}]`, plus `"actuel": "…"` for an outdated rule) and run `python3 scripts/exporter_anki.py notions.json cartes-anki-CHAPITRE.txt`. Without it, write the file yourself: first two lines `#separator:tab` and `#html:true`, then one line per card, `terme<TAB>définition<br><i>source</i>`, no tab or line break inside a field, `&`, `<`, `>` escaped. Outdated rule: `<b>Droit actuel :</b> …<br>⚠️ Dépassé, dans ton cours : <s>…</s>`.
 
 Give the path and the number of cards, and one line: « Dans Anki : Fichier → Importer, puis choisir ce fichier. » The cards contain the course: the file stays with the student, never published (SKILL.md, Rule 4).

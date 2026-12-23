@@ -4,8 +4,11 @@
 Usage :
     python3 exporter_anki.py notions.json cartes-anki.txt
 
-notions.json : [{"terme": "…", "definition": "…", "source": "…"}]  (source facultative)
+notions.json : [{"terme": "…", "definition": "…", "source": "…", "actuel": "…"}]
+(source et actuel facultatifs)
 Recto : le terme. Verso : la définition, puis la source en italique.
+Si le cours est dépassé, « actuel » donne le droit en vigueur : il passe en premier
+et la définition du cours est barrée.
 Dans Anki : Fichier → Importer → choisir cartes-anki.txt.
 """
 import html
@@ -25,6 +28,9 @@ def to_anki(notions):
         back = field(notion.get("definition") or "")
         if not front or not back:
             raise ValueError(f"notion {index} : terme ou définition manquant")
+        current = field(notion.get("actuel") or "")
+        if current:
+            back = f"<b>Droit actuel :</b> {current}<br>⚠️ Dépassé, dans ton cours : <s>{back}</s>"
         source = field(notion.get("source") or "")
         if source:
             back += f"<br><i>{source}</i>"

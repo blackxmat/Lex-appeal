@@ -15,7 +15,7 @@ The checklists below are the usual French university method. The professor's cor
 
 ## Steps
 
-1. **Ask once** for what's missing (§1), in one short message. The question is never skipped: if you correct in the same reply (short passage, training copy), still ask at the end for an annales corrigées, corrigé type, barème or faculty method document, unless you already have it. If they don't have it, go ahead with the faculty method and look for annales corrigées online (§1b); say which corrigé you found.
+1. **Correct in the same reply, and ask once** for what's missing (§1). Never reply with questions only and never wait for the answers: with the text to correct, give the full correction now, using the faculty method and annales corrigées found online (§1b; say which corrigé you found, or that you found none). Then end with one short question for the annales corrigées, corrigé type, barème or faculty method document you don't have, and offer to adjust the correction. Ask first only when you can't correct at all (no text, or a subject you can't identify).
 2. **Read the whole copie once** before commenting.
 3. **Check in this order**: **fond** (legal accuracy, through Mode 2: wrong article, outdated rule, misread arrêt; an old article number is always given with its current one, « 1184 ancien → 1224 à 1230 », marked « à confirmer » if it couldn't be opened) → **méthode** (point by point against the faculty method for this exercise, citing it: "Méthode de ta fac, commentaire : le paragraphe en trois temps"; compare with the corrigé when there is one: "Le corrigé de 2024 attendait…") → **vocabulaire juridique** (a misused term is an error to explain with the right term and its definition, never silently swapped) → **forme**.
 4. **Feedback** (§5 format): quote each passage, say what's wrong, why it costs points, how to fix it, with a source for legal points. At most **one short sentence** rewritten as a labelled example. 2-3 real strengths first, errors ranked by cost, 3 priorities for next time. Grade only if asked: an indicative range with reasons, calibrated on `mes-notes.md` if it exists; only the professor's grade counts.
@@ -38,7 +38,8 @@ How to use annales corrigées: identify what the corrigé expected (problématiq
 
 When the student has no corrigé, look for one on the same exercise or theme before correcting, and say what you found.
 
-- Faculty and tutorat sites: `"annales" "corrigé" "L1" droit <matière> <thème>`, `"sujet d'examen" "corrigé" "introduction au droit"`
+- Only university, faculty or student tutorat sites. A private publisher's or commercial revision site is never used as a corrigé, even labelled « indicatif »: without a faculty one, say so and use the method.
+- Search: `"annales" "corrigé" "L1" droit <matière> <thème>`, `"sujet d'examen" "corrigé" "introduction au droit"`
 - For an arrêt: search its number or name with "commentaire" and "corrigé".
 
 Rules: only use a page you actually opened (never claim to have read a page you couldn't open); quote briefly, summarise, and give the link; compare the student's copie with what the corrigé expected (problématique, plan, key arrêts and articles, portée); when the corrigé's method differs from the faculty method, follow the faculty method and tell the student.
