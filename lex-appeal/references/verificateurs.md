@@ -33,7 +33,7 @@ Group claims by the kind of source that will answer them, so each vérificateur 
 Rules:
 - At most **4 lots**, and at most about **10 claims per lot**. If a lot is bigger, split it; if there are more than 40 claims, run the lots in several waves.
 - Merge small lots (fewer than 3 claims) with the closest one.
-- If OpenLegi is connected, **you** make all its requests before launching anyone, one grouped request per code with everything all the lots need, then the decisions, one request at a time (SKILL.md, "Plan before you query"). The shared access allows 30 requests per 5 minutes for everyone together, so subagents never call OpenLegi. Put each result (extract, status, date, link) in the prompt of the lot that needs it.
+- If OpenLegi is connected, **you** make all its requests before launching anyone, one grouped request per code with everything all the lots need, then one for the Cour de cassation decisions, then the rest, one request at a time (SKILL.md, "Plan before you query"). The shared access allows 30 requests per 5 minutes for everyone together, so subagents never call OpenLegi. Put each result (extract, status, date, link) in the prompt of the lot that needs it.
 
 ## Step 3: Launch the vérificateurs (in parallel)
 

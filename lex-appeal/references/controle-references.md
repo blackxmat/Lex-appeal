@@ -17,10 +17,11 @@ A `‼` is something to check, not a verdict: it may be a typo in the notes.
 | Article of a loi | `rechercher_dans_texte_legal(search="7", text_id="78-17", champ="NUM_ARTICLE")` |
 | Loi, ordonnance, décret | `recherche_journal_officiel(search="2016-131", champ="NUM")` |
 | Cour de cassation, cour d'appel | `rechercher_jurisprudence_judiciaire(search="17-19.963", champ="NUM_AFFAIRE", panorama=True)` |
+| Several decisions of the Cour de cassation or cours d'appel | `rechercher_jurisprudence_judiciaire(search="97-17.378 93-18.632", champ="NUM_AFFAIRE", type_recherche="UN_DES_MOTS", panorama=True, page_size=10)`: all the numbers in one request, 10 at most |
 | Conseil d'État, cours administratives | `rechercher_jurisprudence_administrative(search="108243", panorama=True)` |
 | Conseil constitutionnel | `rechercher_decisions_constitutionnelles(search="71-44", champ="NUM_DEC", panorama=True)` |
 
-**Grouped search**: put in the new number too when the script warns that one was renumbered (« 1116 » → add 1137). Tick off each number you asked for against the numbers in the answer. Use only the articles whose exact number came back (`1103` is not `1103-1`), and look up each missing one alone, once. Never fill a gap from memory.
+**Grouped search**: put in the new number too when the script warns that one was renumbered (« 1116 » → add 1137). Tick off each number you asked for against the numbers in the answer. Use only the articles whose exact number came back (`1103` is not `1103-1`). For each missing one, first check that it belongs to that code, then look it up alone, once. Never fill a gap from memory.
 
 For decisions, start with `panorama=True` and a small `page_size`; open the full decision (`get_decision_*`) only when the solution itself has to be compared. Without OpenLegi: official sites (SKILL.md, "Official sources, in short").
 
