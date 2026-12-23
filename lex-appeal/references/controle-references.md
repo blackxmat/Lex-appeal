@@ -13,19 +13,23 @@ A `‼` is something to check, not a verdict: it may be a typo in the notes.
 | Reference | OpenLegi call |
 |---|---|
 | Article of a code | `rechercher_code(search="1240", code_name="Code civil", champ="NUM_ARTICLE", page_size=2)`; the code name must be exact |
+| Several articles of the **same** code | `rechercher_code(search="1103 1104 1193", code_name="Code civil", champ="NUM_ARTICLE", type_recherche="UN_DES_MOTS", page_size=10)`: all the articles needed from that code in one request, 10 numbers at most (split larger sets). OpenLegi takes one code per request |
 | Article of a loi | `rechercher_dans_texte_legal(search="7", text_id="78-17", champ="NUM_ARTICLE")` |
 | Loi, ordonnance, décret | `recherche_journal_officiel(search="2016-131", champ="NUM")` |
 | Cour de cassation, cour d'appel | `rechercher_jurisprudence_judiciaire(search="17-19.963", champ="NUM_AFFAIRE", panorama=True)` |
+| Several decisions of the Cour de cassation or cours d'appel | `rechercher_jurisprudence_judiciaire(search="97-17.378 93-18.632", champ="NUM_AFFAIRE", type_recherche="UN_DES_MOTS", panorama=True, page_size=10)`: all the numbers in one request, 10 at most (split larger sets) |
 | Conseil d'État, cours administratives | `rechercher_jurisprudence_administrative(search="108243", panorama=True)` |
 | Conseil constitutionnel | `rechercher_decisions_constitutionnelles(search="71-44", champ="NUM_DEC", panorama=True)` |
 
-Start with `panorama=True` and a small `page_size`; open the full decision (`get_decision_*`) only when the solution itself has to be compared. Without OpenLegi: official sites (SKILL.md, "Official sources, in short").
+**Grouped search**: put in the new number too when the script warns that one was renumbered (« 1116 » → add 1137). Tick off each number you asked for against the numbers in the answer. Use only the articles whose exact number came back (`1103` is not `1103-1`). If the answer says there are more results than shown, ask for the next page. For the missing ones, send one last grouped request with the other spellings (below) or the right code, before saying « introuvable ». Never fill a gap from memory.
+
+For decisions, start with `panorama=True` and a small `page_size`; open the full decision (`get_decision_*`) only when the solution itself has to be compared. Without OpenLegi: official sites (SKILL.md, "Official sources, in short").
 
 No number (old or famous decision): search by court, date (`date_debut` = `date_fin`) and two or three words of the subject.
 
 ### Try the other spellings before saying « introuvable »
 
-Légifrance matches the number as it writes it: `R. 442-1` returns nothing, and in the Code de l'urbanisme `R442-1` returns nothing either while `R*442-1` exists. Try in this order: `R442-1`, `R*442-1`, `R**442-1` (same with `D`; `L` has no star). Then check the **code**: the same number can exist in another one.
+Légifrance matches the number as it writes it: `R. 442-1` returns nothing, and in the Code de l'urbanisme `R442-1` returns nothing either while `R*442-1` exists. Send all the spellings in one grouped request: `search="R442-1 R*442-1 R**442-1"`, `type_recherche="UN_DES_MOTS"` (same with `D`; `L` has no star). Then check the **code**: the same number can exist in another one.
 
 ## 3. Compare the four points
 

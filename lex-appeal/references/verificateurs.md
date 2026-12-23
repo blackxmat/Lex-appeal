@@ -33,7 +33,7 @@ Group claims by the kind of source that will answer them, so each vérificateur 
 Rules:
 - At most **4 lots**, and at most about **10 claims per lot**. If a lot is bigger, split it; if there are more than 40 claims, run the lots in several waves.
 - Merge small lots (fewer than 3 claims) with the closest one.
-- If OpenLegi is connected, **you** make all its requests before launching anyone, one exact request per reference, one at a time (SKILL.md, "Plan before you query"). The shared access allows 30 requests per 5 minutes for everyone together, so subagents never call OpenLegi. Put each result (extract, status, date, link) in the prompt of the lot that needs it.
+- If OpenLegi is connected, **you** make all its requests before launching anyone, one grouped request per code with everything all the lots need, then one for the decisions of the Cour de cassation and cours d'appel (10 numbers at most per request, split larger sets), then the rest, one request at a time (SKILL.md, "Plan before you query"). The shared access allows 30 requests per 5 minutes for everyone together, so subagents never call OpenLegi. Put each result (extract, status, date, link) in the prompt of the lot that needs it.
 
 ## Step 3: Launch the vérificateurs (in parallel)
 
@@ -64,7 +64,7 @@ Interdits :
 - Jamais ✅ de mémoire : sans source ouverte, le verdict est ❓.
 - Un blog, Wikipédia ou un forum peut aider à trouver la référence, jamais la prouver. N'accède jamais à Dalloz.
 
-Verdicts : ✅ Confirmé (source officielle identique, en vigueur) · ⚠️ À nuancer (règle juste aujourd'hui, mais article faux ou renuméroté, modifié en partie, incomplet) · ❌ Inexact (règle fausse aujourd'hui, abrogée sans équivalent, ou vraie seulement avant une réforme) · ❓ Non vérifiable (pas de source officielle ouverte). Une affirmation sur l'état du droit à une date passée est ✅ si elle était vraie alors.
+Verdicts : ✅ Confirmé (source officielle identique, en vigueur) · ⚠️ À nuancer (règle juste aujourd'hui, mais article faux ou renuméroté, modifié en partie, incomplet) ; une différence de rédaction qui ne change pas la règle reste ✅, avec la formule exacte en commentaire · ❌ Inexact (règle fausse aujourd'hui, abrogée sans équivalent, ou vraie seulement avant une réforme) · ❓ Non vérifiable (pas de source officielle ouverte). Une affirmation sur l'état du droit à une date passée est ✅ si elle était vraie alors.
 
 Réponds UNIQUEMENT avec ce tableau, une ligne par affirmation, dans l'ordre :
 | # | Verdict | Extrait du texte officiel (≤ 40 mots) | Lien | Version / date de consultation | Route utilisée | Commentaire (≤ 30 mots) |
@@ -75,9 +75,13 @@ Fill in the site list for the lot (from SKILL.md "Official sources, in short", o
 
 **Model**: start every subagent, the contre-vérificateur included, on Sonnet 5.6 (`model: "sonnet"`). If the tool offers no model choice, use the default and say so in one line.
 
+## Step 3 bis: One last grouped request
+
+When all the vérificateurs have answered, collect every reference they could not find (❓ with a reference to look up). If OpenLegi still answers, send them the same way: grouped, 10 numbers at most per request. Settle those claims yourself from the texts. If your verdict is ⚠️ or ❌, the claim goes to the contre-vérificateur in Step 4 like the others, with the text. Never one request per subagent.
+
 ## Step 4: Contre-vérification of ⚠️ and ❌
 
-The professor's notes are what the student is graded on, so a false alarm is costly. Collect every claim a vérificateur marked ⚠️ or ❌ and send them to **one** contre-vérificateur, with the same template, but:
+The professor's notes are what the student is graded on, so a false alarm is costly. Collect every claim marked ⚠️ or ❌, by a vérificateur or by you in Step 3 bis, and send them to **one** contre-vérificateur, with the same template, but:
 
 - give only the claims (quoted) and their context, **not** the first verdict, comment or link;
 - give it the official texts you already obtained for these claims, without your reading of them.
@@ -88,7 +92,7 @@ Then compare:
 |---|---|---|
 | ⚠️ or ❌ | same | Keep it |
 | ⚠️ | ❌, or ❌ → ⚠️ | ⚠️, and mention both readings in the comment |
-| ⚠️ or ❌ | ✅ | Open both sources yourself and decide. Keep the 1st verdict if its official source, read now, shows the problem (renumbered, modified, repealed, different wording); take ✅ if it doesn't. ❓ « avis divergents » only if neither source can be opened, then recommend asking the professor |
+| ⚠️ or ❌ | ✅ | Open both sources yourself and decide. Keep the 1st verdict if its official source, read now, shows the problem (renumbered, modified, repealed, or wording that changes the rule); take ✅ if it doesn't. ❓ « avis divergents » only if neither source can be opened, then recommend asking the professor |
 | any | ❓ | Keep the 1st verdict, note that the re-check found no source |
 
 Skip this step if there are no ⚠️ or ❌, or if no official source can be reached (say so in the report).

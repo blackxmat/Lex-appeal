@@ -69,7 +69,7 @@ Faits · procédure · prétentions · problème de droit · solution, each shor
 
 ## 3. Legal vocabulary errors
 
-A wrong technical term is an error of substance, not of style. Explain it, never replace it silently:
+A wrong technical term is an error of substance, not of style. Explain it, never replace it silently. Define **both** terms, the right one first: defining only the wrong one isn't enough.
 
 > Tu écris « le contrat est **résilié** » pour un contrat de vente inexécuté : le terme attendu est **résolution** (anéantissement rétroactif pour inexécution, art. 1224 et s. C. civ.). La **résiliation** ne vaut que pour l'avenir et concerne surtout les contrats à exécution successive.
 

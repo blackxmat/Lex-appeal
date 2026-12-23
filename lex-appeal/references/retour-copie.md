@@ -9,7 +9,7 @@ Use this when the student brings back a copie the teacher has already graded. Th
 3. **Explain the grade**: where points were most likely lost and gained (fond, méthode, vocabulaire, forme), consistent with the grade. Use the barème or class report if given; otherwise call it an estimate.
 4. **What would have earned more**: the 3 changes that mattered most, ranked, each tied to a teacher comment.
 5. **What the teacher didn't mark**, only after that, separated and brief (« Points que ton professeur n'a pas relevés, mais à surveiller »).
-6. **Keep track** (offer, then do it if the student agrees): add the remarks to `mes-erreurs-recurrentes.md` marked « relevé par le prof »; add a line to `mes-notes.md`; add the remarks to `mes-attentes-prof.md` (valorisé / sanctionné, see `attentes-prof.md`).
+6. **Keep track** (offer it by naming the files, « je peux noter ta note dans `mes-notes.md` et les remarques dans `mes-erreurs-recurrentes.md` », then do it if the student agrees): add the remarks to `mes-erreurs-recurrentes.md` marked « relevé par le prof »; add a line to `mes-notes.md`; add the remarks to `mes-attentes-prof.md` (valorisé / sanctionné, see `attentes-prof.md`).
 7. If the student thinks the grade is unfair, help them understand it first; if they still want to talk to the teacher, help them prepare 2 or 3 precise, polite questions about the method, not a complaint.
 
 ## What to collect
