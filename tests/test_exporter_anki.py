@@ -28,5 +28,15 @@ class AnkiTest(unittest.TestCase):
             to_anki([{"terme": "Dol", "definition": " "}])
 
 
+class AncienneRegleTest(unittest.TestCase):
+    def test_current_rule_comes_first_and_old_one_is_struck(self):
+        card = to_anki([{"terme": "prescription", "definition": "trente ans",
+                         "actuel": "cinq ans", "source": "art. 2224 C. civ."}]).splitlines()[2]
+        back = card.split("\t")[1]
+        self.assertTrue(back.startswith("<b>Droit actuel :</b> cinq ans<br>"))
+        self.assertIn("Dépassé, dans ton cours : <s>trente ans</s>", back)
+        self.assertTrue(back.endswith("<br><i>art. 2224 C. civ.</i>"))
+
+
 if __name__ == "__main__":
     unittest.main()

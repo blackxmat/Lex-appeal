@@ -2,7 +2,7 @@
 
 *Lex* (la loi, en latin) et *appeal* (le charme, mais aussi l'appel). Un assistant Claude pour réviser le droit à partir de **vos propres cours**.
 
-Guide de la version **V7.2**.
+Guide de la version **V7.3**.
 
 ## Ce que fait Lex Appeal
 
@@ -55,7 +55,7 @@ Le plan du prof, ses définitions mot pour mot, les articles et arrêts clés, l
 Les questions viennent d'abord et le corrigé après, avec chaque réponse justifiée et sourcée. En mode « une par une », Claude vous interroge, corrige et compte les points.
 
 ### Corriger ma copie
-1. Claude vous demande d'abord : le sujet, des **annales corrigées** ou un corrigé type, le **barème**, le **document de méthode** (guide de la fac), et s'il s'agit d'un entraînement ou d'une copie notée.
+1. Claude corrige tout de suite, puis vous demande ce qui lui manque pour ajuster : le sujet, des **annales corrigées** ou un corrigé type, le **barème**, le **document de méthode** (guide de la fac), et s'il s'agit d'un entraînement ou d'une copie notée.
 2. Il vous donne : ce qui marche, les erreurs classées de la plus coûteuse à la moins coûteuse (fond, méthode, vocabulaire, forme), 3 priorités pour la prochaine fois.
 3. Il ne réécrit pas votre copie : au plus une phrase en exemple. Pour une copie notée, c'est vous qui corrigez.
 4. Il peut tenir un fichier `mes-erreurs-recurrentes.md` pour suivre vos progrès d'une copie à l'autre.

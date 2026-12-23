@@ -6,14 +6,14 @@ Lex Appeal est un *skill* pour Claude. Il aide un étudiant en licence de droit 
 2. Vérifier les articles, arrêts, dates et chiffres sur des sources officielles : Légifrance, service-public.fr, vie-publique.fr, le Conseil constitutionnel, le Conseil d'État, la Cour de cassation, le BOFiP, l'AMF, EUR-Lex…
 3. Faire des fiches de révision.
 4. Faire des quiz (QCM, vrai/faux, cas pratiques), avec un corrigé sourcé.
-5. Corriger vos copies (dissertation, commentaire d'arrêt, cas pratique). Avant de commencer, il vous demande le sujet, vos annales corrigées, un corrigé type ou le barème du professeur. Il commente chaque erreur, compare avec les annales et les documents de méthode que vous lui donnez, et garde la trace de vos erreurs récurrentes. Si vous lui confiez vos copies notées et vos annales, il apprend ce que vos professeurs récompensent ou sanctionnent, et repère les bonnes pratiques des corrigés.
+5. Corriger vos copies (dissertation, commentaire d'arrêt, cas pratique). Il corrige tout de suite, puis vous demande ce qui lui manque (vos annales corrigées, un corrigé type ou le barème du professeur) pour ajuster. Il commente chaque erreur, compare avec les annales et les documents de méthode que vous lui donnez, et garde la trace de vos erreurs récurrentes. Si vous lui confiez vos copies notées et vos annales, il apprend ce que vos professeurs récompensent ou sanctionnent, et repère les bonnes pratiques des corrigés.
 6. Sortir les notions clés d'un cours : termes techniques, grands principes et grands concepts, avec la définition du cours mot pour mot et celle des sources officielles.
 
 Quand Claude explique un terme technique, il ajoute l'explication à côté et garde le terme.
 
 > *English summary: a Claude skill for French law students. It adds official legal sources to lecture notes without changing a word of the professor's text (checked by a script), fact-checks claims against official French databases, builds revision sheets, quizzes and key-notion lists, and gives feedback on the student's essays based on their teachers' real comments and past corrected exams. Technical vocabulary is always kept as is.*
 
-Version actuelle : **V7.2**. Le mode d'emploi complet est dans [GUIDE.md](GUIDE.md), les changements récents dans [docs/RAPPORT-V7.md](docs/RAPPORT-V7.md).
+Version actuelle : **V7.3**. Le mode d'emploi complet est dans [GUIDE.md](GUIDE.md), les changements récents dans [docs/RAPPORT-V7.md](docs/RAPPORT-V7.md).
 
 ## Installation
 
