@@ -2,7 +2,7 @@
 
 Lex Appeal est un skill Claude pour étudiants en droit. Il ne contient pas de serveur ni de base de données, mais il manipule des documents privés (cours, copies, annales) et lit des sites web. Cette page explique ce qui compte comme un problème de sécurité et comment le signaler sans l'exposer publiquement.
 
-_Dernière mise à jour : 21 décembre 2026._
+_Dernière mise à jour : 23 décembre 2026._
 
 > **English summary:** please report vulnerabilities privately through GitHub's *Report a vulnerability* button (Security tab → Advisories). Do not open a public issue. Only the latest version on `main` is supported.
 
@@ -10,9 +10,8 @@ _Dernière mise à jour : 21 décembre 2026._
 
 | Version | Prise en charge |
 | --- | --- |
-| `main` (dernière version) | ✅ Correctifs de sécurité |
-| V4 (`Lex-appeal-V4`) | ✅ Tant que `main` n'a pas de version publiée plus récente |
-| V3 et versions antérieures (`Lex-appeal-V3`, `Lex-appeal`) | ❌ Non prises en charge : mettez à jour vers `main` |
+| `main` et la dernière release (V7.2) | ✅ Correctifs de sécurité |
+| Releases antérieures | ❌ Non prises en charge : mettez à jour |
 
 Les correctifs sont publiés sur `main`. Il n'y a pas de rétroportage sur les anciennes versions.
 
