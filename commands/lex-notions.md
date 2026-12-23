@@ -1,6 +1,6 @@
 ---
 description: Lex Appeal · Sortir les termes, grands principes et grands concepts à réviser, avec définitions exactes
-argument-hint: <fichier du cours ou thème> [flashcards]
+argument-hint: <fichier du cours ou thème> [flashcards|anki]
 ---
 
 Utilise le skill **lex-appeal** en **Mode 6 : Notions clés** sur : $ARGUMENTS

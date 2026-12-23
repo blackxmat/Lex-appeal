@@ -13,7 +13,7 @@ Quand Claude explique un terme technique, il ajoute l'explication à côté et g
 
 > *English summary: a Claude skill for French law students. It adds official legal sources to lecture notes without changing a word of the professor's text (checked by a script), fact-checks claims against official French databases, builds revision sheets, quizzes and key-notion lists, and gives feedback on the student's essays based on their teachers' real comments and past corrected exams. Technical vocabulary is always kept as is.*
 
-Le mode d'emploi complet est dans [GUIDE.md](GUIDE.md).
+Version actuelle : **V7.2**. Le mode d'emploi complet est dans [GUIDE.md](GUIDE.md), les changements récents dans [docs/RAPPORT-V7.md](docs/RAPPORT-V7.md).
 
 ## Installation
 
@@ -138,6 +138,8 @@ lex-appeal/
 ├── README.md
 ├── GUIDE.md                     guide d'utilisation (à partager)
 ├── commands/                    commandes /lex-… pour Claude Code
+├── docs/                        rapports de version
+├── tests/                       tests des scripts
 ├── LICENSE                      (MIT)
 ├── .github/ISSUE_TEMPLATE/      formulaire « Suggestion »
 └── lex-appeal/                  ← le skill (dossier à installer)

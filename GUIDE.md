@@ -2,6 +2,8 @@
 
 *Lex* (la loi, en latin) et *appeal* (le charme, mais aussi l'appel). Un assistant Claude pour réviser le droit à partir de **vos propres cours**.
 
+Guide de la version **V7.2**.
+
 ## Ce que fait Lex Appeal
 
 Vous donnez vos notes, votre fiche ou votre copie. Lex Appeal ajoute des sources officielles sans rien changer à votre texte et vérifie ce qui est juste et à jour. Il fait aussi des fiches et des quiz, et corrige vos copies avec des conseils.
