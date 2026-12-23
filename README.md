@@ -70,15 +70,15 @@ python3 lex-appeal/scripts/verifier_ajouts.py cours_original.md cours_enrichi.md
 
 Si le script répond `OK`, le texte du professeur est intact. Sinon, il affiche les lignes modifiées.
 
-## Vérification : seul par défaut, en parallèle pour les très longs documents
+## Vérification : un seul agent cherche, le skill vérifie deux fois
 
-Par défaut, Claude travaille seul, pour tous les modes. En décembre 2026, 12 tests ont comparé le travail en solo au travail réparti entre 2 ou 4 sous-agents (fiche sur un cours de 3 chapitres, quiz, vérification de 12 phrases, correction de dissertation). En solo, Claude a obtenu la meilleure note (22,75/23 contre 20,9 et 20,5), en allant 3 à 6 fois plus vite et en utilisant 4 à 9 fois moins de tokens.
+1. **Recherche.** Claude relève toutes les affirmations et prépare la liste complète des recherches avant la première : une requête par code avec tous ses articles (10 au plus), une pour tous les pourvois. Un seul agent les lance, l'une après l'autre.
+2. **Vérification.** Claude compare chaque affirmation avec le texte officiel obtenu.
+3. **Double vérification.** Chaque ⚠️ et ❌ est repris à partir de la phrase seule, et tout lien qui ne vient pas d'une vraie recherche est retiré.
 
-Pour un très long document (20 affirmations ou plus), quand Claude peut lancer des sous-agents (dans Claude Code, notamment), le skill partage le travail. Claude relève chaque affirmation telle qu'elle est écrite et la classe selon le type de source : codes et lois, jurisprudence judiciaire, jurisprudence administrative et constitutionnelle, fiscal et finances publiques. Chaque groupe (quatre au plus) part chez un vérificateur, et les vérificateurs travaillent en même temps, avec les règles du skill : sources officielles seulement, aucun lien inventé, termes techniques intacts. Pour respecter la limite d'utilisation d'OpenLegi, Claude y fait lui-même les recherches avant, une par référence, puis donne les textes obtenus aux vérificateurs.
+Pour moins de 20 affirmations, ou là où les sous-agents n'existent pas (claude.ai), Claude fait la recherche lui-même. Au-delà, dans Claude Code, il la confie à un seul sous-agent sur Sonnet 5.6. Il ne lance pas plusieurs agents en parallèle de lui-même. Le détail est dans `lex-appeal/references/verificateurs.md`.
 
-Un second vérificateur reprend ensuite chaque ⚠️ et ❌ sans voir le premier verdict. S'ils ne sont pas d'accord, Claude relit lui-même les deux sources officielles et tranche. Le point ne passe en ❓, avec le conseil d'en parler au professeur, que si aucune des deux sources n'a pu être ouverte. Avant de rendre le tableau, Claude retire tout lien qui ne vient pas d'une vraie recherche.
-
-Vous recevez le même tableau que d'habitude, avec une ligne qui indique combien de vérificateurs ont travaillé. Pour un texte plus court, ou là où les sous-agents n'existent pas (claude.ai), Claude vérifie les affirmations une par une. Les sous-agents et les tests du skill tournent sur Sonnet 5.6, quand le modèle peut être choisi. Le détail est dans `lex-appeal/references/verificateurs.md`.
+**Sans clé personnelle**, tout fonctionne aussi : quand la limite d'accès partagé est atteinte, Claude complète par les sites officiels, attend si l'attente est courte, et sinon rend le tableau avec les points « à reprendre » : écrivez « reprends » un peu plus tard.
 
 ## Votre méthode de fac
 
@@ -95,7 +95,7 @@ Le skill en tire un fichier `mes-attentes-prof.md`. On y trouve ce que vos profs
 
 ## Les notions clés (`/lex-notions`)
 
-Pour réviser le vocabulaire et les bases, le skill relève les termes techniques, les grands principes et les grands concepts du cours. Pour chacun, il donne le terme d'origine (jamais un synonyme), la définition du cours mot pour mot, la définition officielle avec sa source et sa date, le fondement (article ou arrêt), les précisions utiles et ce qu'il ne faut pas confondre. Quand le cours et la source officielle ne disent pas la même chose, il montre les deux. Il peut aussi en faire des flashcards (importables dans Anki) ou un quiz.
+Pour réviser le vocabulaire et les bases, le skill relève les termes techniques, les grands principes et les grands concepts du cours. Pour chacun, il donne le terme d'origine (jamais un synonyme), la définition du cours mot pour mot, la définition officielle avec sa source et sa date, le fondement (article ou arrêt), les précisions utiles et ce qu'il ne faut pas confondre. Quand le cours et la source officielle ne disent pas la même chose, il montre les deux. Il peut aussi en faire des flashcards, exportées dans un fichier à importer dans Anki (une carte par notion, le terme au recto, la définition et la source au verso), ou un quiz.
 
 ## Envoyer une suggestion (`/lex-suggestion`)
 
@@ -148,7 +148,7 @@ lex-appeal/
     │   ├── verification.md          Mode 2 : méthode et barème ✅ ⚠️ ❌ ❓
     │   ├── controle-references.md   contrôle anti-hallucination des articles, lois et arrêts
     │   ├── openlegi.md              créer son compte et brancher le connecteur
-    │   ├── verificateurs.md         vérification par sous-agents (20+ affirmations, Claude Code)
+    │   ├── verificateurs.md         recherche par un seul agent, double vérification
     │   ├── attentes-prof.md         vraies appréciations des profs et bonnes pratiques des annales
     │   ├── notions.md               notions clés : termes, principes, concepts
     │   ├── fiches-et-quiz.md        modèles de fiche et formats de quiz
@@ -156,7 +156,8 @@ lex-appeal/
     │   └── retour-copie.md          Mode 5b : copie déjà notée, remarques du prof décodées
     ├── scripts/
     │   ├── reperer_references.py    liste les références à vérifier et les dates impossibles
-    │   └── verifier_ajouts.py       contrôle que le texte original est intact
+    │   ├── verifier_ajouts.py       contrôle que le texte original est intact
+    │   └── exporter_anki.py         export des notions en cartes Anki
     └── evals/                   cas de test (format `claude plugin eval`)
 ```
 

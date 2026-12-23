@@ -24,7 +24,7 @@ Prioritise: what the professor defined, then what appears in headings, then what
 | **À ne pas confondre avec** | Neighbouring terms and the difference (résolution ≠ résiliation) | |
 | **Ancien / nouveau** | Former name or number if a reform changed it (cause → contenu, art. 1134 → 1103) | |
 
-When the course definition and the official one differ, show both and explain the difference; never pick one silently. Verify the official definitions as in Mode 2 (with subagents only if there are 20 or more, `verificateurs.md`).
+When the course definition and the official one differ, show both and explain the difference; never pick one silently. Verify the official definitions as in Mode 2 (`verificateurs.md`: one agent searches all the definitions at once).
 
 ## 3. Output
 
@@ -48,5 +48,13 @@ Sources : cours de [prof/matière] · vérifié le JJ/MM/AAAA
 ```
 
 Order: principes, concepts, then termes (alphabetical or in course order, as the student prefers). Then offer:
-- **flashcards** (recto: terme ; verso: définition du cours + source), as a table or in a format they can import (CSV recto;verso for Anki);
+- **flashcards** (recto: terme ; verso: définition du cours + source), as a table or as an Anki file (§4);
 - a **quiz** on the notions (Mode 4).
+
+## 4. Anki export
+
+When the student asks for Anki cards (or « exporte en flashcards »): one card per notion of your list, recto the term as the course writes it, verso the course's definition word for word (the official one, labelled, if the course gives none; « ❓ non vérifié » stays visible), then the source.
+
+With code execution, write the notions to a JSON file (`[{"terme": "…", "definition": "…", "source": "…"}]`) and run `python3 scripts/exporter_anki.py notions.json cartes-anki-CHAPITRE.txt`. Without it, write the file yourself: first two lines `#separator:tab` and `#html:true`, then one line per card, `terme<TAB>définition<br><i>source</i>`, no tab or line break inside a field, `&`, `<`, `>` escaped.
+
+Give the path and the number of cards, and one line: « Dans Anki : Fichier → Importer, puis choisir ce fichier. » The cards contain the course: the file stays with the student, never published (SKILL.md, Rule 4).

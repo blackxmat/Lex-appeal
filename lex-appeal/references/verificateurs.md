@@ -1,109 +1,74 @@
-# Vérification par sous-agents (vérificateurs en parallèle)
+# Recherche par un seul agent, puis vérification et double vérification
 
-Use this when Mode 2 runs (alone, inside Mode 1 step 3, or inside Mode 5 for the *fond*) **and** both conditions hold:
+Use this for every run of Mode 2 (alone, inside Mode 1 step 3, or inside Mode 5 for the *fond*). Three passes, always in this order:
 
-- you have a tool that starts subagents (Agent / Task tool), and
-- the document has **20 or more** checkable claims.
-
-Below that, working alone was faster, cheaper and at least as accurate in tests (December 2026).
-
-Otherwise, check the claims yourself one by one, as described in `verification.md`. The result must look the same to the student either way: one table, one verdict per claim.
-
-## Roles
-
-| Role | Who | Job |
+| Pass | Who | Job |
 |---|---|---|
-| **Chef d'orchestre** | You (the main session) | Extract the claims, make all the OpenLegi requests, split the claims into lots, launch the vérificateurs, launch the contre-vérificateur, check the links, write the report |
-| **Vérificateur** | 1 subagent per lot, max 4, in parallel | Check its claims against official sources and return one row per claim |
-| **Contre-vérificateur** | 1 subagent, after the vérificateurs | Re-check only the ⚠️ and ❌ claims, without seeing the first verdict |
+| **1. Recherche** | **One** agent | Takes all the claims as input, makes the grouped requests, returns every official text with a proposed verdict |
+| **2. Vérification** | You (the main session) | Check each claim against the text returned |
+| **3. Double vérification** | You | Re-check every ⚠️ and ❌, and every link |
 
-## Step 1: Extract and number the claims
+**Who is the one agent?** With fewer than 20 claims, or without a subagent tool: you. With 20 or more claims and a subagent tool (Agent / Task): **one single subagent**, the chercheur. Never two subagents (in a row or at once), never an agent team or teammate, never one per source type, chapter or claim, and no other agent to open a page.
 
-Follow `verification.md` §1. Read the document in parts if it is long (SKILL.md, "Saving tokens"). Give each claim a number (C1, C2…) and quote it **exactly** as written, with the heading or paragraph it comes from (the context changes the meaning: "art. 6" in a chapter on the Constitution is not "art. 6" in a chapter on the Code civil).
+## 1. Extract and number the claims
 
-## Step 2: Make the lots
+Follow `verification.md` §1. Read a long document in parts (SKILL.md, "Saving tokens"). Give each claim a number (C1, C2…) and quote it **exactly** as written, with its heading (the context changes the meaning: « art. 6 » in a chapter on the Constitution is not « art. 6 » of the Code civil).
 
-Group claims by the kind of source that will answer them, so each vérificateur searches one family of sites:
+## 2. Build the request list before any request
 
-1. **Codes et lois** (Code civil, Code de commerce, Constitution, lois, ordonnances)
-2. **Jurisprudence judiciaire** (Cour de cassation, cours d'appel)
-3. **Jurisprudence administrative et constitutionnelle** (Conseil d'État, Conseil constitutionnel, CJUE, CEDH)
-4. **Droit fiscal et finances publiques** (BOFiP, impôts.gouv, budget.gouv, Cour des comptes ; droit bancaire et financier : AMF, ACPR)
+With code execution: `python3 scripts/reperer_references.py --requetes fichier.md` prints the OpenLegi calls to make, already grouped. Without it, group them by hand (`controle-references.md` §2): one call per code with all its article numbers (10 at most), one for all the pourvois (10 at most), one for each other reference. Add to the list any claim the script cannot see (a rate, a figure, an institution): those go to official web pages, not OpenLegi.
 
-Rules:
-- At most **4 lots**, and at most about **10 claims per lot**. If a lot is bigger, split it; if there are more than 40 claims, run the lots in several waves.
-- Merge small lots (fewer than 3 claims) with the closest one.
-- If OpenLegi is connected, **you** make all its requests before launching anyone, one grouped request per code with everything all the lots need, then one for the decisions of the Cour de cassation and cours d'appel (10 numbers at most per request, split larger sets), then the rest, one request at a time (SKILL.md, "Plan before you query"). The shared access allows 30 requests per 5 minutes for everyone together, so subagents never call OpenLegi. Put each result (extract, status, date, link) in the prompt of the lot that needs it.
+Also add, **inside the call of the same code**, the article numbers a claim needs without citing them, or cites wrongly (majority → 414 next to a cited 388; TVA → 278 CGI). Memory only picks the number to look up; the text returned decides.
 
-## Step 3: Launch the vérificateurs (in parallel)
+The whole list is made **once**, from the whole document, before the first request.
 
-Start all lots in the same turn. Each subagent starts with no memory of the conversation, so its prompt must contain everything. Use this template:
+## 3. Launch the chercheur (20+ claims)
+
+Start it with the Agent tool: `model: "sonnet"` (if the tool offers no model choice, use the default and say so in one line), **no `name`, no `team_name`**, and not in the background if the tool offers the choice. A named or team agent opens in a separate pane and its result may never come back.
+
+Then **wait for its result**. While waiting: no search, no OpenLegi call, no second agent, no `sleep` loop, no message to the student beyond one line saying the research is running. Its final report is the tool result or one hand-back message. If it fails to start or returns nothing, do pass 1 yourself; don't relaunch.
+
+**One launch, one report, nothing after.** Never send the chercheur a second message (SendMessage or a follow-up): its answer would arrive later, out of order, and the report would stall. Once its report is back, settle what is missing or weak yourself (one official page each) or mark it ❓. No scheduled wake-up either.
+
+Its prompt must contain everything (it has no memory of the conversation):
 
 ```text
-Tu es un vérificateur de faits juridiques pour un étudiant en licence de droit (France).
+Tu es le chercheur unique d'une vérification juridique pour un étudiant en licence de droit (France). Personne d'autre ne cherche : traite TOUT en un seul passage et rends tout d'un coup.
 
-Affirmations à vérifier (citées telles quelles, ne les reformule pas) :
-C3 — [section : …] « … »
-C7 — [section : …] « … »
+Affirmations (citées telles quelles, ne les reformule pas) :
+C1 — [section : …] « … »
+C2 — [section : …] « … »
 …
 
-Textes officiels déjà obtenus par OpenLegi (extrait, état, date, lien) :
-C3 — …
+Appels OpenLegi à passer, un par un, dans cet ordre, sans en ajouter ni les découper (jamais en parallèle) :
+[liste de l'étape 2]
 
-Méthode :
-- Si le texte officiel est fourni ci-dessus, compare avec lui : il compte comme source ouverte. Sinon, trouve la source OFFICIELLE et ouvre-la. Compare le texte, pas ta mémoire.
-- N'appelle jamais OpenLegi. Ordre des routes : (1) textes fournis ci-dessus ; (2) recherche web limitée aux sites officiels [liste du lot, tirée de sources-officielles.md] ; (3) sinon verdict ❓, avec la référence à chercher en commentaire.
-- Compare le numéro, la date, l'objet et l'état ; un numéro peut avoir été réattribué (Code civil, 2016 : 1382 → 1240).
-- Légifrance refuse souvent les chargements automatiques (403) : ne réessaie pas, passe à la route suivante.
-- Vérifie le statut du texte : en vigueur, modifié, abrogé, transféré (renuméroté).
-- Pour un calcul, refais-le et montre le détail.
+Règles :
+- Charge l'outil OpenLegi, puis passe la liste. Coche chaque numéro demandé dans les réponses. Pour les numéros absents seulement, une dernière requête groupée (autres écritures ou autre code).
+- Ensuite seulement, pour ce qu'OpenLegi n'a pas donné : recherche web sur les sites officiels [liste tirée de sources-officielles.md], page ouverte avant d'être citée. Légifrance en page web répond 403 : ne réessaie pas.
+- Si OpenLegi annonce une limite : arrête ces appels, fais le reste par le web, puis, si l'attente annoncée est de 15 minutes au plus, attends et reprends la liste là où tu en étais. Sinon rends « appels restants : … ». Ne propose jamais de clé.
+- Numéro, date, objet et état (en vigueur, modifié, abrogé, transféré) doivent tous correspondre. Un numéro a pu être réattribué (Code civil, 2016 : 1382 → 1240).
+- Jamais ✅ de mémoire. N'invente aucun lien, identifiant, date ou numéro. Termes techniques intacts. Jamais Dalloz.
 
-Interdits :
-- Ne jamais inventer un lien, un identifiant (LEGIARTI, JURITEXT), une date ou un numéro de décision. N'indique un lien que s'il vient d'un résultat d'outil que tu as obtenu.
-- Ne jamais remplacer un terme technique par un synonyme. Si le texte officiel emploie un autre terme, cite les deux.
-- Jamais ✅ de mémoire : sans source ouverte, le verdict est ❓.
-- Un blog, Wikipédia ou un forum peut aider à trouver la référence, jamais la prouver. N'accède jamais à Dalloz.
+Verdicts proposés : ✅ Confirmé · ⚠️ À nuancer (règle juste aujourd'hui, référence fausse ou renumérotée, ou incomplet) · ❌ Inexact (règle fausse aujourd'hui) · ❓ Non vérifiable (aucune source officielle ouverte).
 
-Verdicts : ✅ Confirmé (source officielle identique, en vigueur) · ⚠️ À nuancer (règle juste aujourd'hui, mais article faux ou renuméroté, modifié en partie, incomplet) ; une différence de rédaction qui ne change pas la règle reste ✅, avec la formule exacte en commentaire · ❌ Inexact (règle fausse aujourd'hui, abrogée sans équivalent, ou vraie seulement avant une réforme) · ❓ Non vérifiable (pas de source officielle ouverte). Une affirmation sur l'état du droit à une date passée est ✅ si elle était vraie alors.
-
-Réponds UNIQUEMENT avec ce tableau, une ligne par affirmation, dans l'ordre :
-| # | Verdict | Extrait du texte officiel (≤ 40 mots) | Lien | Version / date de consultation | Route utilisée | Commentaire (≤ 30 mots) |
-Puis une ligne : « Routes bloquées : … ».
+Réponds avec une ligne par affirmation, dans l'ordre, sans en sauter :
+| # | Verdict proposé | Extrait officiel (≤ 40 mots) | Lien | Version / date de consultation | Route | Commentaire (≤ 30 mots) |
+Puis : « Appels passés : N · appels restants : … · routes bloquées : … ».
 ```
 
-Fill in the site list for the lot (from SKILL.md "Official sources, in short", or the matching section of `sources-officielles.md`). Keep each prompt to **its own lot**: only its claims, their context line, its site list and the template. Don't paste the course, the other lots, or the skill files.
+Keep in the prompt only the claims, their context line, the call list and these rules: never the course itself or the skill files.
 
-**Model**: start every subagent, the contre-vérificateur included, on Sonnet 5.6 (`model: "sonnet"`). If the tool offers no model choice, use the default and say so in one line.
+## 4. Vérification
 
-## Step 3 bis: One last grouped request
+For each claim, compare the **claim** with the official **extract** yourself; the chercheur's verdict is a proposal, not the answer. Copy the claim from your list of pass 1, not from the report. A missing row, or an extract that doesn't settle the claim: ❓, or open that one official page yourself (no new OpenLegi call for a reference already answered).
 
-When all the vérificateurs have answered, collect every reference they could not find (❓ with a reference to look up). If OpenLegi still answers, send them the same way: grouped, 10 numbers at most per request. Settle those claims yourself from the texts. If your verdict is ⚠️ or ❌, the claim goes to the contre-vérificateur in Step 4 like the others, with the text. Never one request per subagent.
+## 5. Double vérification
 
-## Step 4: Contre-vérification of ⚠️ and ❌
+- **Every ⚠️ and ❌**: start again from the claim alone, search by **subject** in the texts already obtained, decide, then compare with the first verdict (`controle-references.md` §6). The professor's notes are what the student is graded on: a false alarm is costly.
+- **Every link**: keep it only if it appears in a tool result of this run, or is a Légifrance search link (`https://www.legifrance.gouv.fr/search/all?query=…`). Otherwise ❓ and a search link. Same for a LEGIARTI / JURITEXT identifier that looks made up.
+- Every claim of the list has exactly one row.
 
-The professor's notes are what the student is graded on, so a false alarm is costly. Collect every claim marked ⚠️ or ❌, by a vérificateur or by you in Step 3 bis, and send them to **one** contre-vérificateur, with the same template, but:
+## 6. Report
 
-- give only the claims (quoted) and their context, **not** the first verdict, comment or link;
-- give it the official texts you already obtained for these claims, without your reading of them.
-
-Then compare:
-
-| 1st verdict | Contre-vérif | Final verdict |
-|---|---|---|
-| ⚠️ or ❌ | same | Keep it |
-| ⚠️ | ❌, or ❌ → ⚠️ | ⚠️, and mention both readings in the comment |
-| ⚠️ or ❌ | ✅ | Open both sources yourself and decide. Keep the 1st verdict if its official source, read now, shows the problem (renumbered, modified, repealed, or wording that changes the rule); take ✅ if it doesn't. ❓ « avis divergents » only if neither source can be opened, then recommend asking the professor |
-| any | ❓ | Keep the 1st verdict, note that the re-check found no source |
-
-Skip this step if there are no ⚠️ or ❌, or if no official source can be reached (say so in the report).
-
-## Step 5: Check and merge
-
-Before writing the report:
-
-1. **Links**: keep a link only if it appears in the subagent's tool results or is a Légifrance search link (`https://www.legifrance.gouv.fr/search/all?query=…`). If a row has a link you can't trace, or a LEGIARTI / JURITEXT identifier that looks made up, downgrade the verdict to ❓ and replace the link with a Légifrance search link.
-2. **Quotes**: check that column "Affirmation" is still the exact original quote (copy it from your Step 1 list, not from the subagent's answer).
-3. **Missing rows**: if a subagent skipped a claim or failed, check it yourself or mark it ❓ « non traité ».
-4. Write the report in the format of `verification.md` §4. Add one line at the end: « Vérification faite par N vérificateurs en parallèle, contre-vérification de M points ; routes utilisées : … ; routes bloquées : … ».
-
-Don't tell the student about lots, subagents, « première vérification » or « contre-vérification » beyond that line: they want the table. Never mark ❓ a claim that an official source you opened confirms.
+Format of `verification.md` §4. End with one line: « Recherche faite par un seul agent en N appels OpenLegi, puis double vérification de M points ; routes utilisées : … ; bloquées : … ». If calls remain because of the limit, list those claims as ❓ « à reprendre » and add: « Écrivez "reprends" dans quelques minutes : je ne referai que les recherches manquantes. » Keep the remaining calls so you can run exactly those later.

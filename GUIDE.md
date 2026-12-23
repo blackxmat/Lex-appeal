@@ -44,7 +44,7 @@ Vos notes, identiques, avec des blocs ajoutés après les paragraphes concernés
 Un tableau : votre phrase citée telle quelle → **✅ Confirmé · ⚠️ À nuancer · ❌ Inexact · ❓ Non vérifiable** → source officielle → commentaire.
 Pour les articles, les lois et les arrêts, un numéro qui existe ne suffit pas : Claude compare le numéro, la date, l'objet et l'état, essaie les autres écritures (R. 442-1, R*442-1) et repère les numéros du Code civil réattribués en 2016. Une référence introuvable est marquée ❓, pas « inventée ». Il relit aussi ses ⚠️ et ❌ avant de répondre.
 
-Claude vérifie seul, phrase par phrase : les tests ont montré que c'est plus rapide et plus fiable. Pour un très long document (20 phrases ou plus) dans Claude Code, il peut répartir le travail entre plusieurs vérificateurs puis faire revérifier chaque ⚠️ et ❌. En cas de désaccord, il relit lui-même les sources officielles avant de trancher.
+Claude fait d'abord toutes les recherches en une fois (requêtes groupées, un seul agent), compare chaque phrase avec les textes officiels, puis reprend chaque ⚠️ et ❌ avant de répondre.
 
 ### Fiche de révision
 Le plan du prof, ses définitions mot pour mot, les articles et arrêts clés, les distinctions à ne pas confondre, les pièges classiques et un glossaire.
@@ -72,7 +72,7 @@ Si le prof vous a rendu la copie : donnez la copie, les remarques (annotations, 
 - tient un fichier `mes-notes.md` pour suivre vos progrès et caler ses estimations sur la façon de noter de chaque prof.
 
 ### Notions clés
-Pour les termes techniques, les grands principes et les grands concepts, vous obtenez le terme original, la définition du cours mot pour mot, la définition officielle avec sa source, le fondement, et ce qu'il ne faut pas confondre. En option : flashcards et quiz.
+Pour les termes techniques, les grands principes et les grands concepts, vous obtenez le terme original, la définition du cours mot pour mot, la définition officielle avec sa source, le fondement, et ce qu'il ne faut pas confondre. En option : un quiz, ou des cartes à importer dans Anki (terme au recto, définition et source au verso).
 
 > Lex Appeal n'accède ni à Dalloz ni aux autres contenus payants : il n'utilise que les pages publiques qu'il peut ouvrir.
 
@@ -93,7 +93,7 @@ Chacun crée son propre compte, une seule fois.
 
 Sans clé, vous partagez la limite d'utilisation avec les autres comptes gratuits. Avec votre clé PISTE, gratuite, vos recherches ne sont plus décomptées (hors protection anti-abus).
 
-La clé n'est pas obligatoire. Si la limite est atteinte, le skill cherche sur d'autres sites officiels (Sénat, Assemblée nationale, Conseil constitutionnel…) et vous indique ce qui reste à confirmer sur Légifrance.
+La clé n'est pas obligatoire. Le skill groupe ses recherches pour en faire le moins possible. Si la limite est atteinte, il cherche sur d'autres sites officiels, attend quand l'attente est courte, et sinon vous indique les points « à reprendre » : écrivez « reprends » un peu plus tard.
 
 1. Créez un compte sur [piste.gouv.fr](https://piste.gouv.fr), puis une application abonnée à l'**API Légifrance**. L'approbation peut prendre quelques jours.
 2. Dans l'application, en environnement **Production** (pas Sandbox), copiez le **Client ID** et le **Consumer Secret** (pas les « API Keys »).

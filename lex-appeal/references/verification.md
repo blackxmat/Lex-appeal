@@ -1,6 +1,6 @@
 # Mode 2 : Vérifier (fact-check)
 
-**20 or more checkable claims and a subagent tool (Agent / Task)?** Read `verificateurs.md` and follow it (lots by source type, parallel vérificateurs, blind contre-vérification of ⚠️ and ❌). This applies wherever Mode 2 runs: alone, in Mode 1 step 3, and for the *fond* in Mode 5. Otherwise check the claims yourself, as below. The student sees the same report either way.
+Read `verificateurs.md` and follow it: **one** agent searches everything in grouped requests (you, or a single subagent with 20+ claims), then you verify and double-check. This applies wherever Mode 2 runs: alone, in Mode 1 step 3, and for the *fond* in Mode 5. The student sees the same report either way.
 
 Quote each claim exactly as written: the report points at problems, it doesn't rewrite the notes. If the student also wants corrected notes, do Mode 1 with ⚠️ blocks.
 
@@ -24,7 +24,7 @@ Skip opinions, plans and transitions. Quote each claim **exactly** as written.
 
 For each one, find the official source (SKILL.md "Official sources, in short"; `sources-officielles.md` only if you need more) and open it. Compare the text, not your memory. For calculations, redo them and show your working.
 
-With fewer than 20 claims and no subagent, take each ⚠️ and ❌ a second time before writing the report (`controle-references.md` §6).
+Then take each ⚠️ and ❌ a second time before writing the report (`controle-references.md` §6).
 
 ## 3. Verdict scale
 

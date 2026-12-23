@@ -3,6 +3,7 @@
 
 Usage :
     python3 reperer_references.py fichier.md      (ou - pour lire l'entrée standard)
+    python3 reperer_references.py --requetes fichier.md   (les appels OpenLegi groupés)
 
 Sortie : une ligne par référence, « ligne | type | référence | remarques ».
 Le script ne vérifie rien sur Légifrance : il prépare la liste à vérifier.
@@ -89,7 +90,7 @@ ARTICLE_RE = re.compile(
 # Articles codifiés cités sans le mot « article » : « L. 1232-1 ».
 BARE_RE = re.compile(r"(?<![\w.])(?P<nums>[LRD]\.?\s?\*{0,2}\s?\d{2,}(?:-\d+)+)")
 # Entre le numéro et le nom du code : « , al. 2, du », « et s. de la »…
-LINK = (r"(?:\s*,?\s*(?:al\.|alinéa)\s*\d+)?(?:\s+et\s+(?:s\.|suivants))?"
+LINK = (r"(?:\s*,?\s*(?:al\.|alinéa)\s*\d+(?:er)?)?(?:\s+et\s+(?:s\.|suivants))?"
         r"(?:\s*,)?\s*(?:(?:du|de\s+la|de\s+l['’]|dudit|de\s+ce)\s*)?")
 
 LAW_RE = re.compile(
@@ -320,7 +321,70 @@ def find_references(text, today=None):
             for pos, kind, label, notes in found]
 
 
+BATCH = 10  # résultats par page sur l'accès partagé d'OpenLegi
+
+
+def expand_numbers(value):
+    """« 1224 à 1230 » -> 1224 … 1230 ; « 1103, 1104 et 1193 » -> les trois."""
+    value = re.sub(r"(\d+) à (\d+)",
+                   lambda m: " ".join(str(n) for n in range(int(m[1]), int(m[2]) + 1)), value)
+    return re.findall(r"\d+(?:-\d+)*", value)
+
+
+def batches(values):
+    values = list(dict.fromkeys(values))
+    return [values[i:i + BATCH] for i in range(0, len(values), BATCH)]
+
+
+def plan_requests(references):
+    """Appels OpenLegi à passer, un par un, pour tout le document."""
+    codes, pourvois, others, outside = {}, [], [], []
+    code_names = {name for _, name in CODES}
+    for line, kind, label, _ in references:
+        if kind == "article":
+            num, _, container = label[len("art. "):].partition(", ")
+            if container in code_names:
+                numbers = codes.setdefault(container, [])
+                numbers.append(num)
+                numbers.extend(v for v in variants(num) if " " not in v)
+                if container == "Code civil" and num in OLD_CIVIL:
+                    numbers.extend(expand_numbers(OLD_CIVIL[num]))
+            else:
+                outside.append(f"L{line} {label}")
+        elif kind == "arrêt judiciaire" and re.search(POURVOI, label):
+            pourvois.extend(re.findall(POURVOI, label))
+        elif kind == "décision constitutionnelle":
+            num = re.search(r"n° (\S+)", label).group(1)
+            others.append(f'rechercher_decisions_constitutionnelles(search="{num}", '
+                          'champ="NUM_DEC", panorama=True)')
+        elif kind == "arrêt administratif" and re.search(r"(?<![\d/.-])\d{5,7}(?![\d/-])", label):
+            num = re.search(r"(?<![\d/.-])\d{5,7}(?![\d/-])", label).group(0)
+            others.append(f'rechercher_jurisprudence_administrative(search="{num}", panorama=True)')
+        elif kind == "texte" and re.search(r"\d{2,4}-\d+", label):
+            num = re.search(r"\d{2,4}-\d+", label).group(0)
+            others.append(f'recherche_journal_officiel(search="{num}", champ="NUM")')
+        else:
+            outside.append(f"L{line} {label}")
+
+    calls = []
+    for code, numbers in codes.items():
+        for batch in batches(numbers):
+            calls.append(f'rechercher_code(search="{" ".join(batch)}", code_name="{code}", '
+                         'champ="NUM_ARTICLE", type_recherche="UN_DES_MOTS", page_size=10)')
+    for batch in batches(pourvois):
+        calls.append(f'rechercher_jurisprudence_judiciaire(search="{" ".join(batch)}", '
+                     'champ="NUM_AFFAIRE", type_recherche="UN_DES_MOTS", panorama=True, '
+                     'page_size=10)')
+    calls.extend(dict.fromkeys(others))
+    if outside:
+        calls.append("hors OpenLegi ou à préciser (site officiel, date et objet) : "
+                     + " ; ".join(dict.fromkeys(outside)))
+    return calls
+
+
 def main(argv):
+    plan = "--requetes" in argv
+    argv = [a for a in argv if a != "--requetes"]
     if len(argv) != 2:
         print(__doc__)
         return 2
@@ -335,6 +399,11 @@ def main(argv):
         return 2
 
     references = find_references(text.replace("\r\n", "\n"))
+    if plan:
+        print("Appels OpenLegi à passer un par un, dans cet ordre (aucun autre) :")
+        for index, call in enumerate(plan_requests(references), 1):
+            print(f"{index}. {call}")
+        return 0
     for line, kind, label, notes in references:
         print(f"L{line} | {kind} | {label} | {' ; '.join(notes)}".rstrip(" |"))
     print(f"{len(references)} référence(s) repérée(s). "

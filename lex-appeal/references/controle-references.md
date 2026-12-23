@@ -4,7 +4,7 @@ Read this whenever a mode has to check, quote or add an article, a loi, a décre
 
 ## 1. List the references
 
-With code execution: `python3 scripts/reperer_references.py fichier.md` (extract PDF or Word to text first). One line per reference: line, type, reference, warnings (`‼` impossible date or number, `⚠` reassigned Code civil number, spellings to try). It reads patterns, not meaning: skim the text for what it missed (« l'arrêt Blanco », « la loi Badinter »). Without code execution, list them by hand.
+With code execution: `python3 scripts/reperer_references.py fichier.md` (extract PDF or Word to text first); add `--requetes` to get the grouped OpenLegi calls for the whole file (§2). One line per reference: line, type, reference, warnings (`‼` impossible date or number, `⚠` reassigned Code civil number, spellings to try). It reads patterns, not meaning: skim the text for what it missed (« l'arrêt Blanco », « la loi Badinter »). Without code execution, list them by hand.
 
 A `‼` is something to check, not a verdict: it may be a typo in the notes.
 
@@ -58,8 +58,6 @@ Use the scale of `verification.md` §3 (✅ ⚠️ ❌ ❓).
 
 **No result is not proof of invention.** The database is partial (old or unpublished decisions, cours d'appel) and searches are literal. ❌ needs an official text that says the rule or the date is wrong. If only the article number is wrong and the rule is right, the verdict is ⚠️, with the right article. Nothing found after the other spellings and one search by subject: ❓ « introuvable », with what was tried and a Légifrance search link. Say a reference looks invented only when an official source contradicts it.
 
-## 6. Second look (fewer than 20 claims, no subagent)
+## 6. Second look (every ⚠️ and ❌)
 
 A false alarm costs the student, who is graded on the professor's version. Before writing the report, take each ⚠️ and ❌ again from the claim alone: search by **subject** (not the same number query), read the official text, decide, then compare with the first verdict. Same result: keep it. Different: open both sources and keep what the text shows; ❓ « avis divergents » only if neither settles it. Reuse what is already open; don't re-check the ✅.
-
-With 20 or more claims and subagents, `verificateurs.md` does this instead.

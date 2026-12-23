@@ -5,7 +5,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "lex-appeal", "scripts"))
-from reperer_references import find_references  # noqa: E402
+from reperer_references import find_references, plan_requests  # noqa: E402
 
 TODAY = datetime.date(2026, 12, 22)
 
@@ -41,6 +41,10 @@ class ArticlesTest(unittest.TestCase):
         self.assertEqual(labels("art. 16 bis, alinéa 2, de la Constitution"),
                          ["art. 16 bis (Constitution)"])
 
+    def test_first_paragraph_keeps_the_code(self):
+        self.assertEqual(labels("l'article 1384 alinéa 1er du Code civil"),
+                         ["art. 1384, Code civil"])
+
     def test_wrapped_line_keeps_line_number(self):
         found = scan("Titre\n\nSelon l'article\n1240 du Code civil.")
         self.assertEqual(found[0][:3], (3, "article", "art. 1240, Code civil"))
@@ -69,6 +73,39 @@ class CasesTest(unittest.TestCase):
     def test_citation_stops_at_end_of_sentence(self):
         self.assertEqual(labels("CE plus loin, sans rien. Le pourvoi 20-10.001."),
                          ["pourvoi n° 20-10.001"])
+
+
+def plan(text):
+    return plan_requests(scan(text))
+
+
+class RequestPlanTest(unittest.TestCase):
+    def test_one_call_per_code_without_duplicates(self):
+        calls = plan("Art. 1103 C. civ., art. 1104 C. civ., puis l'art. 1103 du Code civil. "
+                     "Art. 278 CGI.")
+        self.assertEqual(len(calls), 2)
+        self.assertIn('search="1103 1104", code_name="Code civil"', calls[0])
+        self.assertIn('search="278", code_name="Code général des impôts"', calls[1])
+
+    def test_adds_new_numbers_of_reassigned_articles(self):
+        calls = plan("art. 1382 C. civ. et art. 1184 C. civ.")
+        self.assertIn('search="1382 1240 1184 1224 1225 1226 1227 1228 1229 1230"', calls[0])
+
+    def test_splits_above_ten_numbers(self):
+        calls = plan("articles " + ", ".join(str(n) for n in range(2001, 2013)) + " du Code civil")
+        self.assertEqual(len(calls), 2)
+        self.assertIn('search="2011 2012"', calls[1])
+
+    def test_all_pourvois_in_one_call(self):
+        calls = plan("Cass. com., 3 nov. 1992, n° 90-18.547 ; Cass. civ. 1re, 13 oct. 1998, "
+                     "n° 96-21.485.")
+        self.assertEqual(len(calls), 1)
+        self.assertIn('search="90-18.547 96-21.485", champ="NUM_AFFAIRE"', calls[0])
+
+    def test_constitution_is_not_sent_to_openlegi(self):
+        calls = plan("L'article 34 de la Constitution.")
+        self.assertEqual(len(calls), 1)
+        self.assertTrue(calls[0].startswith("hors OpenLegi"))
 
 
 if __name__ == "__main__":
