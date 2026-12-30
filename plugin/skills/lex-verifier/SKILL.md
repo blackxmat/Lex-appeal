@@ -1,6 +1,6 @@
 ---
-name: verifier
-description: "Lex Appeal · Vérifier si des affirmations ou une fiche sont justes et à jour. Uniquement quand l'étudiant choisit ou tape /lex:verifier."
+name: lex-verifier
+description: "Lex Appeal · Vérifier si des affirmations ou une fiche sont justes et à jour. Uniquement quand l'étudiant choisit ou tape /lex:lex-verifier."
 ---
 
 Utilise le skill **lex-appeal** en **Mode 2 : Vérifier** sur : $ARGUMENTS

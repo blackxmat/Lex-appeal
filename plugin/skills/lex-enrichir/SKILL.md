@@ -1,6 +1,6 @@
 ---
-name: enrichir
-description: "Lex Appeal · Enrichir les notes du prof (ajouts sourcés, texte original intact). Uniquement quand l'étudiant choisit ou tape /lex:enrichir."
+name: lex-enrichir
+description: "Lex Appeal · Enrichir les notes du prof (ajouts sourcés, texte original intact). Uniquement quand l'étudiant choisit ou tape /lex:lex-enrichir."
 ---
 
 Utilise le skill **lex-appeal** en **Mode 1 : Enrichir** sur : $ARGUMENTS

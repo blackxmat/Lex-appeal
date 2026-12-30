@@ -1,6 +1,6 @@
 ---
-name: quiz
-description: "Lex Appeal · Quiz (QCM, vrai/faux, cas pratique) avec corrigé sourcé. Uniquement quand l'étudiant choisit ou tape /lex:quiz."
+name: lex-quiz
+description: "Lex Appeal · Quiz (QCM, vrai/faux, cas pratique) avec corrigé sourcé. Uniquement quand l'étudiant choisit ou tape /lex:lex-quiz."
 ---
 
 Utilise le skill **lex-appeal** en **Mode 4 : Quiz** sur : $ARGUMENTS

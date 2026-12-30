@@ -1,7 +1,7 @@
 {
   "name": "lex",
   "displayName": "Lex Appeal",
-  "version": "7.3.0",
+  "version": "7.3.1",
   "description": "Assistant d'étude pour les étudiants en droit : le skill Lex Appeal et ses commandes /lex:…",
   "author": { "name": "blackxmat" },
   "license": "MIT"

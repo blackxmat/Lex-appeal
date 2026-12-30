@@ -1,6 +1,6 @@
 ---
-name: corriger
-description: "Lex Appeal · Corriger ma copie (dissertation, commentaire, cas pratique) avec conseils. Uniquement quand l'étudiant choisit ou tape /lex:corriger."
+name: lex-corriger
+description: "Lex Appeal · Corriger ma copie (dissertation, commentaire, cas pratique) avec conseils. Uniquement quand l'étudiant choisit ou tape /lex:lex-corriger."
 ---
 
 Utilise le skill **lex-appeal** en **Mode 5a : Corriger ma copie** sur : $ARGUMENTS

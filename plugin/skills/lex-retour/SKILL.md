@@ -1,6 +1,6 @@
 ---
-name: retour
-description: "Lex Appeal · Comprendre une copie corrigée (remarques du prof et note). Uniquement quand l'étudiant choisit ou tape /lex:retour."
+name: lex-retour
+description: "Lex Appeal · Comprendre une copie corrigée (remarques du prof et note). Uniquement quand l'étudiant choisit ou tape /lex:lex-retour."
 ---
 
 Utilise le skill **lex-appeal**, Mode 5b : « copie déjà corrigée par le professeur », sur : $ARGUMENTS
