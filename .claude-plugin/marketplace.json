@@ -1,0 +1,12 @@
+{
+  "name": "lex-appeal",
+  "description": "Lex Appeal : assistant d'étude pour les étudiants en droit",
+  "owner": { "name": "blackxmat" },
+  "plugins": [
+    {
+      "name": "lex",
+      "source": "./plugin",
+      "description": "Le skill Lex Appeal et ses 9 commandes /lex:…"
+    }
+  ]
+}
