@@ -1,6 +1,6 @@
 ---
-name: suggestion
-description: "Lex Appeal · Envoyer une suggestion ou signaler un problème à l'auteur du skill (GitHub). Uniquement quand l'étudiant choisit ou tape /lex:suggestion."
+name: lex-suggestion
+description: "Lex Appeal · Envoyer une suggestion ou signaler un problème à l'auteur du skill (GitHub). Uniquement quand l'étudiant choisit ou tape /lex:lex-suggestion."
 ---
 
 Aide-moi à envoyer une suggestion sur Lex Appeal : $ARGUMENTS

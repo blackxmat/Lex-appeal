@@ -31,7 +31,7 @@ Tapez `/` dans Claude Code puis le nom de la commande. Glissez votre fichier dan
 | `/lex-notions` | Réviser les termes, grands principes et grands concepts avec leurs définitions exactes | `/lex-notions cours_contrats.md flashcards` |
 | `/lex-suggestion` | Envoyer une idée ou signaler un problème à l'auteur du skill | `/lex-suggestion ajouter un mode pour les TD` |
 
-**Sans commande, ça marche aussi.** Écrivez simplement « vérifie ma fiche », « fais-moi un QCM sur la hiérarchie des normes », « corrige mon commentaire » : le skill se déclenche tout seul. Sur **claude.ai** et sur l'application mobile, les commandes existent si vous installez le plugin (voir le [README](README.md#installation)) : elles s'appellent alors `/lex:fiche`, `/lex:quiz`, etc.
+**Sans commande, ça marche aussi.** Écrivez simplement « vérifie ma fiche », « fais-moi un QCM sur la hiérarchie des normes », « corrige mon commentaire » : le skill se déclenche tout seul. Sur **claude.ai** et sur l'application mobile, les commandes existent si vous installez le plugin (voir le [README](README.md#installation)) : elles s'appellent alors `/lex:lex-fiche`, `/lex:lex-quiz`, etc.
 
 ## Ce que vous obtenez, mode par mode
 

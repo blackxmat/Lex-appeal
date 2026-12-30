@@ -28,12 +28,12 @@ def fichiers_attendus():
     for nom, commande in zip(noms, commandes):
         _, entete, corps = commande.read_text(encoding="utf-8").split("---\n", 2)
         description = re.search(r"^description: (.*)$", entete, re.M).group(1)
-        description += f". Uniquement quand l'étudiant choisit ou tape /lex:{nom}."
-        corps = motif.sub(r"/lex:\1", corps).rstrip("\n")
+        description += f". Uniquement quand l'étudiant choisit ou tape /lex:lex-{nom}."
+        corps = motif.sub(r"/lex:lex-\1", corps).rstrip("\n")
         if "$ARGUMENTS" in corps:
             corps += "\n\n" + REPLI
-        attendus[f"{nom}/SKILL.md"] = (
-            f"---\nname: {nom}\ndescription: \"{description}\"\n---\n{corps}\n"
+        attendus[f"lex-{nom}/SKILL.md"] = (
+            f"---\nname: lex-{nom}\ndescription: \"{description}\"\n---\n{corps}\n"
         ).encode("utf-8")
     return attendus
 

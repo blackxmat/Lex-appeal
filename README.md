@@ -34,7 +34,7 @@ Téléchargez le fichier `lex-appeal.skill` sur la page *Releases* du dépôt (o
 
 #### Avec les commandes, dans le menu « / » (plugin)
 
-Dans **Plugins** (ou *Customize → Plugins*) : **Add → Add marketplace**, saisissez `blackxmat/Lex-appeal`, puis ajoutez le plugin **Lex Appeal**. Tapez ensuite `/lex` : `/lex:aide`, `/lex:fiche`, `/lex:quiz`… Si vous aviez importé le skill seul, désactivez-le pour ne pas l'avoir en double. Si le menu n'affiche rien, tapez la commande en entier et envoyez-la.
+Dans **Plugins** (ou *Customize → Plugins*) : **Add → Add marketplace**, saisissez `blackxmat/Lex-appeal`, puis ajoutez le plugin **Lex Appeal**. Tapez ensuite `/lex` : `/lex:lex-aide`, `/lex:lex-fiche`, `/lex:lex-quiz`… Si vous aviez importé le skill seul, désactivez-le pour ne pas l'avoir en double. Si le menu n'affiche rien, tapez la commande en entier et envoyez-la.
 
 ### Recherche sur Légifrance : le connecteur OpenLegi (recommandé)
 

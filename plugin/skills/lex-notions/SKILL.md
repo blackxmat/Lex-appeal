@@ -1,6 +1,6 @@
 ---
-name: notions
-description: "Lex Appeal · Sortir les termes, grands principes et grands concepts à réviser, avec définitions exactes. Uniquement quand l'étudiant choisit ou tape /lex:notions."
+name: lex-notions
+description: "Lex Appeal · Sortir les termes, grands principes et grands concepts à réviser, avec définitions exactes. Uniquement quand l'étudiant choisit ou tape /lex:lex-notions."
 ---
 
 Utilise le skill **lex-appeal** en **Mode 6 : Notions clés** sur : $ARGUMENTS

@@ -1,6 +1,6 @@
 ---
-name: fiche
-description: "Lex Appeal · Faire une fiche de révision à partir de mon cours. Uniquement quand l'étudiant choisit ou tape /lex:fiche."
+name: lex-fiche
+description: "Lex Appeal · Faire une fiche de révision à partir de mon cours. Uniquement quand l'étudiant choisit ou tape /lex:lex-fiche."
 ---
 
 Utilise le skill **lex-appeal** en **Mode 3 : Fiche de révision** sur : $ARGUMENTS
