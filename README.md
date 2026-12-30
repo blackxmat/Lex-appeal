@@ -30,7 +30,11 @@ Redémarrez Claude Code, puis tapez `/lex-aide` pour voir les commandes (`/lex-e
 
 ### Claude.ai (web et application)
 
-Téléchargez le fichier `lex-appeal.skill` sur la page *Releases* du dépôt (ou zippez le dossier `lex-appeal/`), puis ajoutez-le dans Paramètres → Capacités → Skills. Les commandes `/lex-…` n'existent pas sur claude.ai : demandez simplement ce que vous voulez.
+Téléchargez le fichier `lex-appeal.skill` sur la page *Releases* du dépôt (ou zippez le dossier `lex-appeal/`), puis ajoutez-le dans Paramètres → Capacités → Skills. Vous pouvez aussi simplement demander ce que vous voulez, sans commande.
+
+#### Avec les commandes, dans le menu « / » (plugin)
+
+Dans **Plugins** (ou *Customize → Plugins*) : **Add → Add marketplace**, saisissez `blackxmat/Lex-appeal`, puis ajoutez le plugin **Lex Appeal**. Tapez ensuite `/lex` : `/lex:aide`, `/lex:fiche`, `/lex:quiz`… Si vous aviez importé le skill seul, désactivez-le pour ne pas l'avoir en double. Si le menu n'affiche rien, tapez la commande en entier et envoyez-la.
 
 ### Recherche sur Légifrance : le connecteur OpenLegi (recommandé)
 
@@ -138,6 +142,9 @@ lex-appeal/
 ├── README.md
 ├── GUIDE.md                     guide d'utilisation (à partager)
 ├── commands/                    commandes /lex-… pour Claude Code
+├── .claude-plugin/              catalogue du plugin (claude.ai, Cowork, Claude Code)
+├── plugin/                      plugin généré par scripts/generer_plugin.py (ne pas modifier à la main)
+├── scripts/                     génération du plugin
 ├── docs/                        rapports de version
 ├── tests/                       tests des scripts
 ├── LICENSE                      (MIT)
